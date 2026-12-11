@@ -1,0 +1,56 @@
+{
+ "veias_quadro": {
+  "w": 1344,
+  "h": 756,
+  "kb": 253,
+  "cobertura": 0.269
+ },
+ "placa_titulo": {
+  "w": 1242,
+  "h": 486,
+  "kb": 98,
+  "cobertura": 0.524
+ },
+ "placa_esq": {
+  "w": 360,
+  "h": 486,
+  "kb": 22,
+  "cobertura": 0.435
+ },
+ "placa_meio": {
+  "w": 385,
+  "h": 486,
+  "kb": 49,
+  "cobertura": 0.683
+ },
+ "placa_dir": {
+  "w": 361,
+  "h": 486,
+  "kb": 22,
+  "cobertura": 0.435
+ },
+ "placa_barra": {
+  "w": 19,
+  "h": 486,
+  "kb": 1,
+  "cobertura": 0.547
+ },
+ "cartao": {
+  "w": 1006,
+  "h": 743,
+  "kb": 37,
+  "cobertura": 0.129
+ },
+ "divisor": {
+  "w": 1187,
+  "h": 171,
+  "kb": 50,
+  "cobertura": 0.199
+ },
+ "botao_ouro": {
+  "w": 1032,
+  "h": 205,
+  "kb": 40,
+  "cobertura": 0.82
+ }
+}

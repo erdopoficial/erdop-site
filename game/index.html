@@ -4228,6 +4228,32 @@ html.x-pulso .cap-halo{opacity:1}html.x-pulso .cap-fio path{stroke:#ff5a66}
 .fim.tem-cena .fim-cena[data-em="cao"]{cursor:var(--cur-at,help)}
 @media (prefers-reduced-motion:reduce){.fim.tem-cena .fim-cena.corre .fc-rt img{animation:none}}
 
+/* ===== v19 (11/12) · MOLDURAS DE GERADOR DE IMAGEM. Pedido do dono: a forma desenhada por código fica com "ar de formas
+   primitivas de algoritmo"; placa, divisor, botão de ouro, quadro de cartão e veias passam a ser imagens do Gemini recortadas
+   em transparência (Ferramentas/site/reorganizar/molduras_recortar.py; originais em Site/referencias/gemini_11-12). ===== */
+.dz-moldura{--ph:clamp(96px,9.4vw,132px);height:var(--ph)!important;min-width:min(560px,92%);box-sizing:border-box;padding:0 calc(var(--ph)*.86) calc(var(--ph)*.09)!important;margin-inline:0!important;margin-bottom:10px!important;display:inline-flex;align-items:center;justify-content:center;border:0!important;color:#efe9dd;text-shadow:0 1px 0 #000,0 0 14px rgba(0,0,0,.9);
+  background:url(img/molduras/placa_esq.webp) left center/auto 100% no-repeat,url(img/molduras/placa_dir.webp) right center/auto 100% no-repeat,url(img/molduras/placa_meio.webp) center/auto 100% no-repeat,url(img/molduras/placa_barra.webp) center/calc(100% - var(--ph)*1.3) 100% no-repeat!important;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.dz-moldura::before,.dz-moldura::after,.dz-moldura>.orn-cv,.dz-moldura>b.orn{display:none!important}
+@media (max-width:760px){.dz-moldura{--ph:84px;min-width:0;width:100%;padding-inline:calc(var(--ph)*.7)!important;font-size:12px}}
+/* botão dourado: a placa de ouro nova, pontas inteiras e miolo esticado */
+.pt-vip{border-image:url(img/molduras/botao_ouro.webp) 0 190 fill / 0 64px stretch!important;transition:filter .25s,transform .25s}
+.pt-vip:hover,.pt-vip:focus-visible{filter:brightness(1.18) saturate(1.1) drop-shadow(0 0 18px rgba(255,196,84,.55));transform:translateY(-1px)}
+@media (max-width:760px){.pt-vip{border-image-width:0 44px!important}}
+/* divisor gótico sob o título de cada seção */
+h2.tit::after{content:"";display:block;width:min(440px,78%);aspect-ratio:1187/171;margin-top:12px;background:url(img/molduras/divisor.webp) left center/contain no-repeat;opacity:.92;pointer-events:none}
+h2.tit.m::after{margin-inline:auto;background-position:center}
+/* quadro de ferro nos cartões: pseudo-elemento por cima, sem tomar o clique */
+.bl-campanha .ato,.tri-box,#passe li.ob{position:relative}
+.bl-campanha .ato::after,.tri-box::after,#passe li.ob::after{content:"";position:absolute;inset:-7px;border:24px solid transparent;border-image:url(img/molduras/cartao.webp) 72 / 24px stretch;pointer-events:none;z-index:4}
+/* veias do Gemini em volta do chamado final */
+.lista{position:relative}
+.lista::before{content:"";position:absolute;inset:0;background:url(img/molduras/veias_quadro.webp) center/100% 100% no-repeat;opacity:.5;mix-blend-mode:screen;pointer-events:none;z-index:0}
+@media (prefers-reduced-motion:no-preference){.lista::before{animation:dz-veia-pulso 3.4s ease-in-out infinite}}
+@keyframes dz-veia-pulso{0%,100%{opacity:.36}12%{opacity:.62}24%{opacity:.42}36%{opacity:.56}}
+/* v19b: a placa 3D amassada saía por cima do rótulo do botão; o ouro agora é o da imagem e o texto fica legível */
+.pt-vip>.orn-cv{display:none!important}
+.pt-vip,.pt-vip.tem3d{border-image:url(img/molduras/botao_ouro.webp) 0 190 fill / 0 64px stretch!important;background:none!important;color:#1a1205!important;text-shadow:0 1px 0 rgba(255,236,170,.55)!important;font-weight:700;min-height:74px}
+
 </style>
 </head>
 <body>
