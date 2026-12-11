@@ -1,0 +1,25 @@
+{
+ "fonte": "Composições provisórias feitas com ffmpeg a partir de media/cinematica.mp4 e media/poderes/*.mp4 (material do jogo). Trocar pelos vídeos renderizados no motor quando existirem.",
+ "videos": [
+  {
+   "arquivo": "media/atos/ato_1.mp4",
+   "poster": "media/atos/ato_1.jpg",
+   "legenda": "Ato I · O Sangue Desperta"
+  },
+  {
+   "arquivo": "media/atos/ato_2.mp4",
+   "poster": "media/atos/ato_2.jpg",
+   "legenda": "Ato II · O Pacto Rachado"
+  },
+  {
+   "arquivo": "media/atos/ato_3.mp4",
+   "poster": "media/atos/ato_3.jpg",
+   "legenda": "Ato III · A Caçada"
+  },
+  {
+   "arquivo": "media/atos/ato_4.mp4",
+   "poster": "media/atos/ato_4.jpg",
+   "legenda": "Ato IV · A Cria da Aurora"
+  }
+ ]
+}

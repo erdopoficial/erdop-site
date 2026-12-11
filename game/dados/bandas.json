@@ -1,0 +1,46 @@
+{
+ "fonte": "Prévia local da área da banda. PONTO DE INTEGRAÇÃO: cadastro, login e arquivos vêm do serviço que o dono escolher (coleção jogo_bandas já prevista em site.json) — ver Site/ARQUITETURA_DE_DADOS.md. Só a ERDOP aparece, como exemplo real.",
+ "bandas": [
+  {
+   "nome": "ERDOP",
+   "cidade": "pendente do dono",
+   "link": "https://erdop.com.br/",
+   "situacao": "Banda da temporada atual: assina a trilha do BESTIAL.",
+   "compartilha": [
+    {
+     "titulo": "Trilha nos rádios de rua",
+     "tipo": "música",
+     "estado": "no jogo"
+    },
+    {
+     "titulo": "Cartazes e murais em Praga",
+     "tipo": "cartaz",
+     "estado": "no jogo"
+    },
+    {
+     "titulo": "Grafite BEIJO NA PELE em neon",
+     "tipo": "grafite",
+     "estado": "no jogo"
+    }
+   ]
+  }
+ ],
+ "documentos": [
+  {
+   "titulo": "Termo de licença de uso da música",
+   "para": "bandas",
+   "arquivo": ""
+  },
+  {
+   "titulo": "Termo de cessão de uso de arte (grafite, cartaz, tatuagem, maquiagem)",
+   "para": "artistas",
+   "arquivo": ""
+  },
+  {
+   "titulo": "Autorização de uso de nome e imagem",
+   "para": "bandas e artistas",
+   "arquivo": ""
+  }
+ ],
+ "documentos_nota": "Os textos jurídicos ainda não foram escritos: são do dono e do advogado dele. Quando existirem, o arquivo entra aqui e o botão Baixar aparece."
+}

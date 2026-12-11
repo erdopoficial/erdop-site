@@ -1,0 +1,10 @@
+{
+ "_leia": "Gerado por Ferramentas/site/reorganizar/pecas3d.py. Pecas 3D do TRELLIS presentes em modelos/ornamentos.",
+ "pecas": [
+  "ornamentos/botao",
+  "ornamentos/convite",
+  "ornamentos/florao",
+  "ornamentos/lacre",
+  "ornamentos/ponta"
+ ]
+}

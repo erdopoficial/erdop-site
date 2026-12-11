@@ -1,0 +1,94 @@
+{
+ "fonte": "https://erdop.com.br/loja/ (lido em 06/12/2026). Preços, tamanhos e fotos são os da loja da banda; nada foi inventado. PONTO DE INTEGRAÇÃO: trocar este arquivo por leitura do catálogo da loja (ou do serviço que o dono escolher) — ver Site/ARQUITETURA_DE_DADOS.md.",
+ "texto": "Os produtos de verdade da ERDOP, com tamanho e preço em reais. Escolha na vitrine e feche o pedido no celular ao lado.",
+ "nota": "Nada é cobrado nesta página. O pedido é montado aqui e segue para o Direct da ERDOP, onde o Pix e a entrega são combinados, como na loja da banda.",
+ "boas_vindas": "Aqui é a Kripta. Eu anoto o seu pedido da loja da ERDOP e deixo pronto para enviar.",
+ "guia_de_tamanhos": "",
+ "como_fecha": "O pagamento por Pix e a entrega são combinados no Direct da ERDOP.",
+ "direct": "https://ig.me/m/erdop.oficial",
+ "produtos": [
+  {
+   "id": "cam-beijo",
+   "nome": "Camiseta Beijo na Pele",
+   "preco": 60,
+   "tamanhos": [
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "selo": "Nova era",
+   "imagem": "https://erdop.com.br/app/media/c0dcaee4983499afef0535074084e415.jpg"
+  },
+  {
+   "id": "cam-cinzas",
+   "nome": "Camiseta Cinzas de Ouro",
+   "preco": 60,
+   "tamanhos": [
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "imagem": "https://erdop.com.br/app/media/511db3d5c33549640a89eaef77d4f47d.jpg"
+  },
+  {
+   "id": "cam-logo",
+   "nome": "Camiseta logo ERDOP",
+   "preco": 55,
+   "tamanhos": [
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "selo": "Clássica",
+   "imagem": "https://erdop.com.br/app/media/613e1d3135eb15f27dfce2562454ea62.jpg"
+  },
+  {
+   "id": "bone",
+   "nome": "Boné ERDOP",
+   "preco": 50,
+   "tamanhos": [
+    "único"
+   ],
+   "imagem": "https://erdop.com.br/app/media/803b3d145b73fd96acad49f66e8adb8d.jpg"
+  },
+  {
+   "id": "adesivos",
+   "nome": "Kit de adesivos",
+   "preco": 10,
+   "tamanhos": [
+    "kit"
+   ],
+   "imagem": "https://erdop.com.br/app/media/57d7e0a6f622707709d36b8c1dd8589f.jpg"
+  },
+  {
+   "id": "chaveiro",
+   "nome": "Chaveiro ERDOP",
+   "preco": 18,
+   "tamanhos": [
+    "único"
+   ],
+   "imagem": "https://erdop.com.br/app/media/2d7332ec011dfd6a77a085dc0dee5a8f.jpg"
+  },
+  {
+   "id": "poster-beijo",
+   "nome": "Pôster Beijo na Pele",
+   "preco": 25,
+   "tamanhos": [
+    "A3"
+   ],
+   "imagem": "https://erdop.com.br/app/media/b9c77359206337f4eceeb3cba65ff365.jpg"
+  },
+  {
+   "id": "poster-ecos",
+   "nome": "Pôster Ecos da Minha Mente",
+   "preco": 25,
+   "tamanhos": [
+    "A3"
+   ],
+   "imagem": "https://erdop.com.br/app/media/05a5aa80b04657349ed6bf0f53b53f2c.jpg"
+  }
+ ]
+}

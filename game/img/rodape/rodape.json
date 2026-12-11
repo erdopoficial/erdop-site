@@ -1,0 +1,34 @@
+{
+ "proporcao": [
+  2000,
+  836
+ ],
+ "pecas": {
+  "bueiro": {
+   "esq": 36.75,
+   "topo": 70.933,
+   "larg": 25.35,
+   "alt": 23.923
+  },
+  "rato": {
+   "esq": 66.6,
+   "topo": 71.89,
+   "larg": 21.3,
+   "alt": 16.627
+  }
+ },
+ "mascara": {
+  "arquivo": "mascara.png",
+  "canais": {
+   "R": "cao",
+   "G": "rato",
+   "B": "bueiro"
+  },
+  "pixels": {
+   "cao": 2330,
+   "rato": 250,
+   "bueiro": 317
+  }
+ },
+ "creditos": "Render proprio no Blender (Cycles). Piso: ambientCG PavingStones151, CC0. Poste, lixeira e bueiro: props do jogo. Cao e rato: malhas a partir de fotos reais (creditos em dados/creditos.json)."
+}
