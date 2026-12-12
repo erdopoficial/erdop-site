@@ -4501,6 +4501,131 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .dz-on #dz-s-radio .dz-atalho{top:calc(var(--topo) + 2px)}
 #dz-s-cine .cine-caixa .cc-play i{left:50%;translate:-50% -50%;margin:0}
 
+/* ===== v26 · pedido de 12/12, sala de operacoes (B7, B9, B10, B11) ===== */
+/* B9/B10: a sala e' o filho. O controlador mostra so' as opcoes da sala e o fechar; setas de slide, abas soltas e atalho saem */
+.dz-sala-ops{display:none}
+.dz-on.dz-sala .dz-base > :not(.dz-sala-ops){display:none !important}
+.dz-on.dz-sala .dz-sala-ops{display:flex;align-items:center;gap:6px}
+.dz-on.dz-sala .dz-seta.dz-lado,.dz-on.dz-sala #dz-s-praga .dz-atalho,.dz-on.dz-sala #dz-s-praga .vistas,.dz-on.dz-sala #pg-voltar{display:none !important}
+.dz-sala-ops > b{padding:0 12px 0 6px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--cinza);white-space:nowrap}
+.dz-sala-ops button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:8px 14px;border:1px solid transparent;border-radius:20px;background:none;font:700 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--osso);cursor:var(--cur-at);white-space:nowrap;transition:background .2s,border-color .2s,box-shadow .2s}
+.dz-sala-ops button:hover,.dz-sala-ops button:focus-visible{border-color:var(--fio-aceso,var(--vivo));background:rgba(185,28,28,.2)}
+.dz-sala-ops button[aria-pressed="true"]{border-color:var(--vivo);background:rgba(185,28,28,.42);box-shadow:0 0 18px rgba(239,68,68,.45)}
+.dz-sala-ops .ds-fechar{border-color:var(--fio);background:rgba(236,230,218,.08)}
+.dz-sala-ops .ds-fechar i{font-style:normal;font-size:15px;color:var(--vivo)}
+.dz-sala-ops .ds-mais{color:var(--cinza)}
+.dz-sala-ops .ds-mais i{font-style:normal;color:var(--vivo)}
+/* B7: painel de detetive por cima da vista do quadro */
+.dt{display:none}
+.dz-on #dz-s-praga.pg-explora .sala-palco[data-vista="quadro"] .dt{display:flex;flex-direction:column;position:absolute;z-index:5;left:50%;top:calc(var(--topo) + 96px);bottom:96px;translate:-50% 0;width:min(1180px,calc(100% - 220px));
+  padding:16px 22px 12px;background:radial-gradient(ellipse at 30% 20%,rgba(150,106,66,.96),rgba(104,70,40,.97) 60%,rgba(74,48,26,.98)),#6a4628;
+  box-shadow:0 0 0 12px #1c1009,0 0 0 13px rgba(236,230,218,.18),0 40px 90px rgba(0,0,0,.8),inset 0 0 90px rgba(0,0,0,.45);animation:dt-entra .5s ease both}
+@keyframes dt-entra{from{opacity:0;translate:-50% 14px}}
+.dt::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(40,22,10,.55) 1px,transparent 1.6px),radial-gradient(rgba(255,220,170,.14) 1px,transparent 1.4px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
+.dt-cab{position:relative;margin:0 0 6px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#f3e3c4;text-align:center}
+.dt-rola{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#2a180c transparent;padding:4px 6px 10px}
+.dt-linha{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:14px;padding:10px 0}
+.dt-linha h4{margin:0;padding:9px 12px;background:#e4dcc6;color:#1a1512;font:700 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;rotate:var(--r,-2deg);box-shadow:0 6px 14px rgba(0,0,0,.5);justify-self:start}
+.dt-linha h4 em{display:block;margin-top:3px;font-style:normal;font-weight:400;color:#8a1a22}
+.dt-fotos{position:relative;display:flex;flex-wrap:wrap;gap:18px 20px;padding:14px 4px}
+/* o fio vermelho liga as pecas da mesma categoria, de alfinete a alfinete */
+.dt-fotos::before{content:"";position:absolute;left:-90px;right:10px;top:20px;height:2px;background:linear-gradient(90deg,#7a0d14,#d21f2c 30%,#a3131c 70%,#d21f2c);box-shadow:0 2px 3px rgba(0,0,0,.5);rotate:-.5deg;pointer-events:none}
+/* polaroid na proporcao real: moldura 88 x 107 mm, foto quadrada de 79 mm, margem grossa embaixo */
+.dt-pol{position:relative;flex:none;width:124px;aspect-ratio:88/107;padding:5.1% 5.1% 0;border:0;background:#f1ecdf;color:#221c16;rotate:var(--r,0deg);translate:0 var(--y,0);box-shadow:0 8px 16px rgba(0,0,0,.55);cursor:var(--cur-at,pointer);
+  display:flex;flex-direction:column;transition:rotate .25s,scale .25s,box-shadow .25s,translate .25s}
+.dt-pol:hover,.dt-pol:focus-visible{rotate:0deg;scale:1.1;translate:0 -4px;z-index:2;box-shadow:0 0 0 2px var(--vivo),0 18px 30px rgba(0,0,0,.7)}
+.dt-pol img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:radial-gradient(circle at 50% 40%,#2b2622,#0e0c0b)}
+.dt-pol b{flex:1;display:grid;place-items:center;padding:0 2px;font:600 10.5px/1.1 var(--titulo);letter-spacing:.04em;text-transform:uppercase;text-align:center;overflow:hidden}
+.dt-pino{position:absolute;left:50%;top:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a80,#a90d19 60%,#5a0509);box-shadow:0 3px 5px rgba(0,0,0,.6);z-index:1}
+/* a foto escolhida vem para a frente da tela; o resto borra */
+.dt-zoom{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:rgba(5,4,5,.58);-webkit-backdrop-filter:blur(16px) saturate(.7);backdrop-filter:blur(16px) saturate(.7);animation:dt-fundo .3s ease both;cursor:zoom-out}
+@keyframes dt-fundo{from{opacity:0}}
+.dt-grande{position:relative;margin:0;width:min(440px,78vw,calc((100vh - 220px) * .822));aspect-ratio:88/107;padding:22px 22px 0;box-sizing:border-box;background:#f1ecdf;color:#221c16;rotate:-2deg;box-shadow:0 40px 90px rgba(0,0,0,.85);display:flex;flex-direction:column;cursor:default;animation:dt-foto .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dt-foto{from{scale:.6;rotate:6deg;opacity:0}}
+.dt-grande img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:radial-gradient(circle at 50% 40%,#2b2622,#0e0c0b)}
+.dt-grande figcaption{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.dt-grande figcaption b{font:600 clamp(18px,2.2vw,26px)/1.05 var(--titulo);letter-spacing:.04em;text-transform:uppercase}
+.dt-grande figcaption span{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#7a1820}
+.dt-grande .dt-pino{width:22px;height:22px;margin-left:-11px;top:-11px}
+.dt-acoes{display:flex;gap:12px;cursor:default}
+@media (prefers-reduced-motion:reduce){.dt,.dt-zoom,.dt-grande{animation:none}.dt-pol{transition:none}}
+/* B11: as lendas em banners; o celular sai */
+.so-banners{grid-template-columns:minmax(0,1fr) !important}
+.so-banners .so-fone{display:none}
+.so-banners .so-pecas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.so-b{position:relative;display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);min-height:190px;border:1px solid rgba(236,230,218,.16);background:linear-gradient(135deg,rgba(40,8,11,.82),rgba(9,9,11,.9) 60%);overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.so-b:hover,.so-b.on{border-color:var(--vivo);box-shadow:0 0 34px rgba(239,68,68,.28)}
+.so-banners .so-pecas .so-b-toca{position:relative;display:block;width:100%;height:100%;min-height:190px;padding:0;border:0;border-radius:0;background:radial-gradient(circle at 50% 35%,#3a1216,#0a0607 75%);cursor:var(--cur-at,pointer);overflow:hidden;translate:none;box-shadow:none}
+.so-banners .so-pecas .so-b-toca:hover{translate:none}
+.so-b-toca img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box;filter:drop-shadow(0 10px 18px rgba(0,0,0,.7));transition:scale .5s}
+.so-b:hover .so-b-toca img{scale:1.06}
+.so-b-sem{position:absolute;inset:0;display:grid;place-items:center;font-size:9px;color:var(--cinza)}
+.so-banners .so-pecas .so-b-toca i{position:absolute;left:50%;top:50%;width:54px;height:54px;translate:-50% -50%;border-radius:50%;border:1px solid #fff;background:rgba(169,13,25,.86);box-shadow:0 0 26px rgba(255,45,58,.6);animation:none}
+.so-banners .so-pecas .so-b-toca i::after{content:"";position:absolute;left:54%;top:50%;translate:-50% -50%;border:9px solid transparent;border-left:15px solid #fff;border-right:0}
+.so-b.toca .so-b-toca i::after{left:50%;width:14px;height:16px;border:0;border-inline:5px solid #fff;box-sizing:border-box}
+.so-b.toca .so-b-toca i{animation:so-pulso 1s ease-in-out infinite}
+.so-b-dur{position:absolute;right:8px;bottom:8px;padding:3px 7px;background:rgba(0,0,0,.7);font-size:9px;letter-spacing:.14em;color:var(--osso)}
+.so-b-txt{display:flex;flex-direction:column;gap:8px;padding:16px 18px 14px;min-width:0}
+.so-b-tag{margin:0;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--cinza)}
+.so-b-tag.j{color:var(--vivo)}
+.so-b-txt h3{margin:0;font:600 22px/1.05 var(--titulo);letter-spacing:.03em;text-transform:uppercase;color:#fff}
+.so-b-fala{margin:0;font:400 14.5px/1.5 var(--serifa,Georgia,serif);color:var(--osso);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.so-b.on .so-b-fala{-webkit-line-clamp:unset;display:block}
+.so-b-prog{height:3px;border-radius:2px;background:rgba(236,230,218,.14);margin-top:auto}
+.so-b-prog i{display:block;width:0;height:100%;border-radius:2px;background:var(--vivo);box-shadow:0 0 8px var(--vivo)}
+.so-b-mais summary{display:inline-flex;align-items:center;gap:8px;padding:6px 0;font:700 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--osso);cursor:var(--cur-at,pointer);list-style:none}
+.so-b-mais summary::-webkit-details-marker{display:none}
+.so-b-mais summary::after{content:"+";color:var(--vivo);font-size:14px}
+.so-b-mais[open] summary::after{content:"\2212"}
+.so-b-mais p{margin:8px 0 0;font:400 13.5px/1.55 var(--serifa,Georgia,serif);color:var(--osso)}
+.so-b-mais p b{display:block;margin-bottom:3px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#c3c9d2}
+.so-b-mais p b.j{color:var(--vivo)}
+@media (max-width:900px){.so-banners .so-pecas{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.so-b{grid-template-columns:minmax(0,1fr)}.so-banners .so-pecas .so-b-toca{min-height:170px}}
+/* B7 (ajuste): botao nao estica os filhos sozinho; grade explicita para a foto ocupar a largura e o nome caber */
+.dt-pol{display:grid;grid-template-rows:auto minmax(0,1fr);justify-items:stretch;align-items:stretch}
+.dt-pol img,.dt-pol b{width:100%;min-width:0;box-sizing:border-box}
+
+.dt-pol{grid-template-columns:minmax(0,1fr)}
+.dt-pol img{height:auto;justify-self:stretch}
+
+/* a margem em % era medida pela largura da linha (48 px) e esmagava a foto: margem fixa de 6 px, que e' 5% dos 124 px da moldura */
+.dt-pol{padding:6px 6px 0}
+
+/* ===== v27 · B7 pela referencia do dono: mural de detetive sob a lampada, mapa no centro, fios vermelhos do mapa ate' as fotos ===== */
+.dz-on #dz-s-praga.pg-explora .sala-palco[data-vista="quadro"] .dt{padding:14px;background:#17100b;box-shadow:0 0 0 10px #120b07,0 0 0 11px rgba(236,230,218,.14),0 40px 110px rgba(0,0,0,.9);overflow:visible}
+.dt::before{display:none}
+.dt-mural{position:relative;flex:1;min-height:0;overflow:hidden;
+  background:radial-gradient(ellipse 70% 80% at 50% -6%,rgba(255,206,140,.34),rgba(255,180,110,.1) 42%,transparent 70%),
+    radial-gradient(rgba(20,12,6,.6) 1px,transparent 1.6px) 0 0/7px 7px,radial-gradient(rgba(255,220,170,.1) 1px,transparent 1.4px) 3px 5px/11px 11px,
+    radial-gradient(ellipse at 50% 30%,#4a3420,#2b1d12 60%,#170f09);box-shadow:inset 0 0 120px rgba(0,0,0,.75)}
+/* a lampada pendurada que ilumina o mural */
+.dt-lampada{position:absolute;left:50%;top:-74px;width:2px;height:58px;margin-left:-1px;background:#0b0705;z-index:3;pointer-events:none}
+.dt-lampada::after{content:"";position:absolute;left:50%;top:100%;width:20px;height:28px;margin-left:-10px;border-radius:46% 46% 50% 50% / 38% 38% 62% 62%;background:radial-gradient(circle at 50% 60%,#fff6dc,#ffd58a 45%,#f0a040 80%);
+  box-shadow:0 0 30px 10px rgba(255,200,120,.7),0 0 120px 50px rgba(255,180,100,.28);animation:dt-luz 5s ease-in-out infinite}
+@keyframes dt-luz{0%,100%{opacity:1}47%{opacity:1}49%{opacity:.78}51%{opacity:1}80%{opacity:.94}}
+.dt-mapa{position:absolute;left:34%;top:21%;width:32%;height:54%;margin:0;padding:8px 8px 0;box-sizing:border-box;background:#e4dac2;rotate:-.6deg;box-shadow:0 10px 24px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.dt-mapa img{flex:1;min-height:0;width:100%;object-fit:cover;filter:brightness(.18) contrast(1.4);opacity:.9;background:#efe7d2}
+.dt-mapa figcaption{padding:5px 2px 6px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#3b2f22;text-align:center}
+.dt-fios{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.dt-fios path{stroke:#c4161f;stroke-width:1.6;fill:none;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.6))}
+.dt-fios circle{fill:#d21f2c;stroke:#5a0509;stroke-width:1}
+.dt .dt-pol{position:absolute;width:9%;min-width:84px;padding:.5% .5% 0;translate:-50% -50%;z-index:1}
+.dt .dt-pol:hover,.dt .dt-pol:focus-visible{translate:-50% -52%;z-index:4}
+.dt .dt-pol b{font-size:clamp(8px,.72vw,10.5px)}
+.dt-nota{position:absolute;z-index:1;margin:0;translate:-50% -50%;rotate:var(--r,-3deg);min-width:8%;max-width:11%;padding:8px 10px 9px;background:linear-gradient(180deg,#f0d868,#e3c648);color:#241c08;box-shadow:0 6px 12px rgba(0,0,0,.5);text-align:center}
+.dt-nota b{display:block;font:700 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.dt-nota span{display:block;margin-top:3px;font:400 9px/1 var(--mono);letter-spacing:.1em;color:#6a1a12}
+@media (prefers-reduced-motion:reduce){.dt-lampada::after{animation:none}}
+
+/* o filtro escurecia tambem o papel: papel na moldura, linhas em preto por cima */
+.dt-mapa{background:#e9e0c8}
+.dt-mapa img{background:none;filter:brightness(0);opacity:.62}
+
+/* fora do slider (pagina abaixo): as setas de slide somem e a atendente fica no canto de baixo */
+.dz-on:not(.dz-dentro) .dz-seta.dz-lado{opacity:0;pointer-events:none;visibility:hidden}
+.dz-on:not(.dz-dentro) .atd-bt.atd-fixa{top:auto;bottom:18px;right:18px}
+
 </style>
 </head>
 <body>
@@ -5190,7 +5315,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
     </div>
     <div class="so-lado">
       <h2 class="dz-tit"><b>Sala de operações</b> <i>—</i> o que é real</h2>
-      <p class="txt">Investigação e curiosidades: as esculturas de Praga que entraram no jogo e a lenda de cada uma, narrada no celular.</p>
+      <p class="txt">Investigação e curiosidades: as esculturas de Praga que entraram no jogo e a lenda de cada uma, narrada em cada cartaz.</p>
       <ul class="so-pecas" id="so-pecas"></ul>
       <div class="so-acoes"><a class="botao p" href="#sala">Explorar a sala de operações</a><a class="botao fio p" href="#subsolo">Debaixo da mesa</a></div>
     </div>
@@ -9593,6 +9718,7 @@ var DZ=(function(){
     /* pedido de 11/12 (A6): os textos da abertura so' aparecem depois de a cidade estar construida, em ordem de relevancia, sem acao do visitante */
     if(nome==='praga'&&!explora&&P.praga<.7)tocar('praga',.72,6500,revelarAbertura);else if(nome==='praga')revelarAbertura();
     if(nome==='radio'&&P.carro<.05)tocar('carro',.6,9000);
+    if(nome!=='praga'&&explora){explorar(false);console.info('[sala] saiu do slide 1 com a sala aberta: sala fechada, a maquete volta ao estado do pai')}
   }
   var orb={g:0,t:0,ts:0,z:0,zs:0};
   function revelarAbertura(){var sp=$('#dz-s-praga');if(sp&&sp.classList.contains('pg-espera')){sp.classList.remove('pg-espera');sp.classList.add('pg-pronta');
@@ -9602,9 +9728,29 @@ var DZ=(function(){
     if(o.m)o.m.children.forEach(function(c){if(/^(papeis|jornal|celular)$/.test(c.name)){if(c.userData.dzV===undefined)c.userData.dzV=c.visible;c.visible=tudo?c.userData.dzV:false}});
     o.acordar()}
   function explorar(sim){
-    explora=sim;salaVer();var s=$('#dz-s-praga');s.classList.toggle('pg-explora',sim);$('#pg-voltar').hidden=!sim;$('#pg-explorar').hidden=sim;
+    /* pedido de 12/12 (B9): fechar a sala a partir do quadro ou do subsolo devolvia a maquete afundada na tela (a camera ficava na vista do filho).
+       Ao fechar, a sala volta primeiro para a vista da maquete; ao abrir de novo, comeca sempre por ela. */
+    (function(){var g=$('#mesa-geral'),sp=$('#dz-s-praga .sala-palco'),v=sp&&sp.getAttribute('data-vista');if(g&&v&&v!=='mesa'){g.click();console.info('[sala] '+(sim?'abrindo':'fechando')+' com a vista em "'+v+'": voltou para a maquete antes')}})();
+    explora=sim;salaVer();raiz.classList.toggle('dz-sala',!!sim);if(sim)salaCtl();var s=$('#dz-s-praga');s.classList.toggle('pg-explora',sim);$('#pg-voltar').hidden=!sim;$('#pg-explorar').hidden=sim;
     tocar('praga',sim?1:.72,sim?1500:1100);tocar('ceu',sim?1:0,sim?1500:1100);ocioAte=agora()+(sim?600000:9000);
   }
+
+  /* pedido de 12/12 (B9, B10): a sala de operacoes e' o slider FILHO. Ao explorar, o controlador troca os slides pelas opcoes da sala
+     (tudo o que antes pedia clique na cena) e ganha o botao de fechar, que devolve ao pai (a maquete). Sair do slide 1 tambem fecha a sala. */
+  function salaCtl(){
+    if(salaCtl.ok)return;var bs=$('.dz-base');if(!bs){console.warn('[sala] controlador da sala NAO montado: falta .dz-base');return}salaCtl.ok=true;
+    var OP=[['mesa-geral','Maquete'],['mesa-quadro','Quadro'],['mesa-sub','Subsolo'],['mesa-jornal','Jornal'],['mesa-krysa','Krysa']],g=document.createElement('div');
+    g.className='dz-sala-ops';g.setAttribute('role','group');g.setAttribute('aria-label','Sala de operações');
+    g.innerHTML='<button type="button" class="ds-fechar" data-ds="fechar" aria-label="Fechar a sala e voltar à maquete"><i aria-hidden="true">&#8630;</i><span>Voltar à maquete</span></button><b class="mono">Sala de operações</b>'+
+      OP.filter(function(o){var b=document.getElementById(o[0]);return b&&!b.hidden}).map(function(o){return '<button type="button" data-ds="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>'}).join('')+
+      '<button type="button" class="ds-mais" data-dz-abre="dobra-cidade" data-dz-alvo="subsolo">Debaixo da mesa <i aria-hidden="true">&#8595;</i></button>';
+    bs.appendChild(g);
+    function espelho(){$$('[data-ds]',g).forEach(function(b){var o=document.getElementById(b.getAttribute('data-ds'));if(o)b.setAttribute('aria-pressed',o.getAttribute('aria-pressed')==='true'?'true':'false')})}
+    g.addEventListener('click',function(e){var b=e.target.closest('[data-ds]');if(!b)return;var k=b.getAttribute('data-ds');
+      if(k==='fechar'){explorar(false);return}var o=document.getElementById(k);if(o)o.click();setTimeout(espelho,60)});
+    var mc=$('#mesa-ctrl');if(mc&&window.MutationObserver)new MutationObserver(espelho).observe(mc,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
+    window.addEventListener('keydown',function(e){if(e.key==='Escape'&&explora&&!$('.modal:not([hidden])')&&!$('.dt-zoom')){explorar(false)}});
+    espelho();console.info('[sala] controlador da sala montado com '+$$('[data-ds]',g).length+' botoes (fechar + vistas); as abas soltas na cena saem')}
 
   /* ---------- referencia 7: os tres boxes sao uma sanfona. Um expande e mostra o seu painel; os outros recolhem e seguem clicaveis ---------- */
   var TRI={res:'dobra-sentidos',inq:'dobra-inq',fone:'dobra-sala'},TRIK={'dobra-sentidos':'res','dobra-inq':'inq','dobra-sala':'fone'},salaSom=null;
@@ -9730,6 +9876,9 @@ var DZ=(function(){
           x.shadowColor='rgba(239,30,45,'+(.25+.5*u).toFixed(2)+')';x.shadowBlur=4+10*u;x.fillStyle='#070405';asa(s,Math.sin(t*m.bate+m.f*30));x.restore()}
         if(!avisou&&vistos){avisou=true;console.info('[morcegos] revoada no ar: '+vistos+' de '+NB+' desenhados, da lua ('+Math.round(lx)+','+Math.round(ly)+') ao titulo ('+Math.round(tx)+','+Math.round(ty)+') px')}}
       medir();requestAnimationFrame(quadro)})();
+    /* as setas laterais e a atendente moram no <body>: fora do slider (pagina abaixo) as setas somem e a atendente desce para o canto */
+    (function(){var ult=null;function ver(){var r=dz.getBoundingClientRect(),m=window.innerHeight*.5,den=r.top<m&&r.bottom>m;if(den!==ult){ult=den;raiz.classList.toggle('dz-dentro',den)}}
+      window.addEventListener('scroll',ver,{passive:true});window.addEventListener('resize',ver);setInterval(ver,1500);ver()})();
     var pts=$('#dz-pontos');pts.innerHTML=slides.map(function(s,i){return '<button type="button" role="tab" aria-selected="'+(i?'false':'true')+'" data-k="'+i+'"><i></i><span>'+esc(s.getAttribute('data-rot'))+'</span></button>'}).join('');
     pts.addEventListener('click',function(e){var b=e.target.closest('button');if(b){gesto();irSlide(+b.getAttribute('data-k'),true)}});
     $('#dz-ant').addEventListener('click',function(){gesto();irSlide(tr>=.5?at:at-1)});
@@ -9940,6 +10089,43 @@ var DZ=(function(){
     var im=$('#tri-inq-img');if(im)im.innerHTML=(Q.armas||[]).slice(0,3).map(function(a){return '<img src="'+esc(a.img)+'" alt="" loading="lazy">'}).join('')+(Q.soldados||[]).map(function(s){return '<b>'+esc(s.nome)+'</b>'}).join('');
     var sk=$('#so-krysa');if(sk)sk.addEventListener('click',function(){var k=$('#mesa-krysa');if(k)k.click()});
     salaOps();
+    /* pedido de 12/12 (B7): o quadro vira painel de detetive. Polaroid na proporcao real (moldura 88 x 107, foto quadrada), alfinete, fio vermelho
+       entre as pecas da mesma categoria; clicar numa foto a traz para a frente da tela, com o fundo borrado. A ficha completa segue no mesmo dialogo. */
+    (function(){var sp=$('#dz-s-praga .sala-palco'),PR=(MO||{}).props||[];if(!sp||!PR.length){console.warn('[quadro] painel de detetive NAO montado: '+(sp?'dados/moda.json sem props':'falta a sala'));return}
+      var cats=[];PR.forEach(function(p){if(cats.indexOf(p.categoria)<0)cats.push(p.categoria)});
+      function mini(p){return String(p.imagem||'').replace(/\.png$/,'.webp')}
+      var dt=document.createElement('div');dt.className='dt';dt.setAttribute('aria-label','Painel de detetive: os objetos de cena');
+      /* referencia do dono (12/12, Site/referencias/PEDIDO_DO_DONO_12-12.md): mural escuro sob uma lampada, mapa no centro, fotos em volta e fios vermelhos
+         saindo de um ponto do mapa ate' cada foto; bilhetes amarelos com o nome de cada grupo. Lugares fixos (em % do mural) para nao sobrepor. */
+      var ESQ=[[7,19],[17.5,23],[27.5,18],[6.5,51],[16.5,54],[7.5,82],[18.5,84],[28.5,80]],DIR=ESQ.map(function(q){return [100-q[0],q[1]]}),usoE=0,usoD=0,html='',notas='';
+      var NOTA=[[28.2,50],[71.8,50],[50,90]];
+      cats.forEach(function(c,ci){var its=PR.map(function(p,i){return [p,i]}).filter(function(x){return x[0].categoria===c}),lado=(ci===0&&its.length<=ESQ.length)?'e':'d';
+        its.forEach(function(x,k){var q=lado==='e'?ESQ[usoE++]:DIR[usoD++];if(!q){q=lado==='e'?DIR[usoD++]:ESQ[usoE++]}if(!q)return;
+          html+='<button type="button" class="dt-pol" data-p="'+x[1]+'" data-c="'+ci+'" style="left:'+q[0]+'%;top:'+q[1]+'%;--r:'+[-5,3,-2,6,-3,2,-6,4][(k+ci)%8]+'deg"><i class="dt-pino" aria-hidden="true"></i><img src="'+esc(mini(x[0]))+'" alt="" loading="lazy"><b>'+esc(x[0].nome)+'</b></button>'});
+        var n=NOTA[ci%NOTA.length];notas+='<p class="dt-nota" style="left:'+n[0]+'%;top:'+n[1]+'%;--r:'+[-4,3,-2][ci%3]+'deg"><b>'+esc(c)+'</b><span>'+its.length+' peças</span></p>'});
+      dt.innerHTML='<i class="dt-lampada" aria-hidden="true"></i><div class="dt-mural"><figure class="dt-mapa"><img src="img/mapa_praga_linhas.svg" alt="Mapa de Praga em linhas" loading="lazy"><figcaption class="mono">Praha · Hradčany · '+PR.length+' peças de cena</figcaption></figure>'+
+        '<svg class="dt-fios" aria-hidden="true"></svg>'+html+notas+'</div>';
+      /* os fios: do alfinete de cada foto ate' um ponto no mapa (perto do centro, um pouco espalhado), medidos na tela */
+      function fios(){var mu=$('.dt-mural',dt),sv=$('.dt-fios',dt),mp=$('.dt-mapa',dt);if(!mu||!mu.clientWidth)return;var r0=mu.getBoundingClientRect(),rm=mp.getBoundingClientRect(),W=r0.width,H=r0.height,s='',n=0;
+        var cx=rm.left-r0.left+rm.width*.5,cy=rm.top-r0.top+rm.height*.46;
+        $$('.dt-pol',dt).forEach(function(b,k){var x=b.offsetLeft,y=b.offsetTop-b.offsetHeight*.5+2,tx=cx+Math.cos(k*2.4)*rm.width*.16,ty=cy+Math.sin(k*2.4)*rm.height*.2;
+          s+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'L'+tx.toFixed(1)+' '+ty.toFixed(1)+'"/><circle cx="'+tx.toFixed(1)+'" cy="'+ty.toFixed(1)+'" r="4"/>';n++});
+        sv.setAttribute('viewBox','0 0 '+W.toFixed(0)+' '+H.toFixed(0));sv.innerHTML=s;
+        if(!fios.avisou){fios.avisou=true;console.info('[quadro] mural medido: '+Math.round(W)+' x '+Math.round(H)+' px, '+n+' fios do mapa ate\' as fotos')}}
+      window.addEventListener('resize',function(){setTimeout(fios,60)});
+      if(window.MutationObserver)new MutationObserver(function(){setTimeout(fios,80);setTimeout(fios,700)}).observe(sp,{attributes:true,attributeFilter:['data-vista']});
+      sp.appendChild(dt);
+      function fechar(){var z=$('.dt-zoom');if(z){z.remove();raiz.classList.remove('dt-aberto');if(fechar.de)fechar.de.focus()}}
+      function abrir(i,de){fechar();var p=PR[i];if(!p)return;fechar.de=de;var z=document.createElement('div');z.className='dt-zoom';z.setAttribute('role','dialog');z.setAttribute('aria-modal','true');z.setAttribute('aria-label',p.nome);
+        z.innerHTML='<figure class="dt-grande"><i class="dt-pino" aria-hidden="true"></i><img src="'+esc(mini(p))+'" alt="'+esc(p.nome)+'"><figcaption><b>'+esc(p.nome)+'</b><span class="mono">'+esc(p.categoria||'')+(p.subcategoria?' · '+esc(p.subcategoria):'')+'</span></figcaption></figure>'+
+          '<div class="dt-acoes"><button type="button" class="botao p" data-dt="ficha">Abrir a ficha</button><button type="button" class="botao fio p" data-dt="x">Fechar</button></div>';
+        document.body.appendChild(z);raiz.classList.add('dt-aberto');
+        z.addEventListener('click',function(e){var b=e.target.closest('[data-dt]');if(b&&b.getAttribute('data-dt')==='ficha'){fechar();var q=$('#quadro-props .qp[data-p="'+i+'"]');if(q)q.click();else console.warn('[quadro] ficha de "'+p.nome+'" nao encontrada no quadro antigo');return}
+          if(b||!e.target.closest('.dt-grande'))fechar()});
+        var bf=$('[data-dt="ficha"]',z);if(bf)bf.focus();console.info('[quadro] foto ampliada: '+p.nome+' ('+Math.round($('.dt-grande img',z).getBoundingClientRect().width)+' px), fundo borrado')}
+      dt.addEventListener('click',function(e){var b=e.target.closest('.dt-pol');if(b)abrir(+b.getAttribute('data-p'),b)});
+      window.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('.dt-zoom')){e.stopImmediatePropagation();fechar()}});
+      console.info('[quadro] painel de detetive montado: '+PR.length+' polaroids em '+cats.length+' categorias')})();
     var kn=$('#fk-notif');if(kn&&kn.textContent&&$('#tri-fone-msg'))$('#tri-fone-msg').textContent=kn.textContent;
 
     /* cascata · modelo de combate: só texto que o site já publicava */
@@ -10017,21 +10203,33 @@ var DZ=(function(){
   /* sala de operacoes: as lendas das esculturas narradas na tela do celular (dados/narracoes.json: audio + trechos com tempo) */
   function salaOps(){
     var ul=$('#so-pecas');if(!ul)return;
+    /* pedido de 12/12 (B11): o celular sai; cada lenda e' um banner com a imagem da escultura. Clicar toca a narracao (o trecho falado aparece no proprio banner)
+       e "saber mais" abre o texto inteiro, separado em o que e' real e o que virou no jogo. */
+    var IMG={nepomuk:'img/props/estatua_nepomuk.webp',leao_vermelho:'img/props/leao_vermelho.webp',judas_tadeu:'img/estatua_judas_tadeu.jpg',gargula:'img/props/gargula.webp'};
+    var gr=ul.closest('.so-grade');if(gr)gr.classList.add('so-banners');
+    (function(){var k=$('#so-krysa'),ac=$('.so-acoes');if(k&&ac)ac.appendChild(k)})();
     json('dados/narracoes.json').then(function(N){
       var L=(N.pecas||[]).filter(function(p){return p.arquivo&&p.trechos&&p.trechos.length}),at=-1,som=new Audio();som.preload='none';salaSom=som;
-      var nome=$('#so-nome'),tag=$('#so-tag'),leg=$('#so-leg'),barra=$('#so-barra'),play=$('#so-play'),cel=$('#so-cel');
       function mmss(s){s=Math.round(s);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
-      ul.innerHTML=L.map(function(p,i){return '<li><button type="button" data-i="'+i+'" aria-pressed="false"><i aria-hidden="true"></i><b>'+esc(p.nome)+'</b><span class="mono">'+mmss(p.duracao||0)+'</span></button></li>'}).join('');
-      function marca(){$$('button',ul).forEach(function(b,i){b.setAttribute('aria-pressed',i===at?'true':'false');b.classList.toggle('toca',i===at&&!som.paused)});cel.classList.toggle('toca',!som.paused)}
+      function texto(p,campo){return p.trechos.filter(function(x){return (x.campo==='jogo')===(campo==='jogo')}).map(function(x){return esc(x.texto)}).join(' ')}
+      ul.innerHTML=L.map(function(p,i){var im=IMG[p.id],real=texto(p,'real'),jogo=texto(p,'jogo');
+        return '<li class="so-b" data-i="'+i+'"><button type="button" class="so-b-toca" data-i="'+i+'" aria-pressed="false" aria-label="Ouvir a lenda: '+esc(p.nome)+'">'+
+          (im?'<img src="'+im+'" alt="" loading="lazy">':'<span class="so-b-sem mono">sem imagem</span>')+'<i aria-hidden="true"></i><span class="so-b-dur mono">'+mmss(p.duracao||0)+'</span></button>'+
+          '<div class="so-b-txt"><p class="mono so-b-tag">lenda narrada</p><h3>'+esc(p.nome)+'</h3><p class="so-b-fala" aria-live="polite">'+esc(p.trechos[0].texto)+'</p><div class="so-b-prog" aria-hidden="true"><i></i></div>'+
+          '<details class="so-b-mais"><summary>Saber mais</summary>'+(real?'<p><b class="mono">O que é real</b>'+real+'</p>':'')+(jogo?'<p><b class="mono j">No jogo</b>'+jogo+'</p>':'')+'</details></div></li>'}).join('');
+      var sem=L.filter(function(p){return !IMG[p.id]}).map(function(p){return p.id});
+      console.info('[lendas] '+L.length+' banners no lugar do celular'+(sem.length?'; SEM imagem: '+sem.join(', '):', todos com imagem'));
+      function cartao(i){return $('.so-b[data-i="'+i+'"]',ul)}
+      function marca(){$$('.so-b',ul).forEach(function(c,i){var on=i===at;c.classList.toggle('on',on);c.classList.toggle('toca',on&&!som.paused);$('.so-b-toca',c).setAttribute('aria-pressed',on&&!som.paused?'true':'false')})}
       function escolher(i){var p=L[i];if(!p)return;if(i===at){if(som.paused)som.play();else som.pause();return}
-        at=i;nome.textContent=p.nome;tag.textContent='';leg.textContent=p.trechos[0].texto;play.disabled=false;som.src=p.arquivo;som.play().catch(function(){});marca()}
-      ul.addEventListener('click',function(e){var b=e.target.closest('button');if(b)escolher(+b.getAttribute('data-i'))});
-      play.addEventListener('click',function(){if(at<0)return;if(som.paused)som.play();else som.pause()});
+        at=i;som.src=p.arquivo;som.play().catch(function(){});marca()}
+      ul.addEventListener('click',function(e){var b=e.target.closest('.so-b-toca');if(b)escolher(+b.getAttribute('data-i'))});
       ['play','pause','ended'].forEach(function(n){som.addEventListener(n,marca)});
-      som.addEventListener('timeupdate',function(){var p=L[at];if(!p)return;var t=som.currentTime,tr=null;p.trechos.forEach(function(x){if(t>=x.inicio-.2)tr=x});
-        if(tr){if(leg.textContent!==tr.texto)leg.textContent=tr.texto;tag.textContent=tr.campo==='jogo'?'no jogo':'o que é real';tag.className='mono so-tag '+(tr.campo==='jogo'?'j':'r')}
-        barra.style.width=(100*t/(som.duration||p.duracao||1)).toFixed(1)+'%'});
-    }).catch(function(){ul.innerHTML='<li class="mono">As lendas ainda não foram carregadas.</li>'});
+      som.addEventListener('timeupdate',function(){var p=L[at],c=cartao(at);if(!p||!c)return;var t=som.currentTime,tr=null;p.trechos.forEach(function(x){if(t>=x.inicio-.2)tr=x});
+        var fala=$('.so-b-fala',c),tag=$('.so-b-tag',c);
+        if(tr){if(fala.textContent!==tr.texto)fala.textContent=tr.texto;tag.textContent=tr.campo==='jogo'?'no jogo':'o que é real';tag.classList.toggle('j',tr.campo==='jogo')}
+        $('.so-b-prog i',c).style.width=(100*t/(som.duration||p.duracao||1)).toFixed(1)+'%'});
+    }).catch(function(e){ul.innerHTML='<li class="mono">As lendas ainda não foram carregadas.</li>';console.warn('[lendas] dados/narracoes.json nao carregou: '+(e&&e.message))});
   }
 
 
