@@ -15,10 +15,10 @@
    "comp_m": 0.55,
    "fio": "img/bancada/fio_cano_serrado.webp",
    "caixa": [
-    52.292,
-    43.333,
-    7.448,
-    5.0
+    44.635,
+    37.87,
+    10.104,
+    6.296
    ]
   },
   "dmr": {
@@ -26,10 +26,10 @@
    "comp_m": 1.02,
    "fio": "img/bancada/fio_dmr.webp",
    "caixa": [
-    39.74,
-    26.759,
-    13.229,
-    9.722
+    38.542,
+    12.13,
+    19.062,
+    13.519
    ]
   },
   "fuzil": {
@@ -37,10 +37,10 @@
    "comp_m": 0.84,
    "fio": "img/bancada/fio_fuzil.webp",
    "caixa": [
-    40.26,
-    42.13,
-    10.729,
-    7.407
+    28.854,
+    25.093,
+    15.26,
+    10.093
    ]
   },
   "escopeta": {
@@ -48,10 +48,10 @@
    "comp_m": 1.0,
    "fio": "img/bancada/fio_escopeta.webp",
    "caixa": [
-    40.208,
-    35.185,
-    12.604,
-    6.944
+    48.125,
+    25.463,
+    17.812,
+    9.167
    ]
   },
   "smg": {
@@ -59,10 +59,10 @@
    "comp_m": 0.69,
    "fio": "img/bancada/fio_smg.webp",
    "caixa": [
-    40.677,
-    48.333,
-    8.958,
-    6.019
+    28.542,
+    36.389,
+    12.5,
+    11.481
    ]
   },
   "besta": {
@@ -70,10 +70,10 @@
    "comp_m": 0.85,
    "fio": "img/bancada/fio_besta.webp",
    "caixa": [
-    21.25,
-    70.37,
-    4.583,
-    21.389
+    58.542,
+    35.833,
+    14.948,
+    21.667
    ]
   },
   "adaga_mistica": {
@@ -81,10 +81,10 @@
    "comp_m": 0.334,
    "fio": "img/bancada/fio_adaga_mistica.webp",
    "caixa": [
-    61.667,
-    72.5,
-    5.677,
-    2.87
+    47.708,
+    81.204,
+    4.583,
+    3.519
    ]
   },
   "revolver": {
@@ -92,10 +92,10 @@
    "comp_m": 0.24,
    "fio": "img/bancada/fio_revolver.webp",
    "caixa": [
-    54.479,
-    28.981,
-    3.854,
-    4.907
+    43.49,
+    49.537,
+    4.948,
+    6.111
    ]
   },
   "pistola": {
@@ -103,10 +103,10 @@
    "comp_m": 0.217,
    "fio": "img/bancada/fio_pistola.webp",
    "caixa": [
-    54.583,
-    36.481,
-    3.542,
-    4.444
+    34.062,
+    49.815,
+    4.531,
+    5.37
    ]
   },
   "granadas": {
@@ -114,10 +114,10 @@
    "comp_m": 0.086,
    "fio": "img/bancada/fio_granadas.webp",
    "caixa": [
-    54.74,
-    50.185,
-    2.031,
-    4.259
+    53.646,
+    50.926,
+    2.448,
+    6.204
    ]
   },
   "garras": {
@@ -125,10 +125,10 @@
    "comp_m": 0.146,
    "fio": "img/bancada/fio_garras.webp",
    "caixa": [
-    34.844,
-    69.63,
-    3.073,
-    5.278
+    25.052,
+    80.37,
+    3.698,
+    6.019
    ]
   },
   "katana": {
@@ -136,10 +136,10 @@
    "comp_m": 1.008,
    "fio": "img/bancada/fio_katana.webp",
    "caixa": [
-    75.521,
-    66.574,
-    2.24,
-    25.093
+    46.875,
+    81.574,
+    19.115,
+    4.722
    ]
   },
   "espada_flamejante": {
@@ -147,10 +147,10 @@
    "comp_m": 1.51,
    "fio": "img/bancada/fio_espada_flamejante.webp",
    "caixa": [
-    10.99,
-    56.111,
-    5.938,
-    38.056
+    35.469,
+    83.704,
+    29.01,
+    8.426
    ]
   },
   "espadas_duplas": {
@@ -158,10 +158,10 @@
    "comp_m": 0.851,
    "fio": "img/bancada/fio_espadas_duplas.webp",
    "caixa": [
-    85.0,
-    71.667,
-    7.865,
-    22.13
+    65.729,
+    71.296,
+    10.625,
+    15.0
    ]
   }
  }
