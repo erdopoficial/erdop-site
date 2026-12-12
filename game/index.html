@@ -4667,6 +4667,14 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .dz-on .dz-seta.dz-lado,.dz-on .atd-bt.atd-fixa{transition:left .32s,right .32s,background .2s,box-shadow .2s}
 @media (prefers-reduced-motion:reduce){.dz-pg,.dz-pg-mais,.dz-on .dz-seta.dz-lado,.dz-on .atd-bt.atd-fixa{transition:none}}
 
+/* ===== v30 · a pagina aberta encolhe e fica entre as lombadas (a soma das lombadas e' constante, a largura da pagina nao muda) ===== */
+/* sem transicao: com a aba sem pintar quadros a transicao ficava parada no zero e a pagina nao encolhia */
+.dz-on.dz-revista .dz-slide{left:var(--pg-e,0px);right:var(--pg-d,0px)}
+.dz-on.dz-revista .dz-seta.dz-lado.e{left:calc(62px + var(--pg-e,0px))}
+.dz-on.dz-revista .dz-atalho{right:84px}
+.dz-on.dz-revista.dz-sala .dz-slide{left:0;right:0}
+@media (prefers-reduced-motion:reduce){.dz-on.dz-revista .dz-slide{transition:none}}
+
 </style>
 </head>
 <body>
@@ -9942,7 +9950,10 @@ var DZ=(function(){
         espera=setTimeout(function(){if(cx._arm===b&&b.matches(':hover'))abrir(b,'mouse parado na lombada');cx._arm=null},CALMO?900:520)});
       cx.addEventListener('mouseleave',function(){clearTimeout(espera);cx._arm=null});
       cx.addEventListener('mouseout',function(e){var b=e.target.closest('.dz-pg');if(b&&b===cx._arm&&!b.contains(e.relatedTarget)){clearTimeout(espera);cx._arm=null}});
-      pintar.paginas(0)})();
+      pintar.paginas(0);
+      /* a pagina aberta encolhe para caber entre as lombadas: a largura e' sempre a mesma (janela menos as cinco lombadas), so' muda o lado */
+      raiz.classList.add('dz-revista');setTimeout(function(){if(!ON){console.info('[paginas] sem slider nesta tela: a pagina nao encolhe');return}window.dispatchEvent(new Event('resize'));var r=slides[at].getBoundingClientRect();
+        console.info('[paginas] pagina aberta medida: '+Math.round(r.width)+' px de '+window.innerWidth+' (de '+Math.round(r.left)+' a '+Math.round(r.right)+'), lombadas somam '+(innerWidth-Math.round(r.width))+' px com a barra de rolagem')},8000)})();
     var pts=$('#dz-pontos');pts.innerHTML=slides.map(function(s,i){return '<button type="button" role="tab" aria-selected="'+(i?'false':'true')+'" data-k="'+i+'"><i></i><span>'+esc(s.getAttribute('data-rot'))+'</span></button>'}).join('');
     pts.addEventListener('click',function(e){var b=e.target.closest('button');if(b){gesto();irSlide(+b.getAttribute('data-k'),true)}});
     $('#dz-ant').addEventListener('click',function(){gesto();irSlide(tr>=.5?at:at-1)});
