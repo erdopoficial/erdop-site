@@ -1,0 +1,168 @@
+{
+ "_leia": "Gerado por Ferramentas/site/reorganizar/bancada_pos.py a partir do render do Blender (bancada_cena.py): mesa do Trellis com medida definida e cada arma no comprimento real.",
+ "imagem": "img/bancada/cena.jpg",
+ "ids": "img/bancada/ids.png",
+ "mesa_m": [
+  2.8,
+  1.5
+ ],
+ "faltam": [
+  "sniper"
+ ],
+ "armas": {
+  "cano_serrado": {
+   "i": 2,
+   "comp_m": 0.55,
+   "fio": "img/bancada/fio_cano_serrado.webp",
+   "caixa": [
+    23.021,
+    44.259,
+    9.635,
+    6.111
+   ]
+  },
+  "dmr": {
+   "i": 3,
+   "comp_m": 1.02,
+   "fio": "img/bancada/fio_dmr.webp",
+   "caixa": [
+    56.979,
+    16.296,
+    17.396,
+    12.778
+   ]
+  },
+  "fuzil": {
+   "i": 4,
+   "comp_m": 0.84,
+   "fio": "img/bancada/fio_fuzil.webp",
+   "caixa": [
+    57.969,
+    26.759,
+    14.635,
+    9.63
+   ]
+  },
+  "escopeta": {
+   "i": 5,
+   "comp_m": 1.0,
+   "fio": "img/bancada/fio_escopeta.webp",
+   "caixa": [
+    56.562,
+    36.019,
+    16.875,
+    8.611
+   ]
+  },
+  "smg": {
+   "i": 6,
+   "comp_m": 0.69,
+   "fio": "img/bancada/fio_smg.webp",
+   "caixa": [
+    58.906,
+    42.963,
+    11.927,
+    11.019
+   ]
+  },
+  "besta": {
+   "i": 7,
+   "comp_m": 0.85,
+   "fio": "img/bancada/fio_besta.webp",
+   "caixa": [
+    33.958,
+    31.204,
+    14.583,
+    21.296
+   ]
+  },
+  "adaga_mistica": {
+   "i": 8,
+   "comp_m": 0.334,
+   "fio": "img/bancada/fio_adaga_mistica.webp",
+   "caixa": [
+    33.021,
+    79.352,
+    6.823,
+    3.611
+   ]
+  },
+  "revolver": {
+   "i": 9,
+   "comp_m": 0.24,
+   "fio": "img/bancada/fio_revolver.webp",
+   "caixa": [
+    45.521,
+    78.611,
+    5.521,
+    4.537
+   ]
+  },
+  "pistola": {
+   "i": 10,
+   "comp_m": 0.217,
+   "fio": "img/bancada/fio_pistola.webp",
+   "caixa": [
+    52.396,
+    78.889,
+    4.948,
+    4.074
+   ]
+  },
+  "granadas": {
+   "i": 11,
+   "comp_m": 0.086,
+   "fio": "img/bancada/fio_granadas.webp",
+   "caixa": [
+    59.479,
+    77.593,
+    2.604,
+    5.556
+   ]
+  },
+  "garras": {
+   "i": 12,
+   "comp_m": 0.146,
+   "fio": "img/bancada/fio_garras.webp",
+   "caixa": [
+    40.521,
+    76.481,
+    3.49,
+    5.833
+   ]
+  },
+  "katana": {
+   "i": 13,
+   "comp_m": 1.008,
+   "fio": "img/bancada/fio_katana.webp",
+   "caixa": [
+    25.625,
+    16.944,
+    17.552,
+    4.444
+   ]
+  },
+  "espada_flamejante": {
+   "i": 14,
+   "comp_m": 1.51,
+   "fio": "img/bancada/fio_espada_flamejante.webp",
+   "caixa": [
+    21.25,
+    5.185,
+    26.042,
+    12.593
+   ]
+  },
+  "espadas_duplas": {
+   "i": 15,
+   "comp_m": 0.851,
+   "fio": "img/bancada/fio_espadas_duplas.webp",
+   "caixa": [
+    21.406,
+    20.463,
+    15.104,
+    16.574
+   ]
+  }
+ }
+}
