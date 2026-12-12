@@ -4460,6 +4460,47 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 @media (prefers-reduced-motion:reduce){.dz-on .dz-seta.dz-lado,.dz-on .dz-base::after{animation:none}}
 .dz-on #dz-s-passe.ps-enxuto .pt-vip{margin-top:2px}.dz-on #dz-s-passe.ps-enxuto .ps-trilha{translate:0 -16px}
 
+/* ===== v25 · pedido de 12/12, grupos A e B (segunda leva) ===== */
+/* A4: o atalho de conteudo de cada slide, fora do controlador: aba de HUD no canto de cima do proprio slide */
+.dz-atalho{display:none}
+.dz-on .dz-atalho{display:inline-flex;align-items:center;gap:10px;position:absolute;z-index:6;top:calc(var(--topo) + 18px);right:84px;padding:9px 16px;border:1px solid var(--fio);border-left:3px solid var(--vivo);
+  background:rgba(9,9,11,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:700 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--osso);cursor:var(--cur-at);
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);transition:background .25s,box-shadow .25s,translate .25s}
+.dz-on .dz-atalho:hover,.dz-on .dz-atalho:focus-visible{background:rgba(185,28,28,.34);box-shadow:0 0 26px rgba(239,68,68,.4);translate:0 2px}
+.dz-on .dz-atalho i{font-style:normal;color:var(--vivo);animation:dz-atalho-desce 1.6s ease-in-out infinite}
+@keyframes dz-atalho-desce{50%{translate:0 3px}}
+.dz-on #dz-s-praga.pg-espera .dz-atalho{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.dz-on .dz-atalho i{animation:none}}
+/* B3: o slide final da cinematica: o quadro grande no centro, o resto escuro */
+#dz-s-cine{position:relative;background:#050506}
+#dz-s-cine .ci-fundo{position:absolute;inset:0;overflow:hidden}
+#dz-s-cine .ci-fundo img{width:100%;height:100%;object-fit:cover;opacity:.3;filter:blur(14px) saturate(.8);scale:1.08}
+#dz-s-cine .ci-fundo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 20%,rgba(5,5,6,.86) 78%)}
+#dz-s-cine .ci-meio{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:100%;padding:calc(var(--topo) + 20px) 96px 108px;box-sizing:border-box}
+.dz-off #dz-s-cine .ci-meio{min-height:0;padding:40px 16px}
+#dz-s-cine .cine-caixa{position:relative;inset:auto;left:auto;right:auto;bottom:auto;display:block;width:min(900px,100%,calc((100vh - 330px) * 1.62));padding:10px;background:rgba(5,5,7,.8);
+  box-shadow:0 0 0 1px var(--fio),0 0 70px rgba(239,68,68,.22),0 30px 80px rgba(0,0,0,.7);opacity:1;translate:none;filter:none}
+#dz-s-cine .cine-caixa .cc-play{display:block;width:100%}
+#dz-s-cine .cine-caixa .cc-play img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+#dz-s-cine .cine-caixa .cc-play i{width:84px;height:84px;top:calc((100% - 44px) / 2);animation:ci-chama 2.2s ease-out infinite}
+#dz-s-cine .cine-caixa .cc-play i::after{border-left-width:24px;border-block-width:15px}
+@keyframes ci-chama{0%{box-shadow:0 0 0 0 rgba(255,45,58,.6),0 0 26px rgba(255,45,58,.6)}100%{box-shadow:0 0 0 26px rgba(255,45,58,0),0 0 26px rgba(255,45,58,.6)}}
+@media (prefers-reduced-motion:reduce){#dz-s-cine .cine-caixa .cc-play i{animation:none}}
+/* A9: a atendente como balao fixo, acima do controlador */
+.dz-on .atd-bt.atd-fixa{position:fixed;right:20px;bottom:104px;z-index:61}
+
+/* B1: a revoada 2D por cima da cena do heroi (nao toma clique) */
+.pg-revoada{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+/* A9 (ajuste): a atendente vira so' o retrato redondo, abaixo da seta da direita, para nao cobrir os controles da maquete; o rotulo abre ao passar o mouse */
+.dz-on .atd-bt.atd-fixa{right:14px;bottom:auto;top:calc(50% + 62px);gap:0;min-height:0;padding:3px}
+.dz-on .atd-bt.atd-fixa #atd-bt-t{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s ease,padding .35s ease;padding:0}
+.dz-on .atd-bt.atd-fixa:is(:hover,:focus-visible) #atd-bt-t{max-width:220px;padding:0 14px 0 10px}
+.dz-on .atd-bt.atd-fixa .atd-dica{right:calc(100% + 10px);bottom:8px;border-radius:12px 12px 2px 12px}
+/* A4 (ajuste por slide): na loja o canto de cima e' da atendente, o atalho desce; no radio ele sobe para nao encostar no titulo */
+.dz-on #dz-s-loja .dz-atalho{top:auto;bottom:112px}
+.dz-on #dz-s-radio .dz-atalho{top:calc(var(--topo) + 2px)}
+#dz-s-cine .cine-caixa .cc-play i{left:50%;translate:-50% -50%;margin:0}
+
 </style>
 </head>
 <body>
@@ -5958,7 +5999,7 @@ function abrirCeu(){
          (rolagem 0) e a interseção aparecia como um disco de borda dura. Agora a profundidade da nuvem acompanha a da lua: as escuras sempre atrás, os dois véus sempre na frente. */
       var dc=dir(G.luaAz+u.az,G.luaEl+u.el),dist=(zLua+(nv.renderOrder===2?-420:420))/Math.max(.3,dc.dot(frente)),kd=dist/5600;
       nv.position.copy(cam.position).addScaledVector(dc,dist);nv.scale.set(u.esc*1.9*kd,u.esc*.62*kd,1)});
-    uMor.uT.value=CALMO?7.3:t;uMor.uP.value=p;uMor.uLua.value.copy(cam.position).addScaledVector(dl,1750);
+    tmp.copy(luaEixo.position).project(cam);window.__dzLua=[tmp.x*.5+.5,.5-tmp.y*.5,RLUA/DLUA/Math.tan(cam.fov*Math.PI/360)*.5];uMor.uT.value=CALMO?7.3:t;uMor.uP.value=p;uMor.uLua.value.copy(cam.position).addScaledVector(dl,1750);
     P.r.render(cena,cam);
   });
   if(!P){cv.remove();return}
@@ -8761,7 +8802,7 @@ function abrirAtendente(D,S){
   /* enquanto o cliente digita, ela escuta (atenta); se ele apaga tudo, volta ao neutro */
   $('#atd-in').addEventListener('input',function(){if(emFala)return;cara(this.value.trim()?'atenta':'neutra')});
   var dicaFeita=false,dica=document.createElement('span');dica.className='atd-dica';dica.setAttribute('aria-hidden','true');dica.textContent='Posso ajudar?';bt.appendChild(dica);
-  function botao(){var on=viu&&naLoja&&m.hidden;bt.classList.toggle('on',on);bt.tabIndex=on?0:-1;
+  function botao(){var on=((viu&&naLoja)||(bt.classList.contains('atd-fixa')&&document.documentElement.classList.contains('dz-on')))&&m.hidden;bt.classList.toggle('on',on);bt.tabIndex=on?0:-1;
     if(on&&!dicaFeita){dicaFeita=true;bt.classList.add('dica');setTimeout(function(){bt.classList.remove('dica')},4200)}
     if(!on)bt.classList.remove('dica');recuar()}
   function abrir(conversa,gatilho){
@@ -9541,7 +9582,7 @@ var DZ=(function(){
       else if(!veu.hidden){veu.hidden=true}}
     $$('#dz-pontos button').forEach(function(b,i){var s=i===(t>=.5?k+1:k);b.setAttribute('aria-selected',s?'true':'false');b.tabIndex=s?0:-1});
     var foco=t>=.5?k+1:k,nome=slides[foco].getAttribute('data-dz'),m=MAIS[nome],bt=$('#dz-mais');
-    if(bt){bt.hidden=!m;if(m){$('#dz-mais-t').textContent=m[2];bt.setAttribute('data-dz-abre',m[0]);bt.setAttribute('data-dz-alvo',m[1])}}
+    if(bt)bt.hidden=true; /* pedido de 12/12 (A4): o atalho de conteudo mora dentro do slide (.dz-atalho) */
     dz.setAttribute('data-at',nome);
     if(mudou||pintar._nome!==nome){pintar._nome=nome;chegou(nome)}
   }
@@ -9631,7 +9672,13 @@ var DZ=(function(){
       ar.innerHTML='<div class="mw"><img class="mw-mapa" src="img/mapa_praga_linhas.svg" alt="" decoding="async"><i class="mw-varre"></i>'+
         '<div class="mw-mira"><i class="mw-vista"></i><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="92"/><path d="'+tr+'"/><path class="f" d="M120 4V70M120 170V236M4 120H70M170 120H236"/><path d="M112 120H128M120 112V128"/><path class="c" d="M18 40V18H40M200 18H222V40M222 200V222H200M40 222H18V200"/></svg>'+
         '<p class="mw-rot"><b>Alvo marcado</b><span>Praha · Hradčany</span><small>50.0909 N · 14.4005 E</small></p></div><i class="mw-flash"></i></div>'})();
-slides=$$('.dz-slide',dz);N=slides.length;
+/* pedido de 12/12 (B3): a cinematica ganha o ULTIMO slide; no primeiro o assunto e' explorar a maquete */
+    (function(){var c=$('#cinematica'),u=$('#dz-s-radio');if(!c||!u){console.warn('[cinematica] slide final NAO criado: falta '+(c?'o slide do radio':'a caixa #cinematica'));return}
+      var s=document.createElement('div');s.className='dz-slide';s.id='dz-s-cine';s.setAttribute('data-dz','cine');s.setAttribute('data-rot','Cinemática');s.setAttribute('data-tz','dial');
+      s.innerHTML='<div class="ci-fundo" aria-hidden="true"><img src="img/cine_relampago.jpg" alt="" loading="lazy"></div><div class="ci-meio"><p class="dz-moldura"><span>Primeira amostra</span><i></i><span>A cinemática de abertura</span></p></div>';
+      u.after(s);s.querySelector('.ci-meio').appendChild(c);
+      console.info('[cinematica] caixa movida do slide 1 para o slide final (#dz-s-cine); slides agora: '+$$('.dz-slide',dz).length)})();
+    slides=$$('.dz-slide',dz);N=slides.length;
     ON=PRESO;raiz.classList.add(ON?'dz-on':'dz-off');
     if(!ON){slides.forEach(function(s){s.classList.add('on')});return}
     /* referencia 1: horizonte do fundo infinito (foto real de Praga a noite, linha vermelha do gas, nevoa) atras da maquete */
@@ -9648,6 +9695,41 @@ slides=$$('.dz-slide',dz);N=slides.length;
     if(ab)ab._dz=function(){return P.ceu};
     slides.forEach(function(s,i){s.classList.toggle('on',i===0);s.classList.toggle('dz-fora',i!==0)});
     (function(){var bs=$('.dz-base'),pp=$('#dz-pontos'),a=$('#dz-ant'),d=$('#dz-prox');if(bs&&pp&&a&&d){bs.insertBefore(a,pp);pp.after(d)}})();
+    /* pedido de 12/12 (A4): no controlador ficam so' pausa, anterior, slides, proximo e pular; o atalho de cada slide vai para junto do conteudo */
+    (function(){var n=0;slides.forEach(function(s){var m=MAIS[s.getAttribute('data-dz')];if(!m)return;var b=document.createElement('button');b.type='button';b.className='dz-atalho';
+        b.setAttribute('data-dz-abre',m[0]);b.setAttribute('data-dz-alvo',m[1]);b.innerHTML='<span>'+esc(m[2])+'</span><i aria-hidden="true">&#8595;</i>';s.appendChild(b);n++});
+      console.info('[controlador] '+n+' atalhos de conteudo movidos para dentro dos slides; no controlador: pausa, anterior, slides, proximo, pular')})();
+    /* pedido de 12/12 (A9): a atendente volta como balao fixo em todos os slides (sai de dentro da loja, que fica invisivel fora da vez) */
+    (function(){var a=$('#atd-bt');if(!a){console.warn('[atendente] botao #atd-bt nao existe: balao fixo NAO ligado');return}document.body.appendChild(a);a.classList.add('atd-fixa');
+      window.dispatchEvent(new Event('scroll'));console.info('[atendente] balao fixo ligado no slider; visivel='+a.classList.contains('on'))})();
+    /* pedido de 12/12 (B1): os morcegos saem da lua e voam ate' o titulo do jogo, crescendo no caminho. Camada 2D por cima da cena:
+       o ceu 3D fica atras da foto do horizonte e os dele saiam apagados. Para fora do slide 1, na sala de operacoes e com a aba escondida. */
+    (function(){var sp=$('#dz-s-praga'),lg=$('#abertura .copy .logo');if(!sp||!lg){console.warn('[morcegos] revoada NAO ligada: falta '+(sp?'o titulo (.logo)':'o slide 1'));return}
+      var cv=document.createElement('canvas');cv.className='pg-revoada';cv.setAttribute('aria-hidden','true');sp.appendChild(cv);
+      var x=cv.getContext('2d'),NB=30,B=[],W=0,H=0,dpr=1,t0=0,vistos=0,avisou=false;
+      for(var i=0;i<NB;i++)B.push({f:Math.random(),v:.045+Math.random()*.035,a:Math.random(),b:Math.random(),c:Math.random(),bate:9+Math.random()*6});
+      function medir(){dpr=Math.min(2,window.devicePixelRatio||1);W=sp.clientWidth;H=sp.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
+      function asa(s,f){x.beginPath();x.moveTo(0,-.1*s);for(var k=-1;k<=1;k+=2){x.moveTo(0,-.12*s);
+          x.quadraticCurveTo(k*.3*s,-.5*s*f-.08*s,k*s,-.34*s*f);x.quadraticCurveTo(k*.8*s,-.04*s*f,k*.7*s,.14*s);x.quadraticCurveTo(k*.58*s,-.02*s,k*.44*s,.2*s);
+          x.quadraticCurveTo(k*.3*s,.02*s,k*.14*s,.24*s);x.lineTo(0,.3*s)}
+        x.fill();x.beginPath();x.ellipse(0,.04*s,.09*s,.2*s,0,0,6.283);x.fill()}
+      function quadro(ms){requestAnimationFrame(quadro);
+        var vivo=sp.classList.contains('on')&&!explora&&!document.hidden;if(!vivo){if(cv._sujo){x.clearRect(0,0,cv.width,cv.height);cv._sujo=false}return}
+        if(sp.clientWidth!==W||sp.clientHeight!==H)medir();
+        var L=window.__dzLua,rs=sp.getBoundingClientRect(),rl=lg.getBoundingClientRect();if(!L||!rl.width)return;
+        var t=CALMO?7.3:ms/1000,lx=L[0]*W,ly=L[1]*H,lr=Math.max(30,L[2]*H),tx=rl.left-rs.left+rl.width*.5,ty=rl.top-rs.top+rl.height*.45;
+        x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);cv._sujo=true;vistos=0;
+        for(var i=0;i<NB;i++){var m=B[i],u=(t*m.v+m.f)%1,v=1-u,
+            ax=lx+(m.a-.5)*lr*1.3,ay=ly+(m.b-.5)*lr*1.1,bx=tx+(m.c-.5)*rl.width*.9,by=ty+(m.a-.5)*rl.height*.7,
+            cx=(ax+bx)*.5+(m.b-.5)*W*.22,cy=Math.min(ay,by)-H*(.06+.2*m.c),
+            px=v*v*ax+2*v*u*cx+u*u*bx+Math.sin(t*1.3+m.a*40)*8,py=v*v*ay+2*v*u*cy+u*u*by+Math.cos(t*1.1+m.b*40)*6,
+            dx=2*v*(cx-ax)+2*u*(bx-cx),dy=2*v*(cy-ay)+2*u*(by-cy),
+            s=(5+34*u*u)*(.7+.6*m.c),al=Math.min(1,u/.07)*Math.min(1,(1-u)/.12);
+          if(al<=.01)continue;vistos++;
+          x.save();x.translate(px,py);x.rotate(Math.atan2(dy,dx)*.22+(dx<0?.0:0));x.globalAlpha=al;
+          x.shadowColor='rgba(239,30,45,'+(.25+.5*u).toFixed(2)+')';x.shadowBlur=4+10*u;x.fillStyle='#070405';asa(s,Math.sin(t*m.bate+m.f*30));x.restore()}
+        if(!avisou&&vistos){avisou=true;console.info('[morcegos] revoada no ar: '+vistos+' de '+NB+' desenhados, da lua ('+Math.round(lx)+','+Math.round(ly)+') ao titulo ('+Math.round(tx)+','+Math.round(ty)+') px')}}
+      medir();requestAnimationFrame(quadro)})();
     var pts=$('#dz-pontos');pts.innerHTML=slides.map(function(s,i){return '<button type="button" role="tab" aria-selected="'+(i?'false':'true')+'" data-k="'+i+'"><i></i><span>'+esc(s.getAttribute('data-rot'))+'</span></button>'}).join('');
     pts.addEventListener('click',function(e){var b=e.target.closest('button');if(b){gesto();irSlide(+b.getAttribute('data-k'),true)}});
     $('#dz-ant').addEventListener('click',function(){gesto();irSlide(tr>=.5?at:at-1)});
