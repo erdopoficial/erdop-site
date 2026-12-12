@@ -4739,6 +4739,16 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .dz-on #tp-cta{transition:opacity .5s,visibility 0s}
 .dz-on.dz-dentro #tp-cta,.dz-on.rn-entrando #tp-cta{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s,visibility 0s .5s}
 
+/* ===== v36 · 12/12 noite: runas como seletor (tela embacada, runas em destaque) ===== */
+.rn-veu{position:fixed;inset:0;z-index:198;pointer-events:none;opacity:0;background:rgba(4,3,4,.58);backdrop-filter:blur(7px) saturate(.7);-webkit-backdrop-filter:blur(7px) saturate(.7);transition:opacity .35s ease}
+.rn-foco .rn-veu{opacity:1}
+.rn-foco #trilho{z-index:200}
+.rn-foco #trilho .tr-rot{opacity:1;translate:0 0}
+.rn-foco #trilho .tr-ic{scale:1.12}
+.rn-foco #trilho .tr-bt{color:var(--osso)}
+.rn-foco #trilho .tr-ic svg.tr-runa{stroke:#fff3d2;filter:drop-shadow(0 0 5px #ffd98a)}
+@media (prefers-reduced-motion:reduce){.rn-veu{transition:none}}
+
 </style>
 </head>
 <body>
@@ -10062,6 +10072,15 @@ var DZ=(function(){
     (function(){var tr=$('#trilho');if(!tr||getComputedStyle(tr).display==='none'){console.info('[runas] sem trilho nesta largura: coluna e entrada nao montadas');return}
       var col=document.createElement('i');col.className='rn-col';col.setAttribute('aria-hidden','true');document.body.appendChild(col);raiz.classList.add('rn-coluna');
       var itens=$$('.tr-item',tr);
+      /* pedido de 12/12 (noite): as runas como seletor. Mouse em cima: a tela embaca e as runas ganham destaque com os nomes;
+         clicar numa avanca; afastar o mouse devolve a tela como estava */
+      (function(){var veu=document.createElement('i');veu.className='rn-veu';veu.setAttribute('aria-hidden','true');document.body.appendChild(veu);var sai=0,aberto=false;
+        function foco(liga,porque){clearTimeout(sai);if(liga===aberto)return;aberto=liga;raiz.classList.toggle('rn-foco',liga);
+          console.info('[runas] seletor '+(liga?'ABERTO: tela embacada, '+itens.length+' runas em destaque':'fechado ('+porque+')'))}
+        tr.addEventListener('mouseenter',function(){if(!raiz.classList.contains('rn-entrando'))foco(true)});
+        tr.addEventListener('mouseleave',function(){clearTimeout(sai);sai=setTimeout(function(){foco(false,'mouse afastou')},380)});
+        tr.addEventListener('click',function(e){if(e.target.closest('a,.tr-bt'))setTimeout(function(){if(!tr.querySelector('.tr-bt[aria-expanded="true"]'))foco(false,'runa escolhida')},60)});
+        document.addEventListener('keydown',function(e){if(e.key==='Escape'&&aberto)foco(false,'Esc')})})();
       setTimeout(function(){var s=slides[at].getBoundingClientRect(),r=tr.getBoundingClientRect(),ic=$('.tr-ic',tr).getBoundingClientRect();
         console.info('[runas] coluna propria: runas de x='+Math.round(ic.left)+' a '+Math.round(ic.right)+' px, o slide comeca em x='+Math.round(s.left)+' ('+(s.left>=ic.right?'sem sobreposicao':'SOBREPOE '+Math.round(ic.right-s.left)+' px')+')')},5200);
       /* entrada: so' as runas no centro, sob a logo; cada uma voa para o seu lugar e o slider e' revelado no fim */

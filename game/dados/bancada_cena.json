@@ -82,9 +82,9 @@
    "fio": "img/bancada/fio_adaga_mistica.webp",
    "caixa": [
     63.594,
-    75.0,
-    6.354,
-    3.519
+    75.093,
+    6.406,
+    3.796
    ]
   },
   "revolver": {
@@ -125,9 +125,9 @@
    "comp_m": 0.146,
    "fio": "img/bancada/fio_garras.webp",
    "caixa": [
-    69.219,
-    78.519,
-    3.438,
+    69.01,
+    80.185,
+    3.646,
     6.111
    ]
   },
@@ -136,9 +136,9 @@
    "comp_m": 1.008,
    "fio": "img/bancada/fio_katana.webp",
    "caixa": [
-    44.531,
-    78.796,
-    18.438,
+    44.792,
+    80.278,
+    18.333,
     4.444
    ]
   },
@@ -147,10 +147,10 @@
    "comp_m": 1.51,
    "fio": "img/bancada/fio_espada_flamejante.webp",
    "caixa": [
-    33.906,
-    81.667,
-    28.333,
-    8.241
+    33.958,
+    81.852,
+    28.073,
+    8.611
    ]
   },
   "espadas_duplas": {
@@ -159,9 +159,9 @@
    "fio": "img/bancada/fio_espadas_duplas.webp",
    "caixa": [
     31.615,
-    72.87,
-    15.729,
-    9.074
+    72.963,
+    15.625,
+    9.722
    ]
   }
  }
