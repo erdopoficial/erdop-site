@@ -4704,6 +4704,24 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 /* o slide da cinematica era position:relative (regra por id vencia a do slider) e ficava com a altura do conteudo: o video nao enchia a tela */
 .dz-on #dz-s-cine{position:absolute}
 
+/* ===== v33 · pedido de 12/12 (tarde): coluna propria das runas e entrada (runas no centro, depois cada uma no seu canto) ===== */
+.rn-col{display:none}
+.dz-on.rn-coluna{--rn-l:56px}
+.dz-on.rn-coluna.dz-dentro .rn-col{display:block;position:fixed;left:0;top:var(--topo);bottom:0;width:var(--rn-l);z-index:39;pointer-events:none;
+  background:linear-gradient(90deg,#050506,#0b090a);border-right:1px solid rgba(239,68,68,.32);box-shadow:8px 0 22px rgba(0,0,0,.55)}
+.dz-on.rn-coluna.dz-revista .dz-slide{left:calc(var(--rn-l) + var(--pg-e,0px))}
+.dz-on.rn-coluna.dz-revista.dz-sala .dz-slide{left:var(--rn-l);right:0}
+.dz-on.rn-coluna.dz-dentro:not(.dz-sala) .dz-seta.dz-lado.e{left:calc(var(--rn-l) + 12px + var(--pg-e,0px))}
+.dz-on.rn-coluna .dz-pg{--pg-base:var(--rn-l)}
+.rn-intro{position:fixed;inset:0;z-index:300;background:radial-gradient(ellipse at 50% 52%,#170708 0%,#050506 62%);opacity:1;transition:opacity .8s ease;display:grid;place-items:start center}
+.rn-intro img{margin-top:22vh;width:min(420px,46vw);height:auto;filter:drop-shadow(0 0 26px rgba(239,68,68,.55));animation:rn-logo 1.4s ease-out both}
+.rn-intro.some{opacity:0;pointer-events:none}
+@keyframes rn-logo{0%{opacity:0;scale:.94}100%{opacity:1;scale:1}}
+.rn-entrando #trilho{z-index:301}
+.rn-entrando #trilho .tr-rot,.rn-entrando #trilho .tr-drop{display:none!important}
+.rn-entrando #trilho .tr-bt{pointer-events:none}
+.rn-entrando #trilho .tr-ic svg.tr-runa{stroke:#fff3d2;filter:drop-shadow(0 0 6px #ffd98a) drop-shadow(0 0 14px rgba(239,68,68,.8))}
+
 </style>
 </head>
 <body>
@@ -10010,6 +10028,31 @@ var DZ=(function(){
       /* a pagina aberta encolhe para caber entre as lombadas: a largura e' sempre a mesma (janela menos as cinco lombadas), so' muda o lado */
       raiz.classList.add('dz-revista');setTimeout(function(){if(!ON){console.info('[paginas] sem slider nesta tela: a pagina nao encolhe');return}window.dispatchEvent(new Event('resize'));var r=slides[at].getBoundingClientRect();
         console.info('[paginas] pagina aberta medida: '+Math.round(r.width)+' px de '+window.innerWidth+' (de '+Math.round(r.left)+' a '+Math.round(r.right)+'), lombadas somam '+(innerWidth-Math.round(r.width))+' px com a barra de rolagem')},8000)})();
+    /* pedido de 12/12 (tarde): coluna propria das runas. O slider comeca depois dela, entao nenhuma runa fica por cima de botao do slide */
+    (function(){var tr=$('#trilho');if(!tr||getComputedStyle(tr).display==='none'){console.info('[runas] sem trilho nesta largura: coluna e entrada nao montadas');return}
+      var col=document.createElement('i');col.className='rn-col';col.setAttribute('aria-hidden','true');document.body.appendChild(col);raiz.classList.add('rn-coluna');
+      var itens=$$('.tr-item',tr);
+      setTimeout(function(){var s=slides[at].getBoundingClientRect(),r=tr.getBoundingClientRect(),ic=$('.tr-ic',tr).getBoundingClientRect();
+        console.info('[runas] coluna propria: runas de x='+Math.round(ic.left)+' a '+Math.round(ic.right)+' px, o slide comeca em x='+Math.round(s.left)+' ('+(s.left>=ic.right?'sem sobreposicao':'SOBREPOE '+Math.round(ic.right-s.left)+' px')+')')},5200);
+      /* entrada: so' as runas no centro, sob a logo; cada uma voa para o seu lugar e o slider e' revelado no fim */
+      if(CALMO||!itens.length){console.info('[runas] entrada sem animacao (movimento reduzido)');return}
+      var veu=document.createElement('div');veu.className='rn-intro';veu.setAttribute('aria-hidden','true');veu.innerHTML='<img src="img/bestial.png" alt="">';document.body.appendChild(veu);
+      raiz.classList.add('rn-entrando');
+      var n=itens.length,passo=Math.min(74,(window.innerWidth-200)/n),cx=window.innerWidth/2,cy=window.innerHeight*.56;
+      itens.forEach(function(li,i){var q=$('.tr-ic',li).getBoundingClientRect(),dx=cx+(i-(n-1)/2)*passo-(q.left+q.width/2),dy=cy-(q.top+q.height/2);
+        li.style.transition='none';li.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale(1.9)';li.style.opacity='0'});
+      void tr.offsetWidth;
+      itens.forEach(function(li,i){li.style.transition='opacity .5s ease '+(i*60)+'ms';li.style.opacity='1'});
+      var T0=1500,CADA=95,VOO=820;
+      setTimeout(function(){itens.forEach(function(li,i){li.style.transition='transform '+VOO+'ms cubic-bezier(.6,.05,.2,1) '+(i*CADA)+'ms';li.style.transform='none'})},T0);
+      var fim=T0+(n-1)*CADA+VOO;
+      setTimeout(function(){veu.classList.add('some');raiz.classList.remove('rn-entrando');
+        itens.forEach(function(li){li.style.transition='';li.style.transform='';li.style.opacity=''});
+        var q=$('.tr-ic',itens[0]).getBoundingClientRect();
+        console.info('[runas] entrada concluida em '+fim+' ms: '+n+' runas foram do centro ao canto (a primeira parou em x='+Math.round(q.left)+', y='+Math.round(q.top)+'); slider revelado');
+        setTimeout(function(){veu.remove()},900)},fim+120);
+      /* se algo travar, o veu nunca fica preso na frente do site */
+      setTimeout(function(){if(veu.parentNode){veu.remove();raiz.classList.remove('rn-entrando');console.warn('[runas] entrada demorou demais: veu removido a forca')}},fim+4000)})();
     var pts=$('#dz-pontos');pts.innerHTML=slides.map(function(s,i){return '<button type="button" role="tab" aria-selected="'+(i?'false':'true')+'" data-k="'+i+'"><i></i><span>'+esc(s.getAttribute('data-rot'))+'</span></button>'}).join('');
     pts.addEventListener('click',function(e){var b=e.target.closest('button');if(b){gesto();irSlide(+b.getAttribute('data-k'),true)}});
     $('#dz-ant').addEventListener('click',function(){gesto();irSlide(tr>=.5?at:at-1)});
