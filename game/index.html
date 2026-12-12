@@ -9820,7 +9820,7 @@ slides=$$('.dz-slide',dz);N=slides.length;
         cx.addEventListener('click',function(){if(quente)quente.bt.click()});
         function medir(){var H=sl.clientHeight,h=Math.max(240,H-150),w=h*16/9;cx.style.width=w+'px';cx.style.height=h+'px'}   /* cabe entre o titulo e o controlador, inteira */
         medir();window.addEventListener('resize',medir);
-        var placa=document.createElement('p');placa.className='ar-mesa mono';placa.innerHTML='Bancada <b>'+B.mesa_m[0].toFixed(2).replace('.',',')+' × '+B.mesa_m[1].toFixed(2).replace('.',',')+' m</b> · cada arma no comprimento real';sl.appendChild(placa);
+        var placa=document.createElement('p');placa.className='ar-mesa mono';placa.innerHTML='Sala de arsenal · mesa <b>'+B.mesa_m[0].toFixed(2).replace('.',',')+' × '+B.mesa_m[1].toFixed(2).replace('.',',')+' m</b> · cada arma no comprimento real';sl.appendChild(placa);
         sl.classList.add('ar-render');
         console.info('[armas] bancada renderizada: mesa de '+B.mesa_m[0]+' x '+B.mesa_m[1]+' m, '+n+' armas com contorno e medida'+((B.faltam||[]).length?', fora do render: '+B.faltam.join(', '):''));
       }).catch(function(e){console.warn('[armas] bancada renderizada nao carregou ('+(e&&e.message)+'): fica a bancada em imagem')});
