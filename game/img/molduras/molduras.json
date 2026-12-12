@@ -52,5 +52,29 @@
   "h": 205,
   "kb": 40,
   "cobertura": 0.82
+ },
+ "fundo_praga": {
+  "w": 1344,
+  "h": 756,
+  "kb": 85,
+  "cobertura": 1.0
+ },
+ "celular": {
+  "w": 305,
+  "h": 629,
+  "kb": 10,
+  "cobertura": 0.128
+ },
+ "painel_vidro": {
+  "w": 387,
+  "h": 477,
+  "kb": 17,
+  "cobertura": 0.974
+ },
+ "radio": {
+  "w": 1144,
+  "h": 313,
+  "kb": 39,
+  "cobertura": 0.997
  }
 }

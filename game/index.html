@@ -4254,6 +4254,22 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .pt-vip>.orn-cv{display:none!important}
 .pt-vip,.pt-vip.tem3d{border-image:url(img/molduras/botao_ouro.webp) 0 190 fill / 0 64px stretch!important;background:none!important;color:#1a1205!important;text-shadow:0 1px 0 rgba(255,236,170,.55)!important;font-weight:700;min-height:74px}
 
+/* ===== v20 (11/12) · segunda leva de peças do Gemini: fundo de Praga, celular e rádio ===== */
+/* fundo pintado atrás das seções de texto (no computador fica parado enquanto a página rola; no celular não entra, pelo peso) */
+@media (min-width:761px){#bl-triade,#bl-regras,#combate,#vampiro,#clas,#bl-tregua{background-image:linear-gradient(180deg,rgba(9,9,11,.9),rgba(9,9,11,.74) 30%,rgba(9,9,11,.8) 70%,rgba(9,9,11,.94)),url(img/molduras/fundo_praga.jpg)!important;background-size:cover!important;background-position:center!important;background-attachment:fixed!important;background-repeat:no-repeat!important}}
+/* celular: o corpo de titânio da imagem por cima da tela, cantos preservados */
+.lr-fone{border-color:transparent!important;box-shadow:none!important}
+.lr-fone::after{content:"";position:absolute;inset:-9px;border:34px solid transparent;border-image:url(img/molduras/celular.webp) 70 60 / 34px stretch;pointer-events:none;z-index:6;filter:drop-shadow(0 18px 30px rgba(0,0,0,.7))}
+.lr-fone>.fone-ilha{opacity:0}
+/* rádio do topo: a frente de alumínio com os dois botões; o nome da estação fica no visor */
+@media (min-width:761px){
+.tp-radio{background:url(img/molduras/radio.webp) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 5px 10px rgba(0,0,0,.65));border-radius:0!important;box-sizing:border-box;width:238px!important;height:64px!important;padding:9px 56px 0!important;align-items:flex-start!important;justify-content:center;gap:0!important}
+.tp-radio .tp-disco{position:absolute;left:5.2%;top:22%;width:11%;aspect-ratio:1;height:auto;opacity:.0}
+.tp-radio .tp-onda{display:none}
+.tp-radio .tp-disco{display:none!important}
+.tp-radio .tp-txt{color:#ff6a55;text-shadow:0 0 8px rgba(255,60,40,.7);transform:scale(.74);transform-origin:top center;white-space:nowrap}
+}
+
 </style>
 </head>
 <body>
