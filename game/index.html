@@ -4675,6 +4675,35 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .dz-on.dz-revista.dz-sala .dz-slide{left:0;right:0}
 @media (prefers-reduced-motion:reduce){.dz-on.dz-revista .dz-slide{transition:none}}
 
+/* ===== v31 · imagem da pagina na lombada aberta ===== */
+.dz-pg-img{display:block;flex:none;width:100%;aspect-ratio:4/3;border:1px solid rgba(239,68,68,.45);background:#0c0a0b center/cover no-repeat;opacity:0;transition:opacity .3s;filter:saturate(.85) contrast(1.05)}
+.dz-pg-img.ok{opacity:1}.dz-pg-img[hidden]{display:none}
+.dz-pg-mais{padding-top:40px}
+
+/* ===== v32 · cinematica na area inteira do slide: video esmaecido ao fundo, o play acende a cena ===== */
+.ci-filme{display:none}
+.dz-on #dz-s-cine.ci-cheio .ci-fundo img{display:none}
+.dz-on #dz-s-cine.ci-cheio .ci-filme{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;opacity:.36;filter:saturate(.7) brightness(.8);transition:opacity 1.1s ease,filter 1.1s ease}
+.dz-on #dz-s-cine.ci-cheio .ci-fundo::after{transition:opacity 1.1s ease;background:radial-gradient(ellipse at 50% 48%,transparent 26%,rgba(5,5,6,.82) 82%)}
+.dz-on #dz-s-cine.ci-cheio.ci-tocando .ci-filme{opacity:1;filter:none}
+.dz-on #dz-s-cine.ci-cheio.ci-tocando .ci-fundo::after{opacity:0}
+.dz-on #dz-s-cine.ci-cheio.ci-tocando .ci-fundo{z-index:4}
+.dz-on #dz-s-cine.ci-cheio .ci-meio{transition:opacity .6s ease;gap:26px}
+.dz-on #dz-s-cine.ci-cheio.ci-tocando .ci-meio{opacity:0;pointer-events:none}
+.dz-on #dz-s-cine.ci-cheio .cine-caixa{width:auto;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dz-on #dz-s-cine.ci-cheio .cine-caixa::before,.dz-on #dz-s-cine.ci-cheio .cine-caixa::after{display:none}
+.dz-on #dz-s-cine.ci-cheio .cc-fita,.dz-on #dz-s-cine.ci-cheio .cc-play img{display:none}
+.dz-on #dz-s-cine.ci-cheio .cc-play{display:flex;flex-direction:column;align-items:center;gap:18px;width:auto;background:none;overflow:visible;text-align:center}
+.dz-on #dz-s-cine.ci-cheio .cc-play i{position:relative;left:auto;top:auto;translate:none;margin:0;width:132px;height:132px;border-width:2px}
+.dz-on #dz-s-cine.ci-cheio .cc-play i::after{border-left-width:38px;border-block-width:24px}
+.dz-on #dz-s-cine.ci-cheio .cc-play span{background:none;padding:0}
+.dz-on #dz-s-cine.ci-cheio .cc-play b{font-size:14px}.dz-on #dz-s-cine.ci-cheio .cc-play small{font-size:11px}
+.dz-on #dz-s-cine.ci-cheio .cc-play:hover i{background:var(--sangue);box-shadow:0 0 60px rgba(255,45,58,.9)}
+.dz-on.ci-play .dz-base,.dz-on.ci-play .dz-pgs,.dz-on.ci-play .dz-seta.dz-lado,.dz-on.ci-play .atd-bt.atd-fixa{opacity:0;pointer-events:none;transition:opacity .6s}
+@media (prefers-reduced-motion:reduce){.dz-on #dz-s-cine.ci-cheio .ci-filme,.dz-on #dz-s-cine.ci-cheio .ci-fundo::after,.dz-on #dz-s-cine.ci-cheio .ci-meio{transition:none}}
+/* o slide da cinematica era position:relative (regra por id vencia a do slider) e ficava com a altura do conteudo: o video nao enchia a tela */
+.dz-on #dz-s-cine{position:absolute}
+
 </style>
 </head>
 <body>
@@ -9768,6 +9797,7 @@ var DZ=(function(){
     /* pedido de 11/12 (A6): os textos da abertura so' aparecem depois de a cidade estar construida, em ordem de relevancia, sem acao do visitante */
     if(nome==='praga'&&!explora&&P.praga<.7)tocar('praga',.72,6500,revelarAbertura);else if(nome==='praga')revelarAbertura();
     if(nome==='radio'&&P.carro<.05)tocar('carro',.6,9000);
+    var cf=$('.ci-filme');if(cf&&nome!=='cine'&&!cf.paused){cf.pause();console.info('[cinematica] saiu do slide: filme pausado em '+cf.currentTime.toFixed(1)+' s')}
     if(nome!=='praga'&&explora){explorar(false);console.info('[sala] saiu do slide 1 com a sala aberta: sala fechada, a maquete volta ao estado do pai')}
   }
   var orb={g:0,t:0,ts:0,z:0,zs:0};
@@ -9877,6 +9907,23 @@ var DZ=(function(){
     slides=$$('.dz-slide',dz);N=slides.length;
     ON=PRESO;raiz.classList.add(ON?'dz-on':'dz-off');
     if(!ON){slides.forEach(function(s){s.classList.add('on')});return}
+    /* pedido de 12/12 (tarde): a cinematica ocupa o slide inteiro. O video fica esmaecido ao fundo (so' o cartaz, o filme de 12 MB
+       so' e' pedido no play); o play acende a cena e esconde titulo, botao e controlador; pausar ou acabar devolve tudo. */
+    (function(){var s=$('#dz-s-cine'),bt=$('#cine-abrir'),fd=s&&$('.ci-fundo',s);if(!s||!bt||!fd){console.warn('[cinematica] tela cheia NAO montada: falta '+(!s?'o slide':!bt?'o botao #cine-abrir':'o fundo'));return}
+      var v=document.createElement('video');v.className='ci-filme';v.preload='none';v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-label','A cinemática de abertura');
+      var cart=$('#cine-poster');v.poster=(cart&&cart.getAttribute('src'))||'media/cinematica_poster.jpg';fd.appendChild(v);s.classList.add('ci-cheio');
+      var avisou=false;
+      function estado(){var toca=!v.paused&&!v.ended;s.classList.toggle('ci-tocando',toca);raiz.classList.toggle('ci-play',toca);v.controls=toca}
+      bt.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();
+        if(!v.getAttribute('src')){var m=$('#filme');v.src=(m&&m.getAttribute('src'))||'media/cinematica.mp4';var p0=$('#cine-poster');if(p0)v.poster=p0.getAttribute('src')}
+        var p=v.play();if(p&&p.catch)p.catch(function(er){console.warn('[cinematica] o play NAO comecou: '+(er&&er.name))})},true);
+      ['play','pause','ended'].forEach(function(n){v.addEventListener(n,estado)});
+      v.addEventListener('playing',function(){if(avisou)return;avisou=true;var r=v.getBoundingClientRect();
+        console.info('[cinematica] tocando no slide inteiro: video '+v.videoWidth+'x'+v.videoHeight+', '+v.duration.toFixed(1)+' s, ocupa '+Math.round(r.width)+'x'+Math.round(r.height)+' px, opacidade '+getComputedStyle(v).opacity+' a caminho de 1')});
+      v.addEventListener('timeupdate',function(){ocioAte=agora()+9000});
+      v.addEventListener('ended',function(){v.currentTime=0});
+      v.addEventListener('error',function(){console.warn('[cinematica] o video NAO carregou: '+v.getAttribute('src'))});
+      console.info('[cinematica] slide final em tela cheia: cartaz ao fundo esmaecido, filme so\' no play')})();
     /* referencia 1: horizonte do fundo infinito (foto real de Praga a noite, linha vermelha do gas, nevoa) atras da maquete */
     (function(){var sp=$('#dz-s-praga .sala-palco');if(!sp)return;var h=document.createElement('div');h.className='pg-horiz';h.setAttribute('aria-hidden','true');
       h.innerHTML='<i class="pg-foto"></i><i class="pg-nevoa a"></i><i class="pg-gas"></i><i class="pg-nevoa b"></i>';sp.insertBefore(h,sp.firstChild)})();
@@ -9934,7 +9981,7 @@ var DZ=(function(){
     (function(){var L=22,ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X'],cx=document.createElement('div');cx.className='dz-pgs';cx.setAttribute('role','group');cx.setAttribute('aria-label','Páginas do site, recolhidas nas laterais');
       cx.innerHTML=slides.map(function(s,i){var rot=s.getAttribute('data-rot')||'',h=$('h1,h2',s),t=h?h.textContent.replace(/\s+/g,' ').trim():'';
         return '<button type="button" class="dz-pg" data-k="'+i+'" aria-label="Abrir a página '+(i+1)+' de '+N+': '+esc(rot)+'"><i>'+ROM[i]+'</i><b>'+esc(rot)+'</b>'+
-          '<span class="dz-pg-mais" aria-hidden="true"><small>Página '+(i+1)+' de '+N+'</small><strong>'+esc(rot)+'</strong>'+(t&&t.toLowerCase()!==rot.toLowerCase()?'<em>'+esc(t.slice(0,90))+'</em>':'')+'</span></button>'}).join('');
+          '<span class="dz-pg-mais" aria-hidden="true"><u class="dz-pg-img"></u><small>Página '+(i+1)+' de '+N+'</small><strong>'+esc(rot)+'</strong>'+(t&&t.toLowerCase()!==rot.toLowerCase()?'<em>'+esc(t.slice(0,90))+'</em>':'')+'</span></button>'}).join('');
       document.body.appendChild(cx);
       var bs=$$('.dz-pg',cx),espera=0,trava=0,avisou=false;
       pintar.paginas=function(foco){var e=0,d=0;
@@ -9948,6 +9995,15 @@ var DZ=(function(){
       /* so' o mouse em movimento arma a abertura: a lombada que se rearruma debaixo do cursor parado nao dispara outra troca */
       cx.addEventListener('mousemove',function(e){var b=e.target.closest('.dz-pg');if(!b||agora()<trava||b===cx._arm)return;cx._arm=b;clearTimeout(espera);
         espera=setTimeout(function(){if(cx._arm===b&&b.matches(':hover'))abrir(b,'mouse parado na lombada');cx._arm=null},CALMO?900:520)});
+      /* a imagem da pagina so' e' pedida quando a lombada abre pela primeira vez: fixa para quatro paginas, tirada do proprio slide nas outras */
+      var FOTO={praga:'img/maquete_praga.jpg',armas:'img/bancada/cena.jpg',radio:'img/banda.jpg',cine:'img/cine_relampago.jpg'},postas=0;
+      function foto(b){if(b._foto)return;b._foto=1;var s=slides[+b.getAttribute('data-k')],nome=s.getAttribute('data-dz'),src=FOTO[nome];
+        if(!src){var im=$$('img',s).filter(function(i){return i.naturalWidth>=120&&i.naturalHeight>=120}).sort(function(a,b){return Math.abs(a.naturalWidth/a.naturalHeight-1)-Math.abs(b.naturalWidth/b.naturalHeight-1)})[0];src=im&&(im.currentSrc||im.src)}
+        var u=$('.dz-pg-img',b);if(!src){u.hidden=true;console.warn('[paginas] lombada "'+nome+'" SEM imagem: nenhuma imagem carregada no slide');return}
+        var t=new Image();t.onload=function(){u.style.backgroundImage='url("'+src+'")';u.classList.add('ok');postas++;console.info('[paginas] imagem da lombada "'+nome+'" carregada: '+src.split('/').slice(-2).join('/')+' ('+t.naturalWidth+'x'+t.naturalHeight+'); '+postas+' de '+N+' ate\' agora')};
+        t.onerror=function(){u.hidden=true;console.warn('[paginas] imagem da lombada "'+nome+'" NAO carregou: '+src)};t.src=src}
+      cx.addEventListener('mouseover',function(e){var b=e.target.closest('.dz-pg');if(b)foto(b)});
+      cx.addEventListener('focusin',function(e){var b=e.target.closest('.dz-pg');if(b)foto(b)});
       cx.addEventListener('mouseleave',function(){clearTimeout(espera);cx._arm=null});
       cx.addEventListener('mouseout',function(e){var b=e.target.closest('.dz-pg');if(b&&b===cx._arm&&!b.contains(e.relatedTarget)){clearTimeout(espera);cx._arm=null}});
       pintar.paginas(0);
