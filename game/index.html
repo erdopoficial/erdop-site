@@ -4302,6 +4302,31 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .cr-3d.cr-plano .cr-cubo{transform:none;transform-style:flat}
 .cr-3d.cr-plano .cr-face.l{transform:none}
 .cr-3d.cr-plano .cr-face.f{visibility:hidden}
+/* A3: runa apagada com o mouse em cima: fumaca subindo e a pedra comecando a acender (brasa); ao clicar ela fica acesa pelas regras que ja existiam */
+.tr-bt:not([aria-current="true"]):not([aria-expanded="true"]) .tr-ic::before,.tr-bt:not([aria-current="true"]):not([aria-expanded="true"]) .tr-ic::after{content:"";position:absolute;left:50%;bottom:55%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle,rgba(236,230,218,.5),rgba(236,230,218,.14) 45%,transparent 70%);filter:blur(5px);opacity:0;pointer-events:none}
+.tr-bt:not([aria-current="true"]):not([aria-expanded="true"]):is(:hover,:focus-visible) .tr-ic::before{animation:runa-fumo 1.9s ease-out infinite}
+.tr-bt:not([aria-current="true"]):not([aria-expanded="true"]):is(:hover,:focus-visible) .tr-ic::after{animation:runa-fumo 1.9s ease-out .85s infinite;margin-left:-7px}
+.tr-bt:not([aria-current="true"]):not([aria-expanded="true"]):is(:hover,:focus-visible) .tr-ic .tr-r3d{animation:runa-brasa 1.6s ease-out forwards}
+@keyframes runa-fumo{0%{opacity:0;translate:0 6px;scale:.4}25%{opacity:.75}100%{opacity:0;translate:7px -34px;scale:1.7}}
+@keyframes runa-brasa{0%{filter:brightness(1)}100%{filter:brightness(1.45) sepia(.5) saturate(1.8) drop-shadow(0 0 5px rgba(255,150,60,.8)) drop-shadow(0 0 12px rgba(255,90,40,.45))}}
+@media (prefers-reduced-motion:reduce){.tr-ic::before,.tr-ic::after,.tr-ic .tr-r3d{animation:none!important}}
+/* F5: o coracao que pede a tecla X: o site inteiro escurece e so' ele fica aceso, com o pedido escrito */
+.x-foco{position:fixed;inset:0;z-index:38;pointer-events:none;opacity:0;transition:opacity .9s ease;background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),transparent 0,transparent 96px,rgba(2,2,3,.72) 190px,rgba(2,2,3,.93) 360px)}
+.x-chama .x-foco{opacity:1}
+.x-foco b{position:absolute;left:var(--fx,50%);top:calc(var(--fy,50%) + 124px);translate:-50% 0;font:700 12px/1 var(--mono);letter-spacing:.34em;text-transform:uppercase;color:#fff;white-space:nowrap;text-shadow:0 0 12px #ff2d3a;animation:x-pede 1.15s ease-in-out infinite}
+.x-foco b kbd{display:inline-block;margin:0 .5em;padding:5px 9px;border:1px solid #ff5a48;border-radius:4px;background:rgba(120,10,16,.6);font:700 15px/1 var(--mono);color:#fff;box-shadow:0 0 18px rgba(255,45,58,.8)}
+@keyframes x-pede{0%,100%{opacity:.8}50%{opacity:1}}
+.x-chama .tri-cor kbd{scale:1.5;border-color:#ff5a48;box-shadow:0 0 0 2px rgba(255,90,72,.6),0 0 26px #ff2d3a;transition:scale .5s,box-shadow .5s}
+.x-chama .tri-coracao{box-shadow:0 0 90px 20px rgba(239,68,68,.95)}
+@media (prefers-reduced-motion:reduce){.x-foco b{animation:none}}
+/* I2: os tres primeiros do ranking com cor propria (ouro, prata, bronze) na posicao, no nome e numa barra a esquerda; antes era so' um degrade fraco */
+.rk-lin.p1{background:linear-gradient(90deg,rgba(217,178,95,.5),rgba(217,178,95,.1) 60%,transparent);box-shadow:inset 3px 0 0 #e6c26a}
+.rk-lin.p2{background:linear-gradient(90deg,rgba(205,212,222,.36),rgba(205,212,222,.07) 60%,transparent);box-shadow:inset 3px 0 0 #cfd6e0}
+.rk-lin.p3{background:linear-gradient(90deg,rgba(205,127,70,.4),rgba(205,127,70,.08) 60%,transparent);box-shadow:inset 3px 0 0 #cd7f46}
+.rk-lin.p1 .po,.rk-lin.p1 .jo{color:#f1d27c;text-shadow:0 0 10px rgba(230,194,106,.55)}
+.rk-lin.p2 .po,.rk-lin.p2 .jo{color:#e3e8ef}
+.rk-lin.p3 .po,.rk-lin.p3 .jo{color:#e39a63}
+.rk-lin.p1 .po{font-size:21px}.rk-lin.p2 .po,.rk-lin.p3 .po{font-size:19px}
 
 </style>
 </head>
@@ -9525,6 +9550,18 @@ slides=$$('.dz-slide',dz);N=slides.length;
       if(e.key==='Escape'&&!$('.modal:not([hidden])')){var ab=$$('.dz-dobra.aberta').filter(function(d){var r=d.getBoundingClientRect();return r.top<vh()*.6&&r.bottom>vh()*.4})[0];if(ab)fecharDobra(ab.id)}
     });
     var tA=$('#tri-abrir');if(tA)tA.addEventListener('click',function(e){e.stopPropagation();abrirRes()});
+    /* pedido de 11/12 (F5): com o coracao no meio da tela e a Ressonancia ainda fechada, o site escurece e so' o coracao fica aceso pedindo o X.
+       Some ao rolar para longe, ao apertar X ou ao clicar; nao prende ninguem */
+    if(tA&&window.IntersectionObserver&&!CALMO){var fo=document.createElement('div');fo.className='x-foco';fo.setAttribute('aria-hidden','true');fo.innerHTML='<b>aperte<kbd>X</kbd>para sentir o sangue</b>';document.body.appendChild(fo);
+      var xVis=false,xFeito=false,xT=0;
+      function xPos(){var r=tA.getBoundingClientRect();fo.style.setProperty('--fx',(r.left+r.width/2).toFixed(0)+'px');fo.style.setProperty('--fy',(r.top+r.height/2).toFixed(0)+'px')}
+      function xVer(){var d=$('#dobra-sentidos'),ab=d&&!d.classList.contains('dz-fora'),on=xVis&&!xFeito&&!ab&&!$('.modal:not([hidden])');
+        if(on)xPos();if(on!==raiz.classList.contains('x-chama')){raiz.classList.toggle('x-chama',on);if(on)console.info('[coracao] site escurecido, foco no coracao em '+fo.style.getPropertyValue('--fx')+','+fo.style.getPropertyValue('--fy'))}}
+      new IntersectionObserver(function(es){xVis=es[es.length-1].intersectionRatio>=.85;clearTimeout(xT);xT=setTimeout(xVer,xVis?500:0)},{threshold:[0,.85,1]}).observe(tA);
+      window.addEventListener('scroll',function(){if(raiz.classList.contains('x-chama'))xPos()},{passive:true});
+      function xFim(){xFeito=true;xVer()}
+      document.addEventListener('keydown',function(e){if(e.key==='x'||e.key==='X'||e.key==='Escape')xFim()});
+      document.addEventListener('pointerdown',function(){if(raiz.classList.contains('x-chama'))xFim()},true);}
     $$('.tri-box').forEach(function(c){c.setAttribute('tabindex','0');c.setAttribute('role','button');
       function vai(e){if(e.target.closest('a'))return;var k=c.getAttribute('data-tri');if(k==='res'){abrirRes();return}
         tri(k);var d=document.getElementById(TRI[k]);if(d)setTimeout(function(){navegar(k==='inq'?$('#bl-regras'):d)},60)}
