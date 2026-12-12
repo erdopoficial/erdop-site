@@ -4640,6 +4640,33 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .dt-nota{z-index:2}
 @media (prefers-reduced-motion:reduce){.dt-rec{transition:none}}
 
+/* ===== v29 · pedido de 12/12 (A5): paginas de revista. As lombadas ficam nas laterais; setas, atalho e atendente dao lugar a elas ===== */
+.dz-pgs{display:none}
+.dz-on.dz-dentro:not(.dz-sala) .dz-pgs{display:block}
+.dz-pg{position:fixed;top:calc(var(--topo) + 10px);bottom:74px;z-index:59;width:22px;padding:10px 0 0;border:0;border-inline:1px solid rgba(239,68,68,.28);overflow:hidden;cursor:var(--cur-at,pointer);
+  display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--osso);text-align:left;
+  background:linear-gradient(90deg,rgba(18,10,10,.94),rgba(9,9,11,.9) 55%,rgba(28,12,12,.94));box-shadow:0 0 18px rgba(0,0,0,.6);
+  transition:width .32s cubic-bezier(.2,.7,.2,1),background .25s,box-shadow .25s,border-color .25s}
+.dz-pg[hidden]{display:none}
+.dz-pg.e{box-shadow:6px 0 16px rgba(0,0,0,.55)}.dz-pg.d{box-shadow:-6px 0 16px rgba(0,0,0,.55)}
+.dz-pg > i{flex:none;font:700 10px/1 var(--mono);font-style:normal;letter-spacing:.04em;color:var(--vivo)}
+.dz-pg > b{flex:none;writing-mode:vertical-rl;font:600 10px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;opacity:.78}
+.dz-pg.e > b{rotate:180deg}
+.dz-pg-mais{position:absolute;top:0;bottom:0;width:178px;padding:44px 16px 16px;display:flex;flex-direction:column;gap:8px;opacity:0;transition:opacity .25s .08s;pointer-events:none}
+.dz-pg.e .dz-pg-mais{left:22px}.dz-pg.d .dz-pg-mais{right:22px}
+.dz-pg-mais small{font:600 9px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--vivo)}
+.dz-pg-mais strong{font:700 22px/1.02 var(--tit,inherit);text-transform:uppercase;letter-spacing:.02em}
+.dz-pg-mais em{font-style:normal;font-size:12.5px;line-height:1.35;opacity:.72}
+.dz-pg:is(:hover,:focus-visible){width:200px;z-index:62;border-color:var(--vivo);background:linear-gradient(90deg,rgba(60,12,12,.97),rgba(14,9,10,.97));box-shadow:0 0 44px rgba(239,68,68,.45)}
+.dz-pg:is(:hover,:focus-visible) .dz-pg-mais{opacity:1}
+.dz-pg.d:is(:hover,:focus-visible){background:linear-gradient(270deg,rgba(60,12,12,.97),rgba(14,9,10,.97))}
+.dz-on.dz-dentro:not(.dz-sala) .dz-seta.dz-lado.e{left:calc(62px + var(--pg-e,0px))}
+.dz-on.dz-dentro:not(.dz-sala) .dz-seta.dz-lado.d{right:calc(16px + var(--pg-d,0px))}
+.dz-on.dz-dentro:not(.dz-sala) .atd-bt.atd-fixa{right:calc(14px + var(--pg-d,0px))}
+.dz-on .dz-atalho{right:calc(84px + var(--pg-d,0px))}
+.dz-on .dz-seta.dz-lado,.dz-on .atd-bt.atd-fixa{transition:left .32s,right .32s,background .2s,box-shadow .2s}
+@media (prefers-reduced-motion:reduce){.dz-pg,.dz-pg-mais,.dz-on .dz-seta.dz-lado,.dz-on .atd-bt.atd-fixa{transition:none}}
+
 </style>
 </head>
 <body>
@@ -9723,6 +9750,7 @@ var DZ=(function(){
     var foco=t>=.5?k+1:k,nome=slides[foco].getAttribute('data-dz'),m=MAIS[nome],bt=$('#dz-mais');
     if(bt)bt.hidden=true; /* pedido de 12/12 (A4): o atalho de conteudo mora dentro do slide (.dz-atalho) */
     dz.setAttribute('data-at',nome);
+    if(pintar._pg!==foco){pintar._pg=foco;if(pintar.paginas)pintar.paginas(foco)}
     if(mudou||pintar._nome!==nome){pintar._nome=nome;chegou(nome)}
   }
   /* o slide que chega toca a sua entrada (a maquete se constrói; a câmera se aproxima do carro) */
@@ -9893,6 +9921,28 @@ var DZ=(function(){
     /* as setas laterais e a atendente moram no <body>: fora do slider (pagina abaixo) as setas somem e a atendente desce para o canto */
     (function(){var ult=null;function ver(){var r=dz.getBoundingClientRect(),m=window.innerHeight*.5,den=r.top<m&&r.bottom>m;if(den!==ult){ult=den;raiz.classList.toggle('dz-dentro',den)}}
       window.addEventListener('scroll',ver,{passive:true});window.addEventListener('resize',ver);setInterval(ver,1500);ver()})();
+    /* pedido de 12/12 (A5): revista digital. O slide aberto e' a pagina; os outros ficam recolhidos como lombadas, os anteriores
+       na esquerda e os seguintes na direita. Parar o mouse numa lombada abre aquela pagina (clique abre na hora). */
+    (function(){var L=22,ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X'],cx=document.createElement('div');cx.className='dz-pgs';cx.setAttribute('role','group');cx.setAttribute('aria-label','Páginas do site, recolhidas nas laterais');
+      cx.innerHTML=slides.map(function(s,i){var rot=s.getAttribute('data-rot')||'',h=$('h1,h2',s),t=h?h.textContent.replace(/\s+/g,' ').trim():'';
+        return '<button type="button" class="dz-pg" data-k="'+i+'" aria-label="Abrir a página '+(i+1)+' de '+N+': '+esc(rot)+'"><i>'+ROM[i]+'</i><b>'+esc(rot)+'</b>'+
+          '<span class="dz-pg-mais" aria-hidden="true"><small>Página '+(i+1)+' de '+N+'</small><strong>'+esc(rot)+'</strong>'+(t&&t.toLowerCase()!==rot.toLowerCase()?'<em>'+esc(t.slice(0,90))+'</em>':'')+'</span></button>'}).join('');
+      document.body.appendChild(cx);
+      var bs=$$('.dz-pg',cx),espera=0,trava=0,avisou=false;
+      pintar.paginas=function(foco){var e=0,d=0;
+        bs.forEach(function(b,i){var esq=i<foco,at2=i===foco;b.hidden=at2;b.classList.toggle('e',esq);b.classList.toggle('d',!esq&&!at2);
+          b.style.left=esq?'calc(var(--pg-base,56px) + '+(i*L)+'px)':'';b.style.right=!esq&&!at2?((N-1-i)*L)+'px':'';if(esq)e++;else if(!at2)d++});
+        raiz.style.setProperty('--pg-e',(e*L)+'px');raiz.style.setProperty('--pg-d',(d*L)+'px');
+        if(!avisou){avisou=true;console.info('[paginas] revista montada: '+N+' paginas, '+e+' recolhidas na esquerda e '+d+' na direita, lombada de '+L+' px')}};
+      function abrir(b,como){var k=+b.getAttribute('data-k');clearTimeout(espera);trava=agora()+1400;gesto();irSlide(k,true);b.blur();
+        console.info('[paginas] pagina '+(k+1)+' aberta por '+como)}
+      cx.addEventListener('click',function(e){var b=e.target.closest('.dz-pg');if(b)abrir(b,'clique')});
+      /* so' o mouse em movimento arma a abertura: a lombada que se rearruma debaixo do cursor parado nao dispara outra troca */
+      cx.addEventListener('mousemove',function(e){var b=e.target.closest('.dz-pg');if(!b||agora()<trava||b===cx._arm)return;cx._arm=b;clearTimeout(espera);
+        espera=setTimeout(function(){if(cx._arm===b&&b.matches(':hover'))abrir(b,'mouse parado na lombada');cx._arm=null},CALMO?900:520)});
+      cx.addEventListener('mouseleave',function(){clearTimeout(espera);cx._arm=null});
+      cx.addEventListener('mouseout',function(e){var b=e.target.closest('.dz-pg');if(b&&b===cx._arm&&!b.contains(e.relatedTarget)){clearTimeout(espera);cx._arm=null}});
+      pintar.paginas(0)})();
     var pts=$('#dz-pontos');pts.innerHTML=slides.map(function(s,i){return '<button type="button" role="tab" aria-selected="'+(i?'false':'true')+'" data-k="'+i+'"><i></i><span>'+esc(s.getAttribute('data-rot'))+'</span></button>'}).join('');
     pts.addEventListener('click',function(e){var b=e.target.closest('button');if(b){gesto();irSlide(+b.getAttribute('data-k'),true)}});
     $('#dz-ant').addEventListener('click',function(){gesto();irSlide(tr>=.5?at:at-1)});
