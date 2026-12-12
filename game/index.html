@@ -4756,6 +4756,15 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .tri-grade[data-ab=""] .tri-box:not(.tri-on) :is(.tri-cor,.tri-cel,.tri-img){scale:1}
 .tri-grade:not([data-ab=""]) .tri-box.tri-on::after{content:"recolher \2191";position:absolute;left:50%;bottom:10px;translate:-50% 0;font:700 9px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--vivo)}
 
+/* ===== v38 · 12/12 noite: um so' convite; Formar trio depois do lacre; sai a transicao do envelope ===== */
+.cv-um #lista,.cv-um .tz[data-tz="lacre"]{display:none!important}
+.cv-um:not(.cv-aberto) .tg-passar{display:none}
+.cv-um:not(.cv-aberto) .tg-grade{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.cv-um.cv-aberto .tg-passar{animation:dz-abre .8s cubic-bezier(.2,.8,.2,1)}
+.cv-um .tg-convite.cv-chama{animation:cv-chama 1.6s ease-out}
+@keyframes cv-chama{0%,60%{box-shadow:0 0 0 2px var(--vivo),0 0 60px rgba(239,68,68,.7)}100%{box-shadow:none}}
+@media (max-width:900px){.cv-um:not(.cv-aberto) .tg-grade{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -9901,6 +9910,21 @@ var DZ=(function(){
     if(salaSom)salaSom.pause();
     console.info('[triade] paineis recolhidos ('+porque+(era?'; estava aberto "'+era+'"':'')+'); visiveis agora: '+$$('.tri-painel:not(.dz-fora),#dobra-sentidos:not(.dz-fora),#dobra-sala:not(.dz-fora)').length);
     refrescar()}
+  /* ---------- um so' convite (12/12 noite) ---------- */
+  setTimeout(function(){var H=document.documentElement,cv=document.querySelector('.tg-convite'),carta=document.getElementById('carta'),trio=document.querySelector('.tg-passar');
+    if(!cv||!carta){console.warn('[convite] NAO unificado: '+(cv?'':'falta .tg-convite ')+(carta?'':'falta #carta'));return}
+    H.classList.add('cv-um');var CH='bestial.convite.aberto';
+    function abriu(como){if(H.classList.contains('cv-aberto'))return;H.classList.add('cv-aberto');try{localStorage.setItem(CH,'1')}catch(e){}
+      console.info('[convite] lacre rompido ('+como+'): "Formar trio" '+(trio&&trio.offsetHeight>0?'visivel, '+trio.offsetHeight+' px':'NAO apareceu'))}
+    try{if(localStorage.getItem(CH)==='1')abriu('ja\' aberto neste aparelho')}catch(e){}
+    function romper(e){if(e)e.preventDefault();carta.click();setTimeout(function(){abriu('clique no convite')},400)}
+    cv.addEventListener('click',function(e){if(e.target.closest('.tg-lacre,a[href="#lista"]'))romper(e)},true);
+    /* todo link que levava 'a secao antiga leva agora ao convite unico */
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#lista"]');if(!a||cv.contains(a))return;e.preventDefault();e.stopPropagation();
+      cv.scrollIntoView({block:'center',behavior:'smooth'});cv.classList.remove('cv-chama');void cv.offsetWidth;cv.classList.add('cv-chama');
+      console.info('[convite] link "'+(a.textContent||'').trim().slice(0,40)+'" levou ao convite unico')},true);
+    var l=document.getElementById('lista'),z=document.querySelector('.tz[data-tz="lacre"]');
+    console.info('[convite] um so\' convite: secao antiga '+(l&&l.offsetHeight===0?'fora da pagina':'AINDA VISIVEL ('+(l?l.offsetHeight:'?')+' px)')+', transicao do envelope '+(z&&z.offsetHeight===0?'fora da pagina':'AINDA VISIVEL')+', Formar trio '+(trio&&trio.offsetHeight>0?'visivel':'escondido ate\' romper o lacre'))},0);
   /* ---------- cascatas ---------- */
   function refrescar(){try{if(window.ScrollTrigger)ScrollTrigger.refresh()}catch(e){}window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('scroll'))}
   function abrirDobra(id,alvoId,sem){
