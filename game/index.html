@@ -4749,6 +4749,13 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .rn-foco #trilho .tr-ic svg.tr-runa{stroke:#fff3d2;filter:drop-shadow(0 0 5px #ffd98a)}
 @media (prefers-reduced-motion:reduce){.rn-veu{transition:none}}
 
+/* ===== v37 · 12/12 noite: triade com todos os paineis recolhidos (nenhum box aberto) ===== */
+.tri-grade[data-ab=""]{grid-template-columns:1fr 1fr 1fr}
+.tri-grade[data-ab=""] .tri-box:not(.tri-on){opacity:1}
+.tri-grade[data-ab=""] .tri-box:not(.tri-on) :is(.tri-txt,.tri-dica){display:revert}
+.tri-grade[data-ab=""] .tri-box:not(.tri-on) :is(.tri-cor,.tri-cel,.tri-img){scale:1}
+.tri-grade:not([data-ab=""]) .tri-box.tri-on::after{content:"recolher \2191";position:absolute;left:50%;bottom:10px;translate:-50% 0;font:700 9px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--vivo)}
+
 </style>
 </head>
 <body>
@@ -5447,7 +5454,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 </div>
 
 <!-- referencias 7 e 8: o box da Inquisicao desdobra as regras; e o painel que nasce aberto -->
-<div class="dz-dobra aberta tri-painel" id="dobra-inq" data-volta="bl-triade" role="region" aria-label="A Inquisição · as regras e o inimigo">
+<div class="dz-dobra dz-fora tri-painel" id="dobra-inq" data-volta="bl-triade" role="region" aria-label="A Inquisição · as regras e o inimigo">
 <section class="sec dz-bloco bl-regras" id="bl-regras" aria-label="As regras do jogo e o inimigo">
 <div class="env bl-regras-grade">
 <div class="bl-regras-esq">
@@ -9884,6 +9891,15 @@ var DZ=(function(){
       if(d){d.classList.toggle('dz-fora',!on);d.classList.toggle('aberta',on)}
       if(c){c.classList.toggle('tri-on',on);c.setAttribute('aria-expanded',on?'true':'false')}});
     if(k!=='fone'&&salaSom)salaSom.pause();
+    console.info('[triade] painel "'+k+'" aberto pelo box de cima');
+    refrescar()}
+  /* 12/12 noite: os paineis sao um recolher do box de cima. Nascem fechados; o box abre o seu e, clicado de novo, recolhe */
+  function triFechar(porque){var g=$('.tri-grade');if(!g)return;var era=g.getAttribute('data-ab');g.setAttribute('data-ab','');
+    Object.keys(TRI).forEach(function(q){var d=document.getElementById(TRI[q]),c=$('.tri-box[data-tri="'+q+'"]');
+      if(d){d.classList.add('dz-fora');d.classList.remove('aberta')}
+      if(c){c.classList.remove('tri-on');c.setAttribute('aria-expanded','false')}});
+    if(salaSom)salaSom.pause();
+    console.info('[triade] paineis recolhidos ('+porque+(era?'; estava aberto "'+era+'"':'')+'); visiveis agora: '+$$('.tri-painel:not(.dz-fora),#dobra-sentidos:not(.dz-fora),#dobra-sala:not(.dz-fora)').length);
     refrescar()}
   /* ---------- cascatas ---------- */
   function refrescar(){try{if(window.ScrollTrigger)ScrollTrigger.refresh()}catch(e){}window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('scroll'))}
@@ -9902,7 +9918,7 @@ var DZ=(function(){
     var v=document.getElementById(volta||d.getAttribute('data-volta'));
     d.classList.add('dz-fora');d.classList.remove('aberta');
     $$('[data-dz-abre="'+id+'"],[aria-controls="'+id+'"]').forEach(function(b){b.setAttribute('aria-expanded','false')});
-    if(id==='dobra-sentidos'||id==='dobra-sala')tri('inq');
+    if(id==='dobra-sentidos'||id==='dobra-sala')triFechar('painel fechado');
     refrescar();
     if(v){var k=slides.indexOf(v);if(ON&&k>=0)window.scrollTo(0,inicio(k));else v.scrollIntoView({block:'start'});
       v.classList.add('dz-voltou');setTimeout(function(){v.classList.remove('dz-voltou')},1800)}
@@ -10155,9 +10171,10 @@ var DZ=(function(){
       document.addEventListener('pointerdown',function(){if(raiz.classList.contains('x-chama'))xFim()},true);}
     $$('.tri-box').forEach(function(c){c.setAttribute('tabindex','0');c.setAttribute('role','button');
       function vai(e){if(e.target.closest('a'))return;var k=c.getAttribute('data-tri');if(k==='res'){abrirRes();return}
+        var g=$('.tri-grade');if(g&&g.getAttribute('data-ab')===k){triFechar('box clicado de novo');return}
         tri(k);var d=document.getElementById(TRI[k]);if(d)setTimeout(function(){navegar(k==='inq'?$('#bl-regras'):d)},60)}
       c.addEventListener('click',vai);c.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();vai(e)}})});
-    tri('inq');
+    triFechar('estado inicial');
 
     /* slide 1 · Praga */
     var ex=$('#pg-explorar');if(ex){ex.addEventListener('click',function(){explorar(true)});$('#pg-voltar').addEventListener('click',function(){explorar(false)});
