@@ -4270,6 +4270,39 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .tp-radio .tp-txt{color:#ff6a55;text-shadow:0 0 8px rgba(255,60,40,.7);transform:scale(.74);transform-origin:top center;white-space:nowrap}
 }
 
+/* ---------- v21 · pedido de 11/12 ---------- */
+/* A1: mapa de Praga em linhas na transicao da abertura, com mira de arma e clarao */
+.mw{position:absolute;inset:0;overflow:hidden;--m:clamp(0,calc((var(--p,0) - .28) * 5),1)}
+.mw-mapa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:circle(calc(var(--p,0) * 150%) at 50% 50%);transform:scale(calc(1.3 - var(--p,0) * .3));filter:drop-shadow(0 0 2px rgba(236,230,218,.35))}
+.mw-varre{position:absolute;left:0;right:0;top:calc(var(--p,0) * 130% - 15%);height:14vh;background:linear-gradient(180deg,transparent,rgba(255,45,58,.16) 80%,rgba(255,90,80,.75));border-bottom:1px solid #ff5a48;opacity:calc(1 - var(--m))}
+.mw-mira{position:absolute;left:50%;top:50%;width:min(46vmin,430px);aspect-ratio:1;translate:-50% -50%;opacity:var(--m);scale:calc(1.9 - var(--m) * .9)}
+.mw-mira svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#ff3b3b;stroke-width:1.2;filter:drop-shadow(0 0 5px #ff2d3a)}
+.mw-mira svg .f{stroke-width:.7;opacity:.8}.mw-mira svg .c{stroke:#ece6da;stroke-width:1.6}
+.mw-vista{position:absolute;inset:12%;border-radius:50%;background:#1a0406 url(img/molduras/fundo_praga.jpg) 50% 42%/170% auto no-repeat;filter:grayscale(1) contrast(1.5) brightness(1.15) sepia(1) hue-rotate(-38deg) saturate(4.5);opacity:calc(clamp(0,calc((var(--p,0) - .44) * 9),1) * .85);box-shadow:inset 0 0 40px 12px #000}
+.mw-rot{position:absolute;left:104%;top:50%;translate:0 -50%;margin:0;white-space:nowrap;font:600 11px/1.5 var(--mono,monospace);letter-spacing:.22em;text-transform:uppercase;color:#ece6da;border-left:1px solid #ff3b3b;padding-left:12px;opacity:clamp(0,calc((var(--p,0) - .5) * 9),1)}
+.mw-rot b{display:block;color:#ff5a48;font-size:13px;text-shadow:0 0 8px #ff2d3a}.mw-rot span,.mw-rot small{display:block;font-size:10px;opacity:.85}
+.mw-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff,#ff6a55 35%,rgba(255,45,58,.4) 70%);opacity:clamp(0,calc(1 - max(var(--p,0) - .46,.46 - var(--p,0)) * 22),.85)}
+@media (max-width:760px){.mw-rot{left:50%;top:108%;translate:-50% 0;border-left:0;border-top:1px solid #ff3b3b;padding:8px 0 0;text-align:center}}
+/* A4: setas do slider na barra de baixo, ao lado dos pontos (a da esquerda ficava em cima do trilho de runas) */
+.dz-base .dz-seta{position:static;translate:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;opacity:1!important}
+.dz-base .dz-seta svg{width:15px;height:15px}
+/* A6: a abertura espera a cidade; depois os textos entram por relevancia (logo, titulo, chamada, apoio, cinematica, controles) */
+#dz-s-praga #abertura .copy .env>*,#dz-s-praga #cinematica,#dz-s-praga #pg-ctrl>*{transition:opacity 1s ease,translate 1s cubic-bezier(.2,.7,.2,1),filter 1s ease;transition-delay:var(--rv,0s)}
+#dz-s-praga.pg-espera #abertura .copy .env>*,#dz-s-praga.pg-espera #cinematica,#dz-s-praga.pg-espera #pg-ctrl>*{opacity:0!important;translate:0 22px;filter:blur(8px);pointer-events:none;transition:none}
+#dz-s-praga #abertura .copy .env>.logo{--rv:0s;transition-duration:1.8s}
+#dz-s-praga #abertura .copy .env>h1{--rv:.7s;transition-duration:1.4s}
+#dz-s-praga #abertura .copy .env>.acoes{--rv:1.5s}
+#dz-s-praga #abertura .copy .env>.rot{--rv:2s}
+#dz-s-praga #abertura .copy .env>.mono{--rv:2.2s}
+#dz-s-praga #cinematica{--rv:2.7s}
+#dz-s-praga #pg-ctrl>*{--rv:3.2s}
+/* E1: o botao final do carro ("Inscrever minha banda") e o link da ERDOP nao recebiam o clique: dentro do cubo em perspectiva o navegador
+   entregava o clique ao fundo do palco (medido com elementFromPoint). Com o giro completo o cubo e' achatado: a imagem e' a mesma e o clique chega */
+.cr-3d.cr-plano{perspective:none}
+.cr-3d.cr-plano .cr-cubo{transform:none;transform-style:flat}
+.cr-3d.cr-plano .cr-face.l{transform:none}
+.cr-3d.cr-plano .cr-face.f{visibility:hidden}
+
 </style>
 </head>
 <body>
@@ -4418,7 +4451,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 </div>
 
 </div>
-<div class="dz-slide" id="dz-s-passe" data-dz="passe" data-rot="Passe" data-tz="vitrine">
+<div class="dz-slide" id="dz-s-passe" data-dz="passe" data-rot="Passe" data-tz="lacre">
 <div class="dz-fundo" aria-hidden="true"><img src="img/cidade.jpg" alt="" loading="lazy"></div>
 <div class="ps-topo" id="ps-topo">
   <p class="dz-moldura"><span>08 · O passe de batalha</span><i></i><span>Trégua de São Vito</span></p>
@@ -7083,6 +7116,7 @@ function abrirSala(D,S,M,MO,API){
     var ox=0; /* rodada 6: maquete no centro do palco, sem o desvio para o texto da esquerda */if(Math.abs(ox-oxAt)>.0005){oxAt=ox;if(ox!==0)cam.setViewOffset(P.w,P.h,-ox*P.w,0,P.w,P.h);else cam.clearViewOffset()}
     cam.updateProjectionMatrix();
     cam.position.copy(camPos);cam.lookAt(camAlvo);
+    var ob=DZ.orb;if(ob){if(ob.g){arrasto+=ob.g;ob.g=0}ob.zs+=(ob.z-ob.zs)*k;ob.ts+=(ob.t-ob.ts)*k;if(Math.abs(ob.zs)>.001||Math.abs(ob.ts)>.001){v2.copy(camPos).sub(camAlvo);var obL=v2.length();v2.multiplyScalar(1-ob.zs*.42);v2.y+=ob.ts*obL*.5;cam.position.copy(camAlvo).add(v2);cam.lookAt(camAlvo)}if(Math.abs(ob.z-ob.zs)>.002||Math.abs(ob.t-ob.ts)>.002)P.acordar()}
     frente.intensity+=((modo==='sub'?2.4:0)-frente.intensity)*k;
     if(corte)corte.emissiveIntensity=frente.intensity/2.4*.95;
     /* a sombra só é refeita quando algo mexe, e girando só a cada 3 quadros (o atraso de 2 quadros não se vê; o custo cai a 1/3) */
@@ -9310,6 +9344,7 @@ var DZ=(function(){
     var a=$('#pg-tempo input'),b=$('#rd-tempo input');
     if(a&&document.activeElement!==a)a.value=Math.round(clamp(P.praga/.72,0,1)*1000);
     if(b&&document.activeElement!==b)b.value=Math.round(P.carro*1000);
+    var c3=$('.cr-3d');if(c3){var pl=P.carro>=.995;if(pl!==c3.classList.contains('cr-plano'))c3.classList.toggle('cr-plano',pl)}
     var rp=$('#rd-paineis');if(rp){var o=1-clamp((P.carro-.6)/.12,0,1);rp.style.opacity=o.toFixed(3);rp.style.visibility=o<.02?'hidden':'visible'}
   }
 
@@ -9352,9 +9387,13 @@ var DZ=(function(){
   function chegou(nome){
     if(!pronto)return;
     ocioAte=Math.max(ocioAte,agora()+(nome==='praga'||nome==='radio'?13000:8500));
-    if(nome==='praga'&&!explora&&P.praga<.7)tocar('praga',.72,6500);
+    /* pedido de 11/12 (A6): os textos da abertura so' aparecem depois de a cidade estar construida, em ordem de relevancia, sem acao do visitante */
+    if(nome==='praga'&&!explora&&P.praga<.7)tocar('praga',.72,6500,revelarAbertura);else if(nome==='praga')revelarAbertura();
     if(nome==='radio'&&P.carro<.05)tocar('carro',.6,9000);
   }
+  var orb={g:0,t:0,ts:0,z:0,zs:0};
+  function revelarAbertura(){var sp=$('#dz-s-praga');if(sp&&sp.classList.contains('pg-espera')){sp.classList.remove('pg-espera');sp.classList.add('pg-pronta');
+      console.info('[abertura] textos revelados com a maquete em '+P.praga.toFixed(2)+' (0.72 = cidade pronta)')}}
   function salaVer(){var o=DZ.sala;if(!o)return;var tudo=!ON||explora;o.g.visible=tudo;
     /* referencia 1: no heroi a maquete flutua num fundo infinito, sem mesa: papeis, jornal e celular so voltam ao explorar a sala */
     if(o.m)o.m.children.forEach(function(c){if(/^(papeis|jornal|celular)$/.test(c.name)){if(c.userData.dzV===undefined)c.userData.dzV=c.visible;c.visible=tudo?c.userData.dzV:false}});
@@ -9422,7 +9461,15 @@ var DZ=(function(){
   function pulsoX(){raiz.classList.remove('x-pulso');void raiz.offsetWidth;raiz.classList.add('x-pulso');clearTimeout(pulsoX.t);pulsoX.t=setTimeout(function(){raiz.classList.remove('x-pulso')},1400)}
 
   function antes(){
-    dz=$('#dz');if(!dz)return;palco=$('#dz-palco');slides=$$('.dz-slide',dz);N=slides.length;
+    dz=$('#dz');if(!dz)return;palco=$('#dz-palco');
+    /* pedido de 11/12 (A1): a transicao da abertura deixa de ser meia duzia de linhas e passa a ser o mapa real de Hradcany em linhas
+       (mapa_wireframe.py, dos mesmos dados da cidade do jogo), com a mira de uma arma travando no alvo, a vista da cidade no visor e um clarao rapido */
+    (function(){var ar=$('.tz[data-tz="alfinete"] .tz-arte');if(!ar)return;
+      var tr='';for(var i=0;i<36;i++){var a=i*10*Math.PI/180,r1=i%9?104:98;tr+='M'+(120+Math.cos(a)*r1).toFixed(1)+' '+(120+Math.sin(a)*r1).toFixed(1)+'L'+(120+Math.cos(a)*110).toFixed(1)+' '+(120+Math.sin(a)*110).toFixed(1)}
+      ar.innerHTML='<div class="mw"><img class="mw-mapa" src="img/mapa_praga_linhas.svg" alt="" decoding="async"><i class="mw-varre"></i>'+
+        '<div class="mw-mira"><i class="mw-vista"></i><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="92"/><path d="'+tr+'"/><path class="f" d="M120 4V70M120 170V236M4 120H70M170 120H236"/><path d="M112 120H128M120 112V128"/><path class="c" d="M18 40V18H40M200 18H222V40M222 200V222H200M40 222H18V200"/></svg>'+
+        '<p class="mw-rot"><b>Alvo marcado</b><span>Praha · Hradčany</span><small>50.0909 N · 14.4005 E</small></p></div><i class="mw-flash"></i></div>'})();
+slides=$$('.dz-slide',dz);N=slides.length;
     ON=PRESO;raiz.classList.add(ON?'dz-on':'dz-off');
     if(!ON){slides.forEach(function(s){s.classList.add('on')});return}
     /* referencia 1: horizonte do fundo infinito (foto real de Praga a noite, linha vermelha do gas, nevoa) atras da maquete */
@@ -9431,12 +9478,14 @@ var DZ=(function(){
     $$('.dz-moldura').forEach(function(m){var o=document.createElement('b');o.className='orn';o.setAttribute('aria-hidden','true');m.appendChild(o)});
     /* referencia 3: o seletor de acabamento desce para baixo da arma; a coluna da direita vira a comparacao de atributos */
     (function(){var cu=$('#custom'),pa=$('#a-palco'),mais=$('#dz-s-armas .a-mais');if(cu&&pa){pa.after(cu);cu.classList.remove('ag-bloco')}if(mais)mais.open=true})();
+    (function(){var sp=$('#dz-s-praga');if(sp&&!CALMO){sp.classList.add('pg-espera');setTimeout(revelarAbertura,16000)}})();
     curso=N*HOLD+(N-1)*TRANS;dz.style.setProperty('--dz-telas',(curso+1).toFixed(2));
     var sala=$('#sala'),carro=$('#carro'),ab=$('#abertura');
     if(sala)sala._dz=function(){return P.praga};
     if(carro)carro._dz=function(){return P.carro};
     if(ab)ab._dz=function(){return P.ceu};
     slides.forEach(function(s,i){s.classList.toggle('on',i===0);s.classList.toggle('dz-fora',i!==0)});
+    (function(){var bs=$('.dz-base'),pp=$('#dz-pontos'),a=$('#dz-ant'),d=$('#dz-prox');if(bs&&pp&&a&&d){bs.insertBefore(a,pp);pp.after(d)}})();
     var pts=$('#dz-pontos');pts.innerHTML=slides.map(function(s,i){return '<button type="button" role="tab" aria-selected="'+(i?'false':'true')+'" data-k="'+i+'"><i></i><span>'+esc(s.getAttribute('data-rot'))+'</span></button>'}).join('');
     pts.addEventListener('click',function(e){var b=e.target.closest('button');if(b){gesto();irSlide(+b.getAttribute('data-k'),true)}});
     $('#dz-ant').addEventListener('click',function(){gesto();irSlide(tr>=.5?at:at-1)});
@@ -9485,7 +9534,11 @@ var DZ=(function(){
     /* slide 1 · Praga */
     var ex=$('#pg-explorar');if(ex){ex.addEventListener('click',function(){explorar(true)});$('#pg-voltar').addEventListener('click',function(){explorar(false)});
       var cvM=$('#gl-maquete');
-      $('#pg-orbita').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!cvM)return;cvM.dispatchEvent(new KeyboardEvent('keydown',{key:b.getAttribute('data-tecla'),bubbles:true,cancelable:true}))});
+      /* pedido de 11/12 (A5): os botoes mandavam teclas que ninguem escutava. Agora mexem na camera de verdade (DZ.orb, lido no laco da maquete) */
+      function orbitar(t){var o=orb;if(t==='ArrowLeft')o.g-=.45;else if(t==='ArrowRight')o.g+=.45;else if(t==='ArrowUp')o.t=clamp(o.t+.22,-.3,1);else if(t==='ArrowDown')o.t=clamp(o.t-.22,-.3,1);
+        else if(t==='+')o.z=clamp(o.z+.22,-.5,.9);else if(t==='-')o.z=clamp(o.z-.22,-.5,.9);delete anims.praga;ocioAte=agora()+20000;if(DZ.sala)DZ.sala.acordar()}
+      $('#pg-orbita').addEventListener('click',function(e){var b=e.target.closest('button');if(b)orbitar(b.getAttribute('data-tecla'))});
+      $('#pg-orbita').addEventListener('pointerdown',function(e){e.stopPropagation()});
       var rg=$('#pg-tempo input');rg.addEventListener('input',function(){delete anims.praga;P.praga=(+rg.value)/1000*.72;medirFluxos();ocioAte=agora()+12000})}
     /* slide 5 · rádio: os três painéis leem os mesmos dados e comandam o MESMO rádio do carro (#mt-mudo, #mt-vol) */
     var BD=(D.banda||{}),DI=BD.discreta||{},mudo=$('#mt-mudo'),volC=$('#mt-vol');
@@ -9958,6 +10011,9 @@ var DZ=(function(){
         lerGLB(o.arquivo,{pbr:true,perto:li,aoPintar:function(){P.acordar()}}).then(function(m){
           m.traverse(function(n){if(n.isMesh&&n.material){n.material.envMapIntensity=o.reflexo==null?1:o.reflexo;n.material.needsUpdate=true}});
           var b=new THREE.Box3().setFromObject(m),c=b.getCenter(new THREE.Vector3()),t=b.getSize(new THREE.Vector3()),k=1.7/Math.max(t.x,t.y,t.z,1e-4);
+          /* pedido de 11/12 (B1): a peca enchia a caixa inteira e, girando, a diagonal estourava a moldura (parecia inchada). Agora cabe a ESFERA
+             que envolve a peca, com folga, e nao o maior lado: ela gira inteira dentro do quadro */
+          k=1.36/Math.max(t.length(),1e-4);
           m.position.sub(c);g.scale.setScalar(k);g.add(m);li.classList.add('ok');P.medir();P.acordar();
         }).catch(function(e){console.warn('[site] peça 3D do passe:',e.message);li.remove()});
         cv.addEventListener('pointerdown',function(e){px=e.clientX;cv.setPointerCapture(e.pointerId)});
@@ -9982,7 +10038,7 @@ var DZ=(function(){
     }).catch(function(){$('#bd-crm').hidden=true});
   }
 
-  return {antes:antes,depois:depois,ir:ir,abrirDobra:abrirDobra,fecharDobra:fecharDobra,irSlide:irSlide,radioTopo:false,sala:null,salaVer:salaVer,
+  return {antes:antes,depois:depois,ir:ir,abrirDobra:abrirDobra,fecharDobra:fecharDobra,irSlide:irSlide,radioTopo:false,sala:null,orb:orb,salaVer:salaVer,
     estado:function(){return {on:ON,at:at,tr:tr,P:P,explora:explora,auto:auto}}};
 })();
 
