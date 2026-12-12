@@ -4795,6 +4795,40 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 @media (max-width:900px){.re-fav{width:44px;height:44px}.re-nome{padding:8px 10px}}
 @media (max-width:767px){.dz-on .rd-mostrador,.rd-mostrador{width:120px}.rd-mostrador small{white-space:nowrap;letter-spacing:.08em}.rd-mostrador b{font-size:20px;white-space:nowrap}}
 
+/* ===== v41 · 12/12 noite: modal do cla, com o video do poder como peca principal (G8) e as formas em jogo dentro dele (G9) ===== */
+.cm-um #em-jogo{display:none!important}
+.cm-veu{position:fixed;inset:0;z-index:900;background:rgba(3,3,5,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.cm-aberto .cm-veu{opacity:1;visibility:visible}
+.cm-aberto,.cm-aberto body{overflow:hidden}
+.cm-um .ficha-m,.cm-um .ficha-m.esq{position:fixed;inset:0;margin:auto;z-index:901;box-sizing:border-box;width:min(1320px,calc(100vw - 48px));height:min(820px,calc(100svh - 40px));max-height:none;padding:26px;
+  display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:26px;overflow:hidden;background:#0a0a0d;border:1px solid var(--linha);border-top:3px solid var(--c,#fff);box-shadow:0 30px 120px #000;transform:translateY(24px) scale(.98);opacity:0;transition:transform .35s,opacity .25s,visibility .35s}
+.cm-um .ficha-m.aberta{transform:none;opacity:1}
+.cm-um .ficha-m .fm-fecha{position:absolute;top:6px;right:8px;z-index:3}
+.cm-esq,.cm-dir{min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.cm-dir{padding-right:10px}
+.cm-esq .fm-poder{margin:0}
+.cm-esq .fm-video{position:relative;margin:0 0 10px}
+.cm-esq .fm-video video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100svh - 330px)}
+.cm-esq .fm-poder .abas button{padding:13px 16px;font-size:13px}
+.cm-esq .fm-efeito{font-size:16px}
+.cm-esq .fm-efeito b{display:block;margin:0 0 4px;font-size:22px}
+.cm-esq .dl{margin:12px 0}
+.cm-nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.cm-nav button{min-height:44px;padding:0 14px;border:1px solid var(--linha);background:none;color:var(--osso);font:700 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:var(--cur-at,pointer)}
+.cm-nav button:hover{border-color:var(--vivo);color:var(--vivo)}
+.cm-dir .fm-topo{padding-right:40px}
+.cm-formas{margin:14px 0}
+.cm-formas>p{margin:0 0 8px;font-size:10px;letter-spacing:.16em}
+.cm-formas .ej-par img{display:block;aspect-ratio:520/820;object-position:50% 20%}
+.cm-formas .cm-leg{margin:8px 0 0;color:var(--cinza)}
+@media (max-width:900px){
+  .cm-um .ficha-m,.cm-um .ficha-m.esq{width:100vw;height:100svh;display:block;overflow-y:auto;padding:0 0 28px;border-left:0;border-right:0}
+  .cm-esq,.cm-dir{overflow:visible;padding:0 16px}
+  .cm-esq .fm-video{margin:0 -16px 10px}.cm-esq .fm-video video{max-height:none}
+  .cm-dir{margin-top:18px;padding-top:18px;border-top:1px solid var(--linha)}.cm-dir .fm-topo{padding-right:0}
+  .cm-um .ficha-m .fm-fecha{position:fixed;background:rgba(5,5,7,.8)}
+}
+
 </style>
 </head>
 <body>
@@ -9994,6 +10028,39 @@ var DZ=(function(){
     new IntersectionObserver(function(es){var on=es[0].isIntersecting;if(on&&!vivo){vivo=true;ult=performance.now();requestAnimationFrame(passo);
         console.info('[matrix] chuva ligada: '+C.length+' colunas feitas de '+L.length+' linhas do log do projeto, tela '+Math.round(W)+'x'+Math.round(H))}
       else if(!on&&vivo){vivo=false;console.info('[matrix] chuva desligada fora da tela apos '+quadros+' quadros')}},{threshold:.05}).observe(z)},0);
+  /* ---------- modal do cla (12/12 noite; G8 e G9) ----------
+     A ficha do bar vira um modal grande: o video do poder e' a peca principal e a grade "Em jogo" entra na janela do seu cla.
+     A logica da ficha (abrirBar) continua a mesma; aqui so' se reorganiza o que ela escreve a cada abertura */
+  function modalCla(){var H=document.documentElement,P=document.getElementById('ficha-m'),palco=document.getElementById('bar-palco'),ej=document.getElementById('em-jogo');
+    if(!P||!palco||!ej){console.error('[cla] modal NAO montado: falta '+(P?'':'#ficha-m ')+(palco?'':'#bar-palco ')+(ej?'':'#em-jogo'));return}
+    H.classList.add('cm-um');P.setAttribute('aria-modal','true');
+    var veu=document.createElement('i');veu.className='cm-veu';document.body.appendChild(veu);document.body.appendChild(P);
+    function q(s){return P.querySelector(s)}
+    function cartao(nome){return [].slice.call(document.querySelectorAll('#ej-grade li')).filter(function(l){var h=l.querySelector('h3');return h&&h.textContent===nome})[0]}
+    function caixa(c,filhos){var d=document.createElement('div');d.className=c;filhos.forEach(function(f){if(f)d.appendChild(f)});return d}
+    function monta(){if(!P.firstChild||q('.cm-esq'))return;
+      var nome=q('.fm-topo h3').textContent,li=cartao(nome),par=li&&li.querySelector('.ej-par'),fo=document.createElement('section');
+      fo.className='cm-formas';
+      if(par){fo.innerHTML='<p class="mono">Em jogo · forma humana e forma bestial</p>';fo.appendChild(par.cloneNode(true));
+        [].slice.call(fo.querySelectorAll('img')).forEach(function(i){i.loading='eager'});
+        var l=document.createElement('p');l.className='mono cm-leg';l.textContent=li.querySelector('.ej-leg').textContent;fo.appendChild(l)}
+      else fo.innerHTML='<p class="mono">Em jogo · forma humana e forma bestial</p><p class="mono cm-leg">captura em ajuste: entra aqui quando estiver aprovada</p>';
+      var nav=document.createElement('div');nav.className='cm-nav';nav.innerHTML='<button type="button" data-d="-1">← Clã anterior</button><button type="button" data-d="1">Próximo clã →</button>';
+      nav.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();var d=b.getAttribute('data-d');var s=palco.querySelector('.bar-seta[data-d="'+d+'"]');if(s)s.click();
+        var n=q('.cm-nav [data-d="'+d+'"]');if(n)n.focus({preventScroll:true})});
+      var pod=q('.fm-poder'),dl=q('.dl'),det=[].slice.call(P.querySelectorAll('details')),topo=q('.fm-topo'),fala=q('blockquote'),curta=q('.fm-curta');
+      pod.insertBefore(q('.fm-video'),pod.firstChild);
+      P.appendChild(caixa('cm-esq',[pod,dl,nav]));P.appendChild(caixa('cm-dir',[topo,fala,curta,fo].concat(det)));
+      var v=q('video'),falhou=false;v.addEventListener('error',function(){falhou=true;console.error('[cla] video do poder falhou: '+v.currentSrc)});
+      setTimeout(function(){if(!P.contains(v)||!P.classList.contains('aberta'))return;var r=v.getBoundingClientRect(),m=P.getBoundingClientRect();
+        console.info('[cla] '+nome+': video '+(falhou?'FALHOU':v.paused?'PARADO':'tocando')+' em '+Math.round(r.width)+'x'+Math.round(r.height)+' ('+Math.round(r.width/m.width*100)+'% da largura do modal), formas em jogo: '+fo.querySelectorAll('img').length)},1200)}
+    new MutationObserver(monta).observe(P,{childList:true});
+    new MutationObserver(function(){H.classList.toggle('cm-aberto',P.classList.contains('aberta'))}).observe(P,{attributes:true,attributeFilter:['class']});
+    veu.addEventListener('click',function(){var f=q('.fm-fecha');if(f)f.click()});
+    P.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=[].slice.call(P.querySelectorAll('button,summary')).filter(function(x){return x.offsetParent});if(!f.length)return;
+      var a=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement===a||document.activeElement===P)){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+    console.info('[cla] modal pronto: grade "Em jogo" '+(ej.offsetHeight===0?'fora da pagina, dentro da janela de cada cla':'AINDA VISIVEL na pagina'))}
+  setTimeout(modalCla,0);
   /* ---------- um so' convite (12/12 noite) ---------- */
   setTimeout(function(){var H=document.documentElement,cv=document.querySelector('.tg-convite'),carta=document.getElementById('carta'),trio=document.querySelector('.tg-passar');
     if(!cv||!carta){console.warn('[convite] NAO unificado: '+(cv?'':'falta .tg-convite ')+(carta?'':'falta #carta'));return}
