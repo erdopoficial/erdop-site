@@ -4735,6 +4735,10 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .dz-pg-mais::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,5,6,.55) 0%,rgba(6,5,6,0) 22%,rgba(6,5,6,0) 48%,rgba(6,5,6,.93) 86%)}
 @media (prefers-reduced-motion:reduce){.dz-pg.armando::after{animation:none;width:100%}}
 
+/* ===== v35 · 12/12 noite: o botao fixo "Garanta seu lugar" do topo so' surge depois de pular a abertura ===== */
+.dz-on #tp-cta{transition:opacity .5s,visibility 0s}
+.dz-on.dz-dentro #tp-cta,.dz-on.rn-entrando #tp-cta{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s,visibility 0s .5s}
+
 </style>
 </head>
 <body>
@@ -10027,6 +10031,9 @@ var DZ=(function(){
       /* pedido de 12/12 (noite): sensibilidade. Quem mexe o mouse sobre a lombada esta' vendo a imagem: cada movimento recomeca a
          contagem. A pagina so' troca com o mouse PARADO por PARADO ms, com um fio que enche para avisar, e a troca e' a lenta */
       var PARADO=CALMO?2400:1600,desarmes=0;
+      /* 12/12 noite: o botao fixo do topo so' aparece depois de pular a abertura (fora do slider); o CSS esconde, aqui fica a prova */
+      (function(){var c=$('#tp-cta'),antes=null;if(!c)return;setInterval(function(){var ve=getComputedStyle(c).visibility!=='hidden';if(ve!==antes){antes=ve;
+        console.info('[topo] botao "Garanta seu lugar" '+(ve?'VISIVEL':'escondido')+' (abertura '+(raiz.classList.contains('dz-dentro')?'na tela':'ja\' passou')+')')}},1200)})();
       function desarmar(){clearTimeout(espera);if(cx._arm){cx._arm.classList.remove('armando');cx._arm=null}}
       cx.style.setProperty('--pg-parado',PARADO+'ms');
       cx.addEventListener('mousemove',function(e){var b=e.target.closest('.dz-pg');if(!b||agora()<trava)return;
@@ -10036,7 +10043,8 @@ var DZ=(function(){
             console.info('[paginas] pagina '+(k+1)+' aberta apos '+Math.round(agora()-t0)+' ms de mouse parado na lombada (transicao lenta; '+desarmes+' recomecos por movimento ate\' aqui)')}else desarmar()},PARADO)});
       cx.addEventListener('mouseout',function(e){var b=e.target.closest('.dz-pg');if(b&&b===cx._arm&&!b.contains(e.relatedTarget))desarmar()});
       /* a imagem da pagina so' e' pedida quando a lombada abre pela primeira vez: fixa para quatro paginas, tirada do proprio slide nas outras */
-      var FOTO={praga:'img/maquete_praga.jpg',armas:'img/bancada/cena.jpg',radio:'img/banda.jpg',cine:'img/cine_relampago.jpg'},postas=0;
+      /* 12/12 noite: closes verticais gerados no Gemini (originais em Site/referencias/gemini_12-12_lombadas) */
+      var FOTO={praga:'img/lombadas/praga.webp',passe:'img/lombadas/passe.webp',armas:'img/lombadas/armas.webp',loja:'img/lombadas/loja.webp',radio:'img/lombadas/radio.webp',cine:'img/lombadas/cine.webp'},postas=0;
       function foto(b){if(b._foto)return;b._foto=1;var s=slides[+b.getAttribute('data-k')],nome=s.getAttribute('data-dz'),src=FOTO[nome];
         if(!src){var im=$$('img',s).filter(function(i){return i.naturalWidth>=120&&i.naturalHeight>=120}).sort(function(a,b){return Math.abs(a.naturalWidth/a.naturalHeight-1)-Math.abs(b.naturalWidth/b.naturalHeight-1)})[0];src=im&&(im.currentSrc||im.src)}
         var u=$('.dz-pg-img',b);if(!src){u.hidden=true;console.warn('[paginas] lombada "'+nome+'" SEM imagem: nenhuma imagem carregada no slide');return}
