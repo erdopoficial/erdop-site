@@ -4779,6 +4779,22 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .mx-on .tz-term p:first-child{color:#d9ffe2}
 .mx-on .tz-term i{background:#8df0a8}
 
+/* ===== v40 · 12/12 noite: estacoes do radio e a favorita ===== */
+.rd-estacoes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:0;padding:0;list-style:none}
+.rd-estacoes li{display:flex;align-items:center;min-width:0;border-radius:4px;background:rgba(9,9,11,.6);box-shadow:inset 0 0 0 1px rgba(236,230,218,.14)}
+.rd-estacoes li.no-ar{box-shadow:inset 0 0 0 1px var(--vivo),0 0 12px rgba(239,68,68,.3)}
+.rd-estacoes button{border:0;background:none;color:var(--osso);cursor:var(--cur-at,pointer)}
+.re-nome{flex:1;min-width:0;padding:5px 8px;text-align:left}
+.re-nome b,.re-nome small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.re-nome b{font:600 11px/1.3 var(--mono);letter-spacing:.1em}
+.re-nome small{font:400 10px/1.3 var(--mono);color:var(--cinza)}
+.re-nome:disabled{opacity:.5;cursor:default}
+.re-nome:not(:disabled):hover b,.no-ar .re-nome b{color:var(--vivo)}
+.re-fav{flex:none;width:32px;height:32px;font-size:15px;opacity:.35}
+.re-fav:hover{opacity:.8}.fav .re-fav{opacity:1;color:#e9c46a}
+@media (max-width:900px){.re-fav{width:44px;height:44px}.re-nome{padding:8px 10px}}
+@media (max-width:767px){.dz-on .rd-mostrador,.rd-mostrador{width:120px}.rd-mostrador small{white-space:nowrap;letter-spacing:.08em}.rd-mostrador b{font-size:20px;white-space:nowrap}}
+
 </style>
 </head>
 <body>
@@ -10288,20 +10304,66 @@ var DZ=(function(){
     var tr=$('.rd-tracos');if(tr){var s='';for(var i=0;i<=24;i++){var a=Math.PI*(1-i/24),r1=i%4?82:76;s+='<path d="M'+(110+Math.cos(a)*r1).toFixed(1)+' '+(110-Math.sin(a)*r1).toFixed(1)+'L'+(110+Math.cos(a)*90).toFixed(1)+' '+(110-Math.sin(a)*90).toFixed(1)+'"/>'}tr.innerHTML=s}
     var on=$('.rd-onda');if(on){var h='';for(var q=0;q<48;q++)h+='<i style="--k:'+q+'"></i>';on.innerHTML=h}
     function ligado(){return mudo&&mudo.getAttribute('aria-pressed')==='false'}
-    function pintaRadio(){var l=ligado();raiz.classList.toggle('radio-on',l);
+    function pintaRadio(){var l=ligado()||!!(RE&&RE.tocando());raiz.classList.toggle('radio-on',l);
       [['#tp-radio','Rádio FREKVENCE NOC 66,6 FM'],['#rd-play','Rádio']].forEach(function(p){var b=$(p[0]);if(b){b.setAttribute('aria-pressed',l?'true':'false');b.setAttribute('aria-label',p[1]+': '+(l?'ligado. Clique para desligar.':'desligado. Clique para ligar.'))}});
       if($('#rd-vol')&&volC&&document.activeElement!==$('#rd-vol'))$('#rd-vol').value=volC.value;
       if($('#rd-quem')){$('#rd-quem').textContent=$('#mt-quem').textContent;$('#rd-txt').textContent=$('#mt-txt').textContent}
+      if(RE)RE.pinta();
       if(!l)radioTopo=false}
+    var RE=null;
     if(mudo){
       new MutationObserver(pintaRadio).observe(mudo,{attributes:true,attributeFilter:['aria-pressed']});
       if($('#mt-txt'))new MutationObserver(pintaRadio).observe($('#mt-txt'),{childList:true,characterData:true,subtree:true});
-      $('#tp-radio').addEventListener('click',function(){radioTopo=!ligado();DZ.radioTopo=radioTopo;mudo.click()});
-      if($('#rd-play'))$('#rd-play').addEventListener('click',function(){radioTopo=!ligado();DZ.radioTopo=radioTopo;mudo.click()});
-      if($('#rd-vol'))$('#rd-vol').addEventListener('input',function(){volC.value=this.value;volC.dispatchEvent(new Event('input',{bubbles:true}))});
+      $('#tp-radio').addEventListener('click',function(){if(RE&&RE.botao(true))return;radioTopo=!ligado();DZ.radioTopo=radioTopo;mudo.click()});
+      if($('#rd-play'))$('#rd-play').addEventListener('click',function(){if(RE&&RE.botao(false))return;radioTopo=!ligado();DZ.radioTopo=radioTopo;mudo.click()});
+      if($('#rd-vol'))$('#rd-vol').addEventListener('input',function(){if(RE&&RE.volume(+this.value))return;volC.value=this.value;volC.dispatchEvent(new Event('input',{bubbles:true}))});
       var est=((BD.radio_carro||{}).estacao||{}).nome;if(est){var nm=est.replace(/\s*66,6.*$/,'');$('#tp-est').textContent=nm;if($('#rd-est'))$('#rd-est').textContent=nm}
       pintaRadio();
+      /* estacoes (12/12 noite): dados/estacoes.json. O radio do topo liga a FAVORITA; a estrela no painel do slide escolhe qual e' */
+      fetch('dados/estacoes.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(estacoes)
+        .catch(function(e){console.error('[radio] estacoes NAO carregadas ('+e.message+'): o radio fica so\' com as falas')});
     }else if($('#tp-radio'))$('#tp-radio').hidden=true;
+    function estacoes(J){
+      var CH='bestial.radio.favorita',E=J.estacoes,F=J.faixas,au=new Audio(),at=null,k=0,quer=false,subiu=false,visor=$('#mt-faixa')?$('#mt-faixa').textContent:'',ul=document.createElement('ul');au.preload='none';
+      function livres(e){return (e.faixas||[]).filter(function(f){return F[f]&&F[f].liberada})}
+      function toca(e){return e.tipo==='falas'||livres(e).length>0}
+      function acha(id){return E.filter(function(e){return e.id===id&&toca(e)})[0]}
+      function le(){try{return localStorage.getItem(CH)}catch(x){return null}}
+      var fav=acha(le())||E.filter(function(e){return e.tipo!=='falas'&&toca(e)})[0]||E[0];at=fav;
+      function para(){quer=false;au.pause()}
+      function faixa(){var l=livres(at);return F[l[k%l.length]]}
+      function musica(){if(ligado())mudo.click();var f=faixa(),e=at;quer=true;
+        if(!subiu){subiu=true;if(+volC.value<30)$('#rd-vol').value=volC.value=30;}
+        au.volume=+$('#rd-vol').value/100;if(au.getAttribute('src')!==f.arquivo)au.src=f.arquivo;
+        au.play().then(function(){console.info('[radio] NO AR: estacao '+e.nome+(e===fav?' (favorita)':'')+', "'+f.titulo+'", volume '+Math.round(au.volume*100)+'%')},
+          function(x){if(x.name==='AbortError')return;quer=false;pintaRadio();console.error('[radio] "'+f.titulo+'" NAO tocou: '+x.message)});pintaRadio()}
+      function liga(e,topo){if(e!==at){k=0;au.pause()}at=e;
+        if(e.tipo==='falas'){para();if(!ligado()){radioTopo=true;DZ.radioTopo=true;mudo.click()}console.info('[radio] NO AR: estacao '+e.nome+' (falas e estatica)');pintaRadio()}else musica()}
+      function desliga(){para();if(ligado())mudo.click();console.info('[radio] desligado: musica '+(au.paused?'parada':'AINDA TOCANDO')+', falas '+(ligado()?'AINDA LIGADAS':'mudas'));pintaRadio()}
+      au.addEventListener('ended',function(){k++;musica()});
+      au.addEventListener('error',function(){if(!quer)return;quer=false;console.error('[radio] arquivo da faixa falhou: '+au.getAttribute('src'));pintaRadio()});
+      /* o alto-falante do carro continua sendo das falas: ligado por la', a musica cede */
+      new MutationObserver(function(){if(ligado()&&quer){para();at=E.filter(function(e){return e.tipo==='falas'})[0]||at;pintaRadio()}}).observe(mudo,{attributes:true,attributeFilter:['aria-pressed']});
+      ul.className='rd-estacoes';ul.setAttribute('aria-label','Estações do rádio');
+      ul.innerHTML=E.map(function(e){var l=livres(e),ok=toca(e),n=(e.faixas||[]).map(function(f){return F[f].titulo}).join(', ');
+        return '<li data-e="'+esc(e.id)+'"><button type="button" class="re-nome"'+(ok?'':' disabled')+' title="'+esc(n||e.sub)+'"><b>'+esc(e.nome)+'</b><small>'+esc(ok?(l.length?l.map(function(f){return F[f].titulo}).join(' · '):e.sub):'em breve')+'</small></button>'+
+          (ok?'<button type="button" class="re-fav">★</button>':'')+'</li>'}).join('');
+      var painel=$('.rd-sint');if(painel)painel.appendChild(ul);else console.error('[radio] falta .rd-sint: sem lista de estacoes');
+      ul.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var e=acha(b.parentNode.getAttribute('data-e'));if(!e)return;
+        if(b.className==='re-fav'){fav=e;try{localStorage.setItem(CH,e.id)}catch(x){}console.info('[radio] favorita agora: '+e.nome+' (guardada: '+le()+')');if(!RE.tocando()&&!ligado())at=e;pintaRadio()}
+        else if(e===at&&(quer||ligado()))desliga();else liga(e)});
+      RE={tocando:function(){return quer},
+        botao:function(topo){if(quer||ligado())desliga();else liga(topo?fav:at,topo);return true},
+        volume:function(v){if(at.tipo==='falas')return false;volC.value=v;au.volume=v/100;return true},
+        pinta:function(){var no=quer||ligado(),m=at.tipo!=='falas',mostra=no?at:fav;
+          if($('#tp-est'))$('#tp-est').textContent=mostra.nome;if($('#rd-est'))$('#rd-est').textContent=at.nome;
+          if($('#mt-faixa'))$('#mt-faixa').textContent=quer?'ERDOP — '+faixa().titulo:visor;
+          var b=$('#tp-radio');b.setAttribute('aria-label','Rádio 66,6 FM, estação '+mostra.nome+(no?': no ar. Clique para desligar.':': desligado. Clique para ouvir a sua estação favorita.'));b.title=no?'Desligar o rádio':'Ouvir a estação favorita: '+fav.nome;
+          if(m&&$('#rd-quem')){$('#rd-quem').textContent='ERDOP';$('#rd-txt').textContent=faixa().titulo+' · estação '+at.nome}
+          $$('li',ul).forEach(function(li){var e=li.getAttribute('data-e'),s=li.querySelector('.re-fav');li.classList.toggle('no-ar',no&&e===at.id);li.classList.toggle('fav',e===fav.id);
+            li.firstChild.setAttribute('aria-pressed',no&&e===at.id?'true':'false');
+            if(s){s.setAttribute('aria-pressed',e===fav.id?'true':'false');s.setAttribute('aria-label',e===fav.id?'Estação favorita':'Tornar favorita')}})}};
+      pintaRadio();console.info('[radio] '+E.length+' estacoes, '+E.filter(toca).length+' no ar, '+Object.keys(F).filter(function(f){return F[f].liberada}).length+' de '+Object.keys(F).length+' musicas liberadas; favorita: '+fav.nome)}
     var rt=$('#rd-tempo input');if(rt)rt.addEventListener('input',function(){delete anims.carro;P.carro=(+rt.value)/1000;pintarTempos();medirFluxos();ocioAte=agora()+12000});
 
     /* slide 2 · passe: a trilha única (prateada vira dourada) com o degrau em que o VIP se paga. Números de projeto.json. */

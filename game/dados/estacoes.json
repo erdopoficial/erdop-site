@@ -1,0 +1,100 @@
+{
+ "fonte": "Source/GameAnimationSample/Audio/GasTrilhaAutoral.cpp (palcos Lobby, Radio, Clube e Casa de cada faixa)",
+ "liberada": "true = a musica inteira toca no site publico. So VENENO consta como lancada (app da banda em erdop.com.br/app, 12/12); as outras esperam o dono.",
+ "estacoes": [
+  {
+   "id": "noc",
+   "nome": "FREKVENCE NOC",
+   "tipo": "falas",
+   "sub": "o hacker e os avisos"
+  },
+  {
+   "id": "catedral",
+   "nome": "CATEDRAL",
+   "sub": "o lobby",
+   "faixas": [
+    "veneno",
+    "armadilha",
+    "fica_bem"
+   ]
+  },
+  {
+   "id": "rua",
+   "nome": "RUA",
+   "sub": "carros e comércios",
+   "faixas": [
+    "gato_de_rua",
+    "cinzas_de_ouro",
+    "farsa_fama"
+   ]
+  },
+  {
+   "id": "clube",
+   "nome": "CLUBE",
+   "sub": "a pista",
+   "faixas": [
+    "gato_de_rua",
+    "resista",
+    "farsa_fama"
+   ]
+  },
+  {
+   "id": "casa",
+   "nome": "CASA",
+   "sub": "portas fechadas",
+   "faixas": [
+    "cinzas_de_ouro",
+    "beijo_na_pele",
+    "nunca_fui_seu",
+    "fica_bem"
+   ]
+  }
+ ],
+ "faixas": {
+  "veneno": {
+   "titulo": "VENENO",
+   "arquivo": "media/radio/erdop_veneno.mp3",
+   "liberada": true
+  },
+  "armadilha": {
+   "titulo": "ARMADILHA",
+   "arquivo": "media/radio/erdop_armadilha.mp3",
+   "liberada": false
+  },
+  "gato_de_rua": {
+   "titulo": "GATO DE RUA",
+   "arquivo": "media/radio/erdop_gato_de_rua.mp3",
+   "liberada": false
+  },
+  "cinzas_de_ouro": {
+   "titulo": "CINZAS DE OURO",
+   "arquivo": "media/radio/erdop_cinzas_de_ouro.mp3",
+   "liberada": false
+  },
+  "resista": {
+   "titulo": "RESISTA",
+   "arquivo": "media/radio/erdop_resista.mp3",
+   "liberada": false
+  },
+  "farsa_fama": {
+   "titulo": "FARSA FAMA",
+   "arquivo": "media/radio/erdop_farsa_fama.mp3",
+   "liberada": false
+  },
+  "beijo_na_pele": {
+   "titulo": "BEIJO NA PELE",
+   "arquivo": "media/radio/erdop_beijo_na_pele.mp3",
+   "liberada": false
+  },
+  "nunca_fui_seu": {
+   "titulo": "NUNCA FUI SEU",
+   "arquivo": "media/radio/erdop_nunca_fui_seu.mp3",
+   "liberada": false
+  },
+  "fica_bem": {
+   "titulo": "FICA BEM",
+   "arquivo": "media/radio/erdop_fica_bem.mp3",
+   "liberada": false
+  }
+ }
+}
