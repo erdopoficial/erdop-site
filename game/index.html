@@ -4327,6 +4327,100 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .rk-lin.p2 .po,.rk-lin.p2 .jo{color:#e3e8ef}
 .rk-lin.p3 .po,.rk-lin.p3 .jo{color:#e39a63}
 .rk-lin.p1 .po{font-size:21px}.rk-lin.p2 .po,.rk-lin.p3 .po{font-size:19px}
+/* ---------- v22 · pedido de 11/12, passe e armas ---------- */
+/* B3: o passe inteiro em cascata, com as trilhas num slider so' dos itens */
+.ps-inteiro{padding-block:clamp(26px,5vh,60px)}
+.ps-int-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.ps-int-nav button{width:40px;height:40px;border:1px solid var(--fio,rgba(236,230,218,.3));border-radius:50%;background:rgba(9,9,11,.7);color:var(--vivo,#ef4444);font-size:18px;cursor:var(--cur-at,pointer)}
+.ps-int-nav button:hover{background:var(--sangue,#a90d19);color:#fff}
+.ps-int-nav span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza,#8a8a8a)}
+/* B4: o VIP como passe de alquimia (fundo gerado no Gemini: mesa de alquimista de Praga) */
+.m-alq{position:relative;width:min(960px,94vw);max-height:92vh;overflow:auto;padding:clamp(22px,3.4vw,46px) clamp(20px,4vw,64px) clamp(20px,3vw,38px);text-align:center;color:#efe4c8;border:1px solid rgba(217,178,95,.45);box-shadow:0 0 0 1px #000,0 0 90px rgba(217,178,95,.22),0 40px 90px #000;
+  background:radial-gradient(ellipse 62% 70% at 50% 46%,rgba(6,5,4,.93),rgba(6,5,4,.8) 62%,rgba(6,5,4,.35)),#0a0806 url(img/molduras/alquimia.jpg) center/cover}
+.m-alq .rot{color:#d9b25f;justify-content:center}
+.alq-tit{margin:6px 0 16px;font:600 clamp(26px,3.6vw,46px)/1.05 var(--titulo);letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(180deg,#fff3cf,#d9b25f 55%,#8a6420);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(217,178,95,.35))}
+.alq-selo{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 0deg,#8a6420,#fff3cf,#d9b25f,#8a6420,#fff3cf,#8a6420);animation:alq-gira 14s linear infinite;box-shadow:0 0 30px rgba(217,178,95,.55)}
+.alq-selo i{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c2202c,#5c0a10 70%);box-shadow:inset 0 0 0 2px rgba(0,0,0,.5)}
+@keyframes alq-gira{to{rotate:360deg}}
+.alq-passos{list-style:none;margin:0 auto;padding:0;display:grid;gap:8px;max-width:720px;text-align:left}
+.alq-passos li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:start;padding:9px 12px;border-left:1px solid rgba(217,178,95,.4);background:linear-gradient(90deg,rgba(217,178,95,.09),transparent 70%);animation:alq-surge .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * .16s + .15s)}
+.alq-passos li i{grid-row:1/3;font:600 22px/1.6 var(--titulo);font-style:normal;color:#d9b25f;text-align:center;text-shadow:0 0 12px rgba(217,178,95,.6)}
+.alq-passos li b{font:600 15px/1.25 var(--titulo);letter-spacing:.06em;text-transform:uppercase;color:#fff3cf}
+.alq-passos li span{font:400 13.5px/1.45 var(--corpo);color:#d8cdb2}
+@keyframes alq-surge{from{opacity:0;translate:-16px 0;filter:blur(4px)}}
+.alq-num{list-style:none;margin:18px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px}
+.alq-num li{display:grid;gap:2px}.alq-num b{font:600 clamp(20px,2.4vw,30px)/1 var(--titulo);color:#f1d27c}.alq-num span{font:700 8.5px/1.3 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#b9ad8f}
+.alq-nota{max-width:640px;margin:16px auto 0;font:italic 400 15px/1.45 var(--serifa);color:#e6dcc0}
+.alq-acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.alq-selo,.alq-passos li{animation:none}}
+/* C1, C2, C4: a bancada de armas (fundo gerado no Gemini), o foco na arma escolhida e o leque de skins. So' com o slider ligado (computador) */
+.ar-barra,.ar-dica{display:none}
+.dz-on #dz-s-armas .ar-fundo img{opacity:1;filter:none;object-position:50% 100%}
+.dz-on #dz-s-armas .ar-fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,6,.82),rgba(5,5,6,.28) 34%,transparent 60%,rgba(5,5,6,.5))}
+.dz-on #dz-s-armas .ar-fundo{transition:opacity .7s ease}
+.dz-on #dz-s-armas.ar-banca .a-cena{display:none!important}
+.dz-on #dz-s-armas.ar-banca .ar-dica{display:block;position:absolute;left:50%;top:50%;translate:-50% 0;margin:0;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(236,230,218,.7);text-shadow:0 0 8px #000;z-index:3;pointer-events:none}
+.dz-on #dz-s-armas.ar-banca #a-minis{position:absolute!important;left:17%;right:17%;top:56%;bottom:9%;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px 10px;margin:0!important;padding:0!important;overflow:visible!important;transform:perspective(1100px) rotateX(22deg);transform-origin:50% 100%}
+.dz-on #dz-s-armas.ar-banca #a-minis button{width:13%!important;height:44%!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:rgba(236,230,218,.0);transition:scale .25s,color .25s}
+.dz-on #dz-s-armas.ar-banca #a-minis button img{filter:brightness(.82) drop-shadow(0 9px 7px rgba(0,0,0,.9))!important;transition:filter .2s}
+.dz-on #dz-s-armas.ar-banca #a-minis button:is(:hover,:focus-visible){scale:1.1;color:#fff;outline:none;z-index:2}
+.dz-on #dz-s-armas.ar-banca #a-minis button:is(:hover,:focus-visible) img{filter:brightness(1.05) drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 0 12px rgba(255,255,255,.55))!important}
+.dz-on #dz-s-armas.ar-foco{background:#000}
+.dz-on #dz-s-armas.ar-foco .ar-fundo{opacity:0}
+.dz-on #dz-s-armas.ar-foco #a-minis,.dz-on #dz-s-armas.ar-foco #armas>.env>.rot,.dz-on #dz-s-armas.ar-foco #armas>.env>.tit{display:none!important}
+.dz-on #dz-s-armas.ar-foco .a-cena{display:block!important;position:absolute!important;inset:70px 3% 64px 3%;margin:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.dz-on #dz-s-armas.ar-foco #a-palco{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;display:block!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+.dz-on #dz-s-armas.ar-foco #a-palco::before,.dz-on #dz-s-armas.ar-foco #a-palco::after{display:none!important}
+.dz-on #dz-s-armas.ar-foco .a-luz{position:absolute!important;inset:-10%!important;background:linear-gradient(118deg,rgba(255,236,208,.2),rgba(255,236,208,.05) 30%,transparent 52%),radial-gradient(ellipse 46% 34% at 50% 46%,rgba(255,226,190,.1),transparent 70%)!important;opacity:1!important}
+.dz-on #dz-s-armas.ar-foco .a-palco .a-giro{position:absolute!important;left:50%!important;top:44%!important;inset:auto;translate:-50% -50%!important;width:min(62%,860px)!important;height:auto!important;filter:drop-shadow(-14px -8px 22px rgba(255,236,208,.12)) drop-shadow(0 30px 30px #000)}
+.dz-on #dz-s-armas.ar-foco .a-id{position:absolute!important;left:0;top:0;opacity:.85;scale:.8;transform-origin:0 0}
+.dz-on #dz-s-armas.ar-foco #a-resumo{position:absolute!important;left:0;top:auto!important;bottom:64px;opacity:.5;scale:.78;transform-origin:0 100%;background:none!important;border:0!important;box-shadow:none!important;transition:opacity .3s}
+.dz-on #dz-s-armas.ar-foco #a-resumo:hover{opacity:1}
+.dz-on #dz-s-armas.ar-foco #a-dica{position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:58px!important;translate:-50% 0;opacity:.4}
+.dz-on #dz-s-armas.ar-foco #a-ant{left:16%!important}.dz-on #dz-s-armas.ar-foco #a-prox{right:16%!important;left:auto!important}
+.dz-on #dz-s-armas.ar-foco .ar-barra{display:flex;position:absolute;left:50%;bottom:6px;translate:-50% 0;z-index:6;align-items:center;gap:8px;white-space:nowrap}
+.ar-barra button{min-height:34px;padding:0 14px;border:1px solid rgba(236,230,218,.25);border-radius:18px;background:rgba(9,9,11,.7);font:700 9.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(236,230,218,.8);cursor:var(--cur-at,pointer);transition:border-color .2s,color .2s,background .2s}
+.ar-barra button:hover,.ar-barra button[aria-expanded="true"]{border-color:#fff;color:#fff}
+.ar-barra button.pd{border-color:var(--vivo,#ef4444);color:#fff;background:rgba(169,13,25,.45)}
+.ar-barra .ar-msg{position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 0;font-size:10px;letter-spacing:.12em;color:#f1d27c;text-shadow:0 0 8px #000}
+.dz-on #dz-s-armas.ar-foco #custom{display:none!important}
+.dz-on #dz-s-armas.ar-foco #a-gaveta{display:none!important}
+.dz-on #dz-s-armas.ar-foco.ar-comp #a-gaveta{display:block!important;position:absolute!important;right:0;top:0;bottom:50px;width:min(380px,34%)!important;height:auto!important;z-index:5;animation:ar-entra .35s ease both}
+@keyframes ar-entra{from{opacity:0;translate:24px 0}}
+/* o leque: as amostras saem todas do mesmo ponto e abrem em arco (o angulo --a vem do dz.js, pelo numero de amostras da aba) */
+.dz-on #dz-s-armas.ar-foco.ar-skins #custom{display:block!important;position:absolute!important;left:50%;bottom:52px;translate:-50% 0;width:min(760px,70%)!important;height:270px;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;z-index:5;overflow:visible!important}
+.dz-on #dz-s-armas.ar-foco.ar-skins #custom .cu-cab{position:absolute;left:50%;bottom:0;translate:-50% 0;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.dz-on #dz-s-armas.ar-foco.ar-skins #custom .selo-prop{display:none}
+.dz-on #dz-s-armas.ar-foco.ar-skins #cu-fila{position:absolute!important;left:0;right:0;top:0;bottom:44px;display:block!important;overflow:visible!important;padding:0!important}
+.dz-on #dz-s-armas.ar-foco.ar-skins #cu-fila button{position:absolute;left:50%;bottom:-250px;margin-left:-45px;width:90px!important;transform-origin:50% 100%;height:470px;align-content:start;background:none!important;border:0!important;box-shadow:none!important;rotate:var(--a,0deg);animation:ar-leque .55s cubic-bezier(.2,.8,.2,1) both;pointer-events:none}
+.dz-on #dz-s-armas.ar-foco.ar-skins #cu-fila button>*{pointer-events:auto}
+.dz-on #dz-s-armas.ar-foco.ar-skins #cu-fila button i{width:62px;height:62px;transition:scale .2s,box-shadow .2s}
+.dz-on #dz-s-armas.ar-foco.ar-skins #cu-fila button:hover i{scale:1.14}
+.dz-on #dz-s-armas.ar-foco.ar-skins #cu-fila button[aria-pressed="true"] i{box-shadow:0 0 0 2px #fff,0 0 22px rgba(255,255,255,.6)}
+@keyframes ar-leque{from{rotate:0deg;opacity:0}}
+@media (prefers-reduced-motion:reduce){.dz-on #dz-s-armas.ar-foco.ar-skins #cu-fila button,.dz-on #dz-s-armas.ar-foco.ar-comp #a-gaveta{animation:none}}
+/* a bancada e o foco se medem pelo slide inteiro, nao pela caixa de texto (que encolhe quando o painel some) */
+.dz-on #dz-s-armas:is(.ar-banca,.ar-foco) #armas{position:absolute!important;inset:0!important}
+.dz-on #dz-s-armas:is(.ar-banca,.ar-foco) #armas>.env{position:static!important}
+.dz-on #dz-s-armas.ar-banca #a-minis button.prop span em,.dz-on #dz-s-armas.ar-banca #a-minis button .selo-prop{display:none}
+.dz-on #dz-s-armas.ar-banca #a-minis{left:15%;right:14%;top:55%;bottom:12%;gap:0 1%;transform:perspective(1300px) rotateX(10deg)}
+.dz-on #dz-s-armas.ar-banca #a-minis button{width:18.5%!important;height:33%!important;display:block!important;position:relative}
+.dz-on #dz-s-armas.ar-banca #a-minis button img{position:absolute;inset:4% 3%;width:94%!important;height:92%!important;object-fit:contain}
+.dz-on #dz-s-armas.ar-banca #a-minis button span{position:absolute;left:50%;bottom:-2px;translate:-50% 0;white-space:nowrap;font-size:8px;opacity:0;transition:opacity .2s;text-shadow:0 0 6px #000,0 0 2px #000}
+.dz-on #dz-s-armas.ar-banca #a-minis button:is(:hover,:focus-visible) span{opacity:1}
+.dz-on #dz-s-armas.ar-banca .ar-dica{top:49.5%;padding:4px 12px;background:rgba(5,5,6,.6);border-radius:12px}
+.dz-on #dz-s-armas.ar-banca #a-minis{left:15.5%;right:13.5%;top:60.5%;bottom:13%;gap:0 .5%;transform:perspective(1300px) rotateX(8deg)}
+.dz-on #dz-s-armas.ar-banca #a-minis button{width:12%!important;height:49%!important}
+.dz-on #dz-s-armas.ar-banca #a-minis button:is(:hover,:focus-visible){scale:1.3}
+.dz-on #dz-s-armas.ar-foco .a-cena{height:auto!important;max-height:none!important;min-height:0!important;grid-template:none!important}
+/* B3: slider so' dos itens do passe */
+.ps-itens{margin:0 0 clamp(18px,3vh,34px)}
+.ps-it-fila{list-style:none;margin:0;padding:4px 2px 12px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;cursor:grab}
+.ps-it-fila li{flex:none;width:clamp(230px,24vw,320px);min-height:150px;scroll-snap-align:start;display:grid;align-content:start;gap:8px;padding:16px 16px 18px;background:linear-gradient(180deg,rgba(236,230,218,.06),rgba(9,9,11,.6));border-top:2px solid #cfd6e0;box-shadow:0 0 0 1px rgba(236,230,218,.1)}
+.ps-it-fila li.o{border-top-color:#e6c26a;background:linear-gradient(180deg,rgba(217,178,95,.14),rgba(9,9,11,.6))}
+.ps-it-fila small{font:700 8.5px/1.2 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#aeb6c2}.ps-it-fila li.o small{color:#e6c26a}
+.ps-it-fila b{font:600 15px/1.2 var(--titulo);letter-spacing:.05em;text-transform:uppercase;color:#fff}
+.ps-it-fila span{font:400 13.5px/1.45 var(--corpo);color:var(--texto,#cfcabd)}
 
 </style>
 </head>
@@ -4537,7 +4631,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 
 </div>
 <div class="dz-slide" id="dz-s-armas" data-dz="armas" data-rot="Armas" data-tz="lamina">
-<div class="dz-fundo" aria-hidden="true"><img src="img/cine_relampago.jpg" alt="" loading="lazy"></div>
+<div class="dz-fundo ar-fundo" aria-hidden="true"><img src="img/molduras/bancada_armas.jpg" alt="" loading="lazy"></div>
 <section class="sec armas" id="armas">
   <img class="picho" src="img/hlad.png" alt="" style="right:4%;top:5%;rotate:3deg;opacity:.14" loading="lazy">
   <div class="env">
@@ -4750,6 +4844,11 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
     </div>
   </div>
 </section>
+</div>
+
+<div class="dz-dobra dz-fora" id="dobra-passe" data-volta="dz-s-passe" role="region" aria-label="O passe inteiro · as duas trilhas, degrau por degrau">
+<div class="dz-dobra-cab"><p class="mono">O passe inteiro · as duas trilhas, degrau por degrau</p><button type="button" class="botao fio p dz-fecha" data-dz-fecha="dobra-passe">&#8593; Recolher</button></div>
+<section class="sec ps-inteiro" id="passe-inteiro" aria-label="O passe inteiro"><div class="env" id="ps-int-env"></div></section>
 </div>
 
 <div class="dz-dobra dz-fora" id="dobra-patente" data-volta="dz-s-passe" role="region" aria-label="Patente e ranking">
@@ -8261,7 +8360,7 @@ function abrirArmas(AR,D){
   palco.addEventListener('pointermove',function(e){if(px==null)return;quadro-=(e.clientX-px)/13;px=e.clientX;ultimoToque=performance.now();pintar()});
   ['pointerup','pointercancel'].forEach(function(n){palco.addEventListener(n,function(){px=null})});
   naTela(palco,function(v){visivel=v});
-  if(!CALMO) setInterval(function(){if(!visivel||document.hidden||px!=null||performance.now()-ultimoToque<2500||!armas[i].giro)return;quadro+=1;pintar()},130);
+  if(!CALMO) setInterval(function(){if(!document.documentElement.classList.contains('ar-gira')||!visivel||document.hidden||px!=null||performance.now()-ultimoToque<2500||!armas[i].giro)return;quadro+=1;pintar()},130);
   /* resumo dentro do palco: cinco medidores com ícone e duas etiquetas (armas.json -> resumo) */
   var ICM={D:'<circle cx="12" cy="12" r="6.5"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/>',CA:'<path d="M3 6l5 6-5 6M10 6l5 6-5 6M17 6l5 6-5 6"/>',A:'<path d="M3 12h16M14 6l6 6-6 6M3 7v10"/>',P:'<path d="M8 3h8v14l-2 4H8zM8 8h8M8 12h8"/>',CO:'<path d="M2 12c3-9 5-9 7 0s4 9 7 0 3-5 6-3"/>'};
   function icm(r){r=String(r).toUpperCase();var k=r.indexOf('CAD')===0?'CA':r.indexOf('CON')===0?'CO':r.charAt(0);return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICM[k]||ICM.D)+'</svg>'}
@@ -9612,11 +9711,61 @@ slides=$$('.dz-slide',dz);N=slides.length;
       $('#ps-frase').innerHTML='<b>'+deg+' degraus.</b> No degrau '+paga+' a trilha dourada já devolveu os '+custo.toLocaleString('pt-BR')+' tokens da entrada.';
       $('#pt-barra').style.setProperty('--em',(paga/deg*100).toFixed(1));$('#pt-marco').textContent=paga;
       $('#pt-vip-s').textContent='abre por '+custo.toLocaleString('pt-BR')+' tokens';
-      $('#pt-vip').textContent='Ver o VIP · '+custo.toLocaleString('pt-BR')+' tokens';$('#pt-vip').addEventListener('click',function(){var b=$('#ps-tudo');if(b&&!b.hidden)b.click()});
+      $('#pt-vip').textContent='Ver o VIP · '+custo.toLocaleString('pt-BR')+' tokens';
+      /* pedido de 11/12 (B3): "ver o passe inteiro" nao abre mais modal: revela a cascata #dobra-passe, com as trilhas num slider so' dos itens */
+      (function(){var v=$('#vip'),e2=$('#ps-int-env'),bt=$('#ps-tudo');if(!v||!e2||!bt)return;e2.appendChild(v);
+        /* o slider so' dos itens: um cartao por recompensa das duas trilhas (passe.trilhas_detalhe), prata e ouro, com setas e arrasto */
+        var TDx=PA.trilhas_detalhe||{},its=[];[['prateada','p'],['dourada','o']].forEach(function(q){var t=TDx[q[0]]||{};(t.da||[]).forEach(function(x){its.push([q[1],t.nome||q[0],x])})});
+        if(its.length){var bx=document.createElement('div');bx.className='ps-itens';
+          bx.innerHTML='<div class="ps-int-nav"><button type="button" data-d="-1" aria-label="Itens anteriores">&#8592;</button><span class="mono">'+its.length+' itens das duas trilhas · arraste ou use as setas</span><button type="button" data-d="1" aria-label="Próximos itens">&#8594;</button></div>'+
+            '<ul class="ps-it-fila" tabindex="0" aria-label="Itens do passe">'+its.map(function(x,k){var m=String(x[2]).split(':'),ti=m.length>1?m.shift():'',tx=m.join(':').trim();return '<li class="'+x[0]+'"><small>'+esc(x[1])+' · '+dois(k+1)+'</small>'+(ti?'<b>'+esc(ti)+'</b>':'')+'<span>'+esc(tx)+'</span></li>'}).join('')+'</ul>';
+          v.insertBefore(bx,v.firstChild);var fl=$('.ps-it-fila',bx);
+          bx.addEventListener('click',function(ev){var q=ev.target.closest('.ps-int-nav button');if(q)fl.scrollBy({left:+q.getAttribute('data-d')*fl.clientWidth*.8,behavior:CALMO?'auto':'smooth'})});
+          var ax=null,as=0;fl.addEventListener('pointerdown',function(ev){if(ev.pointerType==='mouse'){ax=ev.clientX;as=fl.scrollLeft}});
+          window.addEventListener('pointermove',function(ev){if(ax!=null)fl.scrollLeft=as-(ev.clientX-ax)});window.addEventListener('pointerup',function(){ax=null})}
+        bt.setAttribute('aria-haspopup','false');bt.setAttribute('aria-controls','dobra-passe');
+        document.addEventListener('click',function(ev){if(ev.target.closest('#ps-tudo')){ev.stopPropagation();ev.preventDefault();abrirDobra('dobra-passe','passe-inteiro')}},true)})();
+      /* pedido de 11/12 (B4): "ver o VIP" abre o modal do passe de alquimia. Textos e numeros sao os de passe.rodada4.vip_roteiro; nada de dinheiro */
+      (function(){var m=document.createElement('div');m.className='modal m-alq-m';m.id='m-vip';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','alq-tit');m.hidden=true;
+        var volta=+VN.devolve_tokens||1500,pecas=+VN.pecas_exclusivas||22,tit=+VN.titulos_proprios||5,tokL=+VN.tokens||400,SIM=['I','II','III','IV','V'];
+        m.innerHTML='<div class="m-caixa m-alq"><button class="m-x" type="button" aria-label="Fechar" data-alq-x>&#215;</button>'+
+          '<div class="alq-selo" aria-hidden="true"><i></i></div><p class="rot">Trilha dourada · VIP</p><h3 class="alq-tit" id="alq-tit">O passe selado em ouro</h3>'+
+          '<ol class="alq-passos">'+VR.map(function(p2,i){return '<li style="--i:'+i+'"><i aria-hidden="true">'+SIM[i%5]+'</i><b>'+esc(p2.titulo)+'</b><span>'+esc(p2.texto)+'</span></li>'}).join('')+'</ol>'+
+          '<ul class="alq-num"><li><b>'+custo.toLocaleString('pt-BR')+'</b><span>tokens para abrir</span></li><li><b>'+volta.toLocaleString('pt-BR')+'</b><span>tokens de volta</span></li><li><b>'+paga+'</b><span>degrau em que se paga</span></li><li><b>+'+pecas+'</b><span>peças só da dourada</span></li><li><b>'+tit+'</b><span>títulos próprios</span></li></ul>'+
+          '<p class="alq-nota">Dá para abrir a dourada com tokens e também juntar jogando: a trilha prateada, que é de todos, rende '+tokL+' tokens por temporada.</p>'+
+          '<div class="alq-acoes"><a class="botao p" href="#lista" data-alq-x><span>Garanta seu lugar</span></a><button type="button" class="botao fio p" data-alq-passe>Ver o passe inteiro</button></div></div>';
+        document.body.appendChild(m);
+        m.addEventListener('click',function(ev){if(ev.target===m||ev.target.closest('[data-alq-x]'))Modal.fechar(m);if(ev.target.closest('[data-alq-passe]')){Modal.fechar(m);abrirDobra('dobra-passe','passe-inteiro')}});
+        $('#pt-vip').setAttribute('aria-haspopup','dialog');$('#pt-vip').addEventListener('click',function(){Modal.abrir(m,this)})})();
       var rec=$('#ps-rec'),cs=$('#pt-casas');if(cs){var tk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
         var u3=$('#pt-3d');if(u3)u3.insertAdjacentHTML('afterbegin','<li class="pr" aria-label="degrau já alcançado">'+tk+'</li><li class="pr" aria-label="degrau já alcançado">'+tk+'</li>');
         cs.innerHTML=(rec?[].slice.call(rec.children).map(function(li){var b=$('b',li),sp=$('span',li),sv=$('svg',li);return '<li class="ou"><b>'+esc(b?b.textContent:'')+'</b><span>'+esc(sp?sp.textContent:'')+'</span></li>'}).join(''):'')}
     }
+
+    /* pedido de 11/12 (C1, C2, C4): as armas comecam deitadas sobre a bancada (contorno branco na escolha); so' a escolhida vai para o fundo preto,
+       sozinha, e gira. O painel de numeros fica discreto; as skins abrem em leque; o pedido de customizacao fica guardado no navegador.
+       PONTO DE INTEGRACAO: os pedidos (localStorage 'bestial_pedidos_custom') ainda nao sao enviados a nenhum servidor: o dono decide o servico. */
+    (function(){var sl=$('#dz-s-armas'),mn=$('#a-minis'),pa=$('#a-palco'),cu=$('#custom');if(!sl||!mn||!pa)return;
+      var barra=document.createElement('div');barra.className='ar-barra';
+      barra.innerHTML='<button type="button" data-ar="banca">&#8592; Bancada</button><button type="button" data-ar="skins" aria-expanded="false">Skins</button><button type="button" data-ar="comp" aria-expanded="false">Comparar</button><button type="button" data-ar="pedir" class="pd">Pedir esta customização</button><span class="ar-msg mono" role="status" aria-live="polite"></span>';
+      pa.appendChild(barra);
+      var dica=document.createElement('p');dica.className='ar-dica mono';dica.textContent='escolha uma arma sobre a bancada';sl.appendChild(dica);
+      function estado(foco){sl.classList.toggle('ar-foco',foco);sl.classList.toggle('ar-banca',!foco);raiz.classList.toggle('ar-gira',foco||!ON);
+        if(!foco){sl.classList.remove('ar-skins','ar-comp');$$('[aria-expanded]',barra).forEach(function(x){x.setAttribute('aria-expanded','false')})}refrescar()}
+      if(ON){estado(false);mn.addEventListener('click',function(e){if(e.target.closest('button')){estado(true);ocioAte=agora()+60000}});}else raiz.classList.add('ar-gira');
+      barra.addEventListener('click',function(e){var b2=e.target.closest('button');if(!b2)return;var k=b2.getAttribute('data-ar');ocioAte=agora()+60000;
+        if(k==='banca')estado(false);
+        else if(k==='skins'||k==='comp'){var c='ar-'+k,on=!sl.classList.contains(c);sl.classList.remove('ar-skins','ar-comp');sl.classList.toggle(c,on);$$('[aria-expanded]',barra).forEach(function(x){x.setAttribute('aria-expanded',x===b2&&on?'true':'false')})}
+        else if(k==='pedir'){var esc2=$$('#cu-fila button[aria-pressed="true"]').map(function(x){return x.textContent.trim()}),aba=($('#cu-abas [aria-selected="true"]')||{}).textContent||'',
+            ped={arma:($('#a-nome')||{}).textContent||'',aba:aba.trim(),escolha:esc2,quando:new Date().toISOString()},L=[];
+          try{L=JSON.parse(localStorage.getItem('bestial_pedidos_custom')||'[]')}catch(x){}L.push(ped);var ok=true;try{localStorage.setItem('bestial_pedidos_custom',JSON.stringify(L))}catch(x){ok=false}
+          $('.ar-msg',barra).textContent=ok?'Pedido anotado neste navegador ('+L.length+'). O envio ao jogo ainda não está ligado.':'Não foi possível guardar o pedido neste navegador.';
+          console.info('[armas] pedido de customizacao '+(ok?'guardado':'NAO guardado')+': '+JSON.stringify(ped))}});
+      /* o leque: o angulo de cada amostra sai do numero de amostras da aba aberta */
+      function leque(){var bs=$$('#cu-fila button'),n=bs.length,passo=Math.min(13,92/Math.max(1,n));bs.forEach(function(x,i){x.style.setProperty('--a',((i-(n-1)/2)*passo).toFixed(1)+'deg')})}
+      var cf=$('#cu-fila');if(cf&&window.MutationObserver){new MutationObserver(leque).observe(cf,{childList:true});leque()}
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sl.classList.contains('ar-foco')&&sl.classList.contains('on')&&!$('.modal:not([hidden])'))estado(false)});
+    })();
 
     /* cascata · campanha: cada ato toca o seu vídeo (dados/campanha.json; composições do material do jogo) */
     json('dados/campanha.json').then(function(C){
