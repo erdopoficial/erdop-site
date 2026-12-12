@@ -4765,6 +4765,20 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 @keyframes cv-chama{0%,60%{box-shadow:0 0 0 2px var(--vivo),0 0 60px rgba(239,68,68,.7)}100%{box-shadow:none}}
 @media (max-width:900px){.cv-um:not(.cv-aberto) .tg-grade{grid-template-columns:1fr}}
 
+/* ===== v39 · 12/12 noite: catedral em wireframe (transicao dos clas) e sistema matrix (transicao dos bastidores) ===== */
+[data-tz="nave"] .tz-arcos path{stroke:rgba(236,230,218,.62);stroke-width:1.6;vector-effect:non-scaling-stroke}
+[data-tz="nave"] .tz-arcos path.cw-fino{stroke:rgba(236,230,218,.4);stroke-width:1}
+[data-tz="nave"] .tz-arcos path.cw-fundo{stroke:rgba(239,68,68,.42);stroke-width:1}
+[data-tz="nave"] .tz-arcos path.cw-eixo{stroke:rgba(239,68,68,.3);stroke-width:1;stroke-dasharray:.008 .008;stroke-dashoffset:0;opacity:clamp(0,calc(var(--p) * 2),1)}
+[data-tz="nave"] .cw-rot text{font:400 13px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;fill:rgba(239,68,68,.85);opacity:clamp(0,calc((var(--p) - .55) * 5),1)}
+[data-tz="nave"] .cw-velas{opacity:.35}
+.tz.mx-on{background:#040705}
+.mx-chuva{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+.mx-on .tz-term{background:rgba(3,8,5,.9);box-shadow:inset 0 0 0 1px rgba(60,220,110,.4),0 0 60px rgba(60,220,110,.14)}
+.mx-on .tz-term p{color:#8df0a8;clip-path:none;text-overflow:ellipsis}
+.mx-on .tz-term p:first-child{color:#d9ffe2}
+.mx-on .tz-term i{background:#8df0a8}
+
 </style>
 </head>
 <body>
@@ -9910,6 +9924,60 @@ var DZ=(function(){
     if(salaSom)salaSom.pause();
     console.info('[triade] paineis recolhidos ('+porque+(era?'; estava aberto "'+era+'"':'')+'); visiveis agora: '+$$('.tri-painel:not(.dz-fora),#dobra-sentidos:not(.dz-fora),#dobra-sala:not(.dz-fora)').length);
     refrescar()}
+  /* ---------- catedral em wireframe na transicao dos clas (12/12 noite) ---------- */
+  setTimeout(function(){var g=document.querySelector('.tz[data-tz="nave"] .tz-arcos');if(!g){console.warn('[catedral] NAO desenhada: falta .tz[data-tz="nave"] .tz-arcos');return}
+    var P=[],T=[];function p(d,k,c){P.push('<path pathLength="1" style="--k:'+k+'"'+(c?' class="'+c+'"':'')+' d="'+d+'"/>')}
+    function ogiva(x0,x1,yb,ya,alt){var m=(x0+x1)/2;return 'M'+x0+' '+yb+'V'+ya+'Q'+x0+' '+(ya-alt*.62)+' '+m+' '+(ya-alt)+'Q'+x1+' '+(ya-alt*.62)+' '+x1+' '+ya+'V'+yb}
+    function circ(cx,cy,r){return 'M'+(cx-r)+' '+cy+'A'+r+' '+r+' 0 1 0 '+(cx+r)+' '+cy+'A'+r+' '+r+' 0 1 0 '+(cx-r)+' '+cy}
+    function rot(x,y,s){T.push('<text x="'+x+'" y="'+y+'">'+s+'</text>')}
+    var B=690;
+    /* eixo e niveis de construcao */
+    p('M800 20V'+B,0,'cw-eixo');[560,470,300,170].forEach(function(y){p('M90 '+y+'H1510',.3,'cw-eixo')});p('M60 '+B+'H1540',0);
+    /* torres: corpo, cornijas, agulha, pinaculos e janelas em ogiva */
+    [[560,680],[920,1040]].forEach(function(t,i){var a=t[0],b=t[1],m=(a+b)/2;
+      p('M'+a+' '+B+'V250H'+b+'V'+B,.4+i*.1);[560,430,330].forEach(function(y){p('M'+a+' '+y+'H'+b,1,'cw-fino')});
+      p('M'+a+' 250L'+m+' 34L'+b+' 250',1.4+i*.1);p('M'+m+' 34V250',1.6,'cw-fino');p('M'+(a+30)+' 250L'+m+' 34L'+(b-30)+' 250',1.6,'cw-fino');
+      p('M'+a+' 250V205L'+(a+9)+' 180L'+(a+18)+' 205V250',1.8,'cw-fino');p('M'+b+' 250V205L'+(b-9)+' 180L'+(b-18)+' 205V250',1.8,'cw-fino');
+      p(ogiva(a+22,m-6,548,480,44),2,'cw-fino');p(ogiva(m+6,b-22,548,480,44),2,'cw-fino');
+      p(ogiva(a+36,b-36,420,362,26),2.2,'cw-fino');p(ogiva(a+40,b-40,322,280,22),2.4,'cw-fino');p(ogiva(a+34,b-34,B,610,36),2.2,'cw-fino')});
+    /* corpo central: portal em tres arquivoltas, rosacea e frontao */
+    p('M680 300L800 170L920 300',1.2);p(ogiva(726,874,B,560,110),1.6);p(ogiva(742,858,B,568,92),1.9,'cw-fino');p(ogiva(758,842,B,576,74),2.1,'cw-fino');p('M800 '+B+'V500',2.2,'cw-fino');
+    p(circ(800,372,66),1.8);p(circ(800,372,50),2,'cw-fino');p(circ(800,372,16),2.2,'cw-fino');
+    for(var q=0;q<12;q++){var a2=q*Math.PI/6;p('M'+(800+Math.cos(a2)*16).toFixed(1)+' '+(372+Math.sin(a2)*16).toFixed(1)+'L'+(800+Math.cos(a2)*66).toFixed(1)+' '+(372+Math.sin(a2)*66).toFixed(1),2.3,'cw-fino')}
+    p('M680 470H920',1.4,'cw-fino');p(ogiva(770,830,292,240,30),2.4,'cw-fino');
+    /* naves laterais, contrafortes e arcobotantes */
+    [[-1,560],[1,1040]].forEach(function(s){var d=s[0],x=s[1],e=x+d*150,c=x+d*196;
+      p('M'+x+' 470L'+e+' 520V'+B,1,'');p(ogiva(Math.min(x+d*28,x+d*122),Math.max(x+d*28,x+d*122),B,600,60),2.2,'cw-fino');
+      p('M'+c+' '+B+'V430L'+(c+d*14)+' 380L'+(c+d*28)+' 430V'+B,1.5);p('M'+c+' 470Q'+(x+d*110)+' 380 '+x+' 340',2.4);p('M'+c+' 520Q'+(x+d*120)+' 440 '+x+' 430',2.6,'cw-fino');
+      /* a nave em corte: quatro tramos com arcada, triforio, clerestorio e abobada de nervuras */
+      var x0=c+d*40;for(var k=0;k<4;k++){var a3=x0+d*k*72,b3=a3+d*60,lo=Math.min(a3,b3),hi=Math.max(a3,b3),kk=2.6+k*.25;
+        p(ogiva(lo,hi,B,590,56),kk,'cw-fundo');p('M'+lo+' 520H'+hi,kk,'cw-fundo');p(ogiva(lo+12,hi-12,512,476,24),kk+.2,'cw-fundo');
+        p('M'+lo+' 440Q'+lo+' 400 '+hi+' 380M'+hi+' 440Q'+hi+' 400 '+lo+' 380',kk+.3,'cw-fundo')}
+      p('M'+x0+' 380H'+(x0+d*276)+'M'+x0+' 440H'+(x0+d*276),3,'cw-fundo')});
+    rot(1056,60,'agulha');rot(1056,240,'torre sul');rot(884,372,'ros\u00e1cea');rot(884,640,'portal');rot(1240,372,'arcobotante');rot(1300,470,'trif\u00f3rio');rot(1300,610,'arcada da nave');rot(96,160,'eixo \u00b7 n\u00edveis');
+    g.innerHTML=P.join('')+'<g class="cw-rot">'+T.join('')+'</g>';
+    var vl=g.parentNode.querySelector('.tz-velas');if(vl)vl.setAttribute('class','tz-velas cw-velas');
+    console.info('[catedral] wireframe desenhado na transicao dos clas: '+g.querySelectorAll('path').length+' tracos e '+T.length+' legendas de arquitetura')},0);
+  /* ---------- sistema matrix feito do log do projeto (12/12 noite) ---------- */
+  setTimeout(function(){var z=document.querySelector('.tz[data-tz="boot"]'),arte=z&&z.querySelector('.tz-arte');if(!arte){console.warn('[matrix] NAO montado: falta .tz[data-tz="boot"] .tz-arte');return}
+    var tt=document.getElementById('term-tela'),L=tt?[].slice.call(tt.children).map(function(e){return e.textContent}).filter(Boolean):[];
+    if(!L.length){L=[].slice.call(z.querySelectorAll('.tz-term p')).map(function(e){return e.textContent});console.warn('[matrix] #term-tela sem linhas: usando as '+L.length+' linhas fixas da transicao')}
+    z.classList.add('mx-on');var cv=document.createElement('canvas');cv.className='mx-chuva';arte.insertBefore(cv,arte.firstChild);
+    var real=!!(tt&&tt.children.length>5),cx=cv.getContext('2d'),W=0,H=0,C=[],FS=13,vivo=false,ult=0,q=0,term=z.querySelector('.tz-term'),rolo=0,quadros=0;
+    function medir(){var r=z.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+      var n=Math.ceil(W/(FS+3));C=[];for(var i=0;i<n;i++)C.push({y:Math.random()*H*2-H,v:40+Math.random()*90,l:L[(i*7)%L.length],o:Math.floor(Math.random()*40)})}
+    function passo(t){if(!vivo)return;requestAnimationFrame(passo);var dt=Math.min(.05,(t-ult)/1000||0);ult=t;quadros++;
+      cx.fillStyle='rgba(4,7,5,.16)';cx.fillRect(0,0,W,H);cx.font=FS+'px ui-monospace,Consolas,monospace';
+      for(var i=0;i<C.length;i++){var c=C[i];c.y+=c.v*dt;var k=Math.floor(c.y/FS),ch=c.l.charAt((k+c.o)%c.l.length)||' ';
+        cx.fillStyle='rgba(190,255,205,.95)';cx.fillText(ch,i*(FS+3),c.y);cx.fillStyle='rgba(60,220,110,.55)';cx.fillText(c.l.charAt((k+c.o+c.l.length-1)%c.l.length)||' ',i*(FS+3),c.y-FS);
+        if(c.y>H+60){c.y=Math.random()*-200;c.l=L[Math.floor(Math.random()*L.length)];c.v=40+Math.random()*90}}
+      /* o terminal do meio rola o log de verdade, linha a linha */
+      if(term&&t-rolo>(CALMO?1600:520)){rolo=t;if(!real&&tt&&tt.children.length>5){real=true;L=[].slice.call(tt.children).map(function(e){return e.textContent}).filter(Boolean);console.info('[matrix] log do projeto carregado: '+L.length+' linhas reais passam a alimentar a chuva e o terminal')}var ps=term.querySelectorAll('p');for(var j=1;j<ps.length-1;j++)ps[j].textContent=j<ps.length-2?ps[j+1].textContent:L[q++%L.length]}}
+    medir();window.addEventListener('resize',medir);
+    if(CALMO){cx.font=FS+'px ui-monospace,Consolas,monospace';cx.fillStyle='rgba(60,220,110,.4)';for(var y=FS,n=0;y<H;y+=FS*1.5,n++)cx.fillText(L[n%L.length],12,y);console.info('[matrix] movimento reduzido: '+L.length+' linhas do log pintadas paradas');return}
+    new IntersectionObserver(function(es){var on=es[0].isIntersecting;if(on&&!vivo){vivo=true;ult=performance.now();requestAnimationFrame(passo);
+        console.info('[matrix] chuva ligada: '+C.length+' colunas feitas de '+L.length+' linhas do log do projeto, tela '+Math.round(W)+'x'+Math.round(H))}
+      else if(!on&&vivo){vivo=false;console.info('[matrix] chuva desligada fora da tela apos '+quadros+' quadros')}},{threshold:.05}).observe(z)},0);
   /* ---------- um so' convite (12/12 noite) ---------- */
   setTimeout(function(){var H=document.documentElement,cv=document.querySelector('.tg-convite'),carta=document.getElementById('carta'),trio=document.querySelector('.tg-passar');
     if(!cv||!carta){console.warn('[convite] NAO unificado: '+(cv?'':'falta .tg-convite ')+(carta?'':'falta #carta'));return}
