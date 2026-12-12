@@ -4626,6 +4626,20 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .dz-on:not(.dz-dentro) .dz-seta.dz-lado{opacity:0;pointer-events:none;visibility:hidden}
 .dz-on:not(.dz-dentro) .atd-bt.atd-fixa{top:auto;bottom:18px;right:18px}
 
+/* ===== v28 · mural: fotos de tamanhos variados e recortes do jornal (O Arauto da Noite) ===== */
+.dt .dt-pol{width:calc(9% * var(--t,1));min-width:calc(80px * var(--t,1))}
+.dt-rec{position:absolute;z-index:1;translate:-50% -50%;rotate:var(--r,-2deg);width:13.5%;min-width:132px;padding:7px 9px 8px;border:0;text-align:left;cursor:var(--cur-at,pointer);
+  background:linear-gradient(180deg,#ddd3ba,#cfc4a8);color:#1c1712;box-shadow:0 6px 14px rgba(0,0,0,.55);
+  clip-path:polygon(0 3%,4% 0,22% 2%,41% 0,63% 2%,82% 0,100% 3%,99% 30%,100% 62%,98% 97%,80% 100%,58% 98%,36% 100%,14% 98%,1% 100%,2% 64%,0 34%);transition:rotate .25s,scale .25s,filter .25s}
+.dt-rec:hover,.dt-rec:focus-visible{rotate:0deg;scale:1.12;z-index:4;filter:brightness(1.08)}
+.dt-rec small{display:block;padding-bottom:3px;margin-bottom:4px;border-bottom:1px solid rgba(28,23,18,.55);font:700 7px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#4a3d2c}
+.dt-rec b{display:block;font:700 clamp(10px,.86vw,12.5px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:.01em;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dt-rec span{display:block;margin-top:4px;font:italic 400 9.5px/1.25 Georgia,"Times New Roman",serif;color:#3a2f22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dt-rec{padding-top:16px}
+.dt-rec .dt-pino{top:3px;width:11px;height:11px;margin-left:-5px}
+.dt-nota{z-index:2}
+@media (prefers-reduced-motion:reduce){.dt-rec{transition:none}}
+
 </style>
 </head>
 <body>
@@ -10101,17 +10115,21 @@ var DZ=(function(){
       var NOTA=[[28.2,50],[71.8,50],[50,90]];
       cats.forEach(function(c,ci){var its=PR.map(function(p,i){return [p,i]}).filter(function(x){return x[0].categoria===c}),lado=(ci===0&&its.length<=ESQ.length)?'e':'d';
         its.forEach(function(x,k){var q=lado==='e'?ESQ[usoE++]:DIR[usoD++];if(!q){q=lado==='e'?DIR[usoD++]:ESQ[usoE++]}if(!q)return;
-          html+='<button type="button" class="dt-pol" data-p="'+x[1]+'" data-c="'+ci+'" style="left:'+q[0]+'%;top:'+q[1]+'%;--r:'+[-5,3,-2,6,-3,2,-6,4][(k+ci)%8]+'deg"><i class="dt-pino" aria-hidden="true"></i><img src="'+esc(mini(x[0]))+'" alt="" loading="lazy"><b>'+esc(x[0].nome)+'</b></button>'});
+          html+='<button type="button" class="dt-pol" data-p="'+x[1]+'" data-c="'+ci+'" style="left:'+q[0]+'%;top:'+q[1]+'%;--r:'+[-5,3,-2,6,-3,2,-6,4][(k+ci)%8]+'deg;--t:'+[1.12,.86,1,.92,1.16,.84,1.06,.9][(k*3+ci)%8]+'"><i class="dt-pino" aria-hidden="true"></i><img src="'+esc(mini(x[0]))+'" alt="" decoding="async"><b>'+esc(x[0].nome)+'</b></button>'});
         var n=NOTA[ci%NOTA.length];notas+='<p class="dt-nota" style="left:'+n[0]+'%;top:'+n[1]+'%;--r:'+[-4,3,-2][ci%3]+'deg"><b>'+esc(c)+'</b><span>'+its.length+' peças</span></p>'});
+      var TB=((D.cidade||{}).tabloide)||{},LN=(TB.lendas||[]).filter(function(l){return l&&l.manchete}),RC=[[41,9.5,-3],[59.5,10.5,2.5],[39,88.5,2],[62,88,-2.5]],rec='';
+      RC.forEach(function(q,k){var l=LN[k];if(!l)return;rec+='<button type="button" class="dt-rec" data-rec="'+k+'" style="left:'+q[0]+'%;top:'+q[1]+'%;--r:'+q[2]+'deg" aria-label="Recorte do jornal: '+esc(l.manchete)+'"><i class="dt-pino" aria-hidden="true"></i>'+
+        '<small>'+esc(TB.titulo||'')+'</small><b>'+esc(l.manchete)+'</b><span>'+esc(String(l.chamada||'').split('\n')[0])+'</span></button>'});
+      if(!rec)console.warn('[quadro] recortes de jornal NAO montados: dados/projeto.json sem cidade.tabloide.lendas');
       dt.innerHTML='<i class="dt-lampada" aria-hidden="true"></i><div class="dt-mural"><figure class="dt-mapa"><img src="img/mapa_praga_linhas.svg" alt="Mapa de Praga em linhas" loading="lazy"><figcaption class="mono">Praha · Hradčany · '+PR.length+' peças de cena</figcaption></figure>'+
-        '<svg class="dt-fios" aria-hidden="true"></svg>'+html+notas+'</div>';
+        '<svg class="dt-fios" aria-hidden="true"></svg>'+html+notas+rec+'</div>';
       /* os fios: do alfinete de cada foto ate' um ponto no mapa (perto do centro, um pouco espalhado), medidos na tela */
       function fios(){var mu=$('.dt-mural',dt),sv=$('.dt-fios',dt),mp=$('.dt-mapa',dt);if(!mu||!mu.clientWidth)return;var r0=mu.getBoundingClientRect(),rm=mp.getBoundingClientRect(),W=r0.width,H=r0.height,s='',n=0;
         var cx=rm.left-r0.left+rm.width*.5,cy=rm.top-r0.top+rm.height*.46;
-        $$('.dt-pol',dt).forEach(function(b,k){var x=b.offsetLeft,y=b.offsetTop-b.offsetHeight*.5+2,tx=cx+Math.cos(k*2.4)*rm.width*.16,ty=cy+Math.sin(k*2.4)*rm.height*.2;
+        $$('.dt-pol,.dt-rec',dt).forEach(function(b,k){var x=b.offsetLeft,y=b.offsetTop-b.offsetHeight*.5+2,tx=cx+Math.cos(k*2.4)*rm.width*.16,ty=cy+Math.sin(k*2.4)*rm.height*.2;
           s+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'L'+tx.toFixed(1)+' '+ty.toFixed(1)+'"/><circle cx="'+tx.toFixed(1)+'" cy="'+ty.toFixed(1)+'" r="4"/>';n++});
         sv.setAttribute('viewBox','0 0 '+W.toFixed(0)+' '+H.toFixed(0));sv.innerHTML=s;
-        if(!fios.avisou){fios.avisou=true;console.info('[quadro] mural medido: '+Math.round(W)+' x '+Math.round(H)+' px, '+n+' fios do mapa ate\' as fotos')}}
+        if(!fios.avisou){fios.avisou=true;console.info('[quadro] mural medido: '+Math.round(W)+' x '+Math.round(H)+' px, '+n+' fios do mapa ate\' as fotos e os recortes ('+$$('.dt-rec',dt).length+' recortes de jornal)')}}
       window.addEventListener('resize',function(){setTimeout(fios,60)});
       if(window.MutationObserver)new MutationObserver(function(){setTimeout(fios,80);setTimeout(fios,700)}).observe(sp,{attributes:true,attributeFilter:['data-vista']});
       sp.appendChild(dt);
@@ -10123,7 +10141,8 @@ var DZ=(function(){
         z.addEventListener('click',function(e){var b=e.target.closest('[data-dt]');if(b&&b.getAttribute('data-dt')==='ficha'){fechar();var q=$('#quadro-props .qp[data-p="'+i+'"]');if(q)q.click();else console.warn('[quadro] ficha de "'+p.nome+'" nao encontrada no quadro antigo');return}
           if(b||!e.target.closest('.dt-grande'))fechar()});
         var bf=$('[data-dt="ficha"]',z);if(bf)bf.focus();console.info('[quadro] foto ampliada: '+p.nome+' ('+Math.round($('.dt-grande img',z).getBoundingClientRect().width)+' px), fundo borrado')}
-      dt.addEventListener('click',function(e){var b=e.target.closest('.dt-pol');if(b)abrir(+b.getAttribute('data-p'),b)});
+      dt.addEventListener('click',function(e){var b=e.target.closest('.dt-pol');if(b){abrir(+b.getAttribute('data-p'),b);return}
+        var r=e.target.closest('.dt-rec');if(r){var j=$('#mesa-jornal');if(j){j.click();console.info('[quadro] recorte clicado: abre o jornal')}else console.warn('[quadro] recorte clicado, mas o botao do jornal (#mesa-jornal) nao existe')}});
       window.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('.dt-zoom')){e.stopImmediatePropagation();fechar()}});
       console.info('[quadro] painel de detetive montado: '+PR.length+' polaroids em '+cats.length+' categorias')})();
     var kn=$('#fk-notif');if(kn&&kn.textContent&&$('#tri-fone-msg'))$('#tri-fone-msg').textContent=kn.textContent;
