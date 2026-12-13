@@ -1,0 +1,10 @@
+{
+ "_leia": "Checkout dos tokens do VIP (pedido do dono, 13/12: 'canal de checkout pra adquirir tokens do vip e ja fazer o pagamento recebimento no paypal'). PONTO DE INTEGRACAO: (1) paypal_client_id = a Client ID PUBLICA do app REST da conta PayPal do dono (developer.paypal.com > Apps & Credentials; NUNCA o Secret aqui); (2) preco de cada pacote em reais. Com os dois preenchidos o botao do PayPal aparece e cobra. (3) A entrega dos tokens na conta do jogo exige um servidor que confirme o pagamento pelo webhook PAYMENT.CAPTURE.COMPLETED (o Secret fica so no servidor); ate la o site so registra o pedido no console e mostra o numero da ordem.",
+ "moeda": "BRL",
+ "paypal_client_id": "",
+ "vip_tokens": 790,
+ "pacotes": [
+  {"id": "vip", "titulo": "Tokens do VIP", "tokens": 790, "preco": null, "texto": "Exatamente o que abre a trilha dourada do passe."}
+ ],
+ "pendente_do_dono": ["paypal_client_id", "preco de cada pacote", "servidor que credita os tokens (webhook)"]
+}

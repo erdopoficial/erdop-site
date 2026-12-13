@@ -4244,7 +4244,7 @@ h2.tit::after{content:"";display:block;width:min(440px,78%);aspect-ratio:1187/17
 h2.tit.m::after{margin-inline:auto;background-position:center}
 /* quadro de ferro nos cartões: pseudo-elemento por cima, sem tomar o clique */
 .bl-campanha .ato,.tri-box,#passe li.ob{position:relative}
-.bl-campanha .ato::after,.tri-box::after,#passe li.ob::after{content:"";position:absolute;inset:-7px;border:24px solid transparent;border-image:url(img/molduras/cartao.webp) 72 / 24px stretch;pointer-events:none;z-index:4}
+.bl-campanha .ato::after,.tri-box::before,#passe li.ob::after{content:"";position:absolute;inset:-7px;border:24px solid transparent;border-image:url(img/molduras/cartao.webp) 72 / 24px stretch;pointer-events:none;z-index:4}
 /* veias do Gemini em volta do chamado final */
 .lista{position:relative}
 .lista::before{content:"";position:absolute;inset:0;background:url(img/molduras/veias_quadro.webp) center/100% 100% no-repeat;opacity:.5;mix-blend-mode:screen;pointer-events:none;z-index:0}
@@ -4845,6 +4845,135 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 .rn-foco #trilho .tr-item:nth-child(-n+2) .tr-drop{left:0;translate:none}
 }
 @media (prefers-reduced-motion:reduce){.rn-foco #trilho .tr-bt{transition:none}}
+
+/* ===== v43 · 13/12: a moldura das caixas da triade sai do ::after (que e' o selo abrir/recolher e a arrastava) para o ::before ===== */
+.tri-box::before{inset:-7px!important;left:-7px!important;translate:none!important;rotate:none!important;width:auto!important;height:auto!important;background:none!important}
+
+/* 04 · as armas: no lugar do divisor que escorregava para a esquerda, uma regua de medida centrada (cada arma esta' no comprimento real) */
+.dz-on #dz-s-armas h2.tit::after{width:min(420px,60vw);aspect-ratio:auto;height:22px;margin:10px auto 0;opacity:.9;
+  background:repeating-linear-gradient(90deg,rgba(236,230,218,.75) 0 1px,transparent 1px 100%) 0 0/calc(100%/20) 7px repeat-x,
+    repeating-linear-gradient(90deg,rgba(239,68,68,.95) 0 2px,transparent 2px 100%) 0 0/calc(100%/4) 14px repeat-x,
+    linear-gradient(rgba(236,230,218,.55),rgba(236,230,218,.55)) 0 0/100% 1px no-repeat}
+.dz-on #dz-s-armas h2.tit{display:flex;flex-direction:column;align-items:center}
+
+/* runas: escondidas enquanto a abertura (o slider) esta' na tela; surgem uma a uma depois */
+.dz-on.dz-dentro #trilho{opacity:0;visibility:hidden;pointer-events:none}
+#trilho{transition:opacity .4s ease,visibility 0s}
+.dz-on.dz-dentro #trilho{transition:opacity .3s ease,visibility 0s .3s}
+.dz-on:not(.dz-dentro) #trilho .tr-item{animation:rn-surge .5s cubic-bezier(.2,.75,.2,1) backwards;animation-delay:calc(var(--ri,0) * 45ms)}
+@keyframes rn-surge{0%{opacity:0;translate:-14px 0}100%{opacity:1;translate:0 0}}
+.dz-on.rn-coluna.dz-dentro{--rn-l:0px}
+.dz-on.rn-coluna.dz-dentro .rn-col{display:none!important}
+@media (prefers-reduced-motion:reduce){.dz-on #trilho .tr-item{animation:none}}
+
+/* passe inteiro dentro do slide do passe */
+.ps-gaveta{position:absolute;z-index:30;left:clamp(16px,6vw,110px);right:clamp(16px,6vw,110px);top:calc(var(--topo) + 18px);bottom:96px;overflow:auto;overscroll-behavior:contain;
+  background:rgba(6,5,7,.96);box-shadow:inset 0 0 0 1px rgba(239,68,68,.45),0 30px 80px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:gv-abre .45s cubic-bezier(.2,.75,.2,1)}
+.ps-gaveta[hidden]{display:none}
+@keyframes gv-abre{0%{opacity:0;translate:0 30px}100%{opacity:1;translate:0 0}}
+.ps-gv-cab{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 22px;background:linear-gradient(180deg,#0b0809 70%,rgba(11,8,9,0));border-bottom:1px solid rgba(239,68,68,.3)}
+.ps-gv-cab p{margin:0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--vivo)}
+.ps-gv-x{border:1px solid rgba(236,230,218,.4);background:none;color:var(--osso);font:700 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;padding:9px 14px;cursor:pointer}
+.ps-gv-x:hover{background:var(--vivo);border-color:var(--vivo)}
+.ps-gaveta .ps-inteiro{padding:18px 0 30px}
+.dz-on #dz-s-passe.ps-aberto .pt-vip{pointer-events:none}
+.dz-off .ps-gaveta{position:relative;left:auto;right:auto;top:auto;bottom:auto;max-height:80vh;margin:20px 0}
+
+/* cinematica no primeiro slide, estilo Netflix */
+.nf-hero{display:none}
+.dz-on #dz-s-cine.ci-cheio .cine-caixa,.dz-on #dz-s-cine.ci-cheio .ci-meio>.dz-moldura{display:none}
+.dz-on #dz-s-cine.ci-cheio .ci-meio{align-items:flex-start;justify-content:flex-end;padding:0 0 clamp(120px,17vh,190px) clamp(80px,7vw,140px)}
+.dz-on #dz-s-cine.ci-cheio .nf-hero{display:block;max-width:min(620px,48vw);text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.nf-selo{margin:0 0 10px;font:700 13px/1 var(--mono);letter-spacing:.32em;color:var(--osso)}
+.nf-selo b{display:inline-block;margin-right:8px;color:var(--vivo);font:900 22px/1 var(--titulo);letter-spacing:0;vertical-align:-3px}
+.nf-tit{margin:0 0 14px;font:700 clamp(44px,5.6vw,92px)/.92 var(--titulo);letter-spacing:.01em;text-transform:uppercase;color:#fff}
+.nf-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 14px;font:600 13px/1.3 var(--corpo);color:rgba(236,230,218,.82)}
+.nf-novo{color:#46d369;font-weight:700}
+.nf-sinopse{margin:0 0 22px;font:400 clamp(15px,1.25vw,19px)/1.45 var(--corpo);color:rgba(255,255,255,.92)}
+.nf-bts{display:flex;flex-wrap:wrap;gap:12px}
+.nf-bts button{display:inline-flex;align-items:center;gap:10px;height:clamp(44px,4.2vw,54px);padding:0 clamp(20px,2vw,30px);border:0;border-radius:4px;cursor:pointer;
+  font:700 clamp(15px,1.2vw,19px)/1 var(--corpo);transition:background .2s,scale .2s}
+.nf-bts svg{width:1.45em;height:1.45em}
+.nf-assistir{background:#fff;color:#000}
+.nf-assistir svg{fill:#000}
+.nf-assistir:hover,.nf-assistir:focus-visible{background:rgba(255,255,255,.78)}
+.nf-info{background:rgba(109,109,110,.7);color:#fff}
+.nf-info svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.nf-info:hover,.nf-info:focus-visible{background:rgba(109,109,110,.45)}
+.nf-bts button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.dz-on #dz-s-cine.ci-cheio .ci-filme{opacity:.38;filter:saturate(.85) brightness(.85)}
+.dz-on #dz-s-cine.ci-cheio .ci-fundo::after{background:linear-gradient(90deg,rgba(5,5,6,.92) 0%,rgba(5,5,6,.55) 38%,transparent 70%),linear-gradient(0deg,rgba(5,5,6,.9) 0%,transparent 35%)}
+@media (max-width:760px){.dz-on #dz-s-cine.ci-cheio .ci-meio{padding:0 20px 120px}.dz-on #dz-s-cine.ci-cheio .nf-hero{max-width:none}}
+
+/* 13/12 "props dentro dos box com bug": revolver e fuzil sao pretos e sumiam no fundo preto; quatro funcoes para tres imagens
+   deixavam SUPORTE sozinho embaixo. Agora: fundo de vitrine iluminado, arma clareada com halo, e as quatro funcoes numa linha */
+.tri-img{grid-template-columns:repeat(12,1fr);row-gap:10px}
+.tri-img img{grid-column:span 4;background:radial-gradient(ellipse at 50% 45%,rgba(236,230,218,.16),rgba(9,9,11,.7) 72%);filter:brightness(1.9) contrast(1.08) drop-shadow(0 0 5px rgba(239,68,68,.45));transition:filter .25s,scale .25s}
+.tri-img img:hover{filter:brightness(2.3) contrast(1.1) drop-shadow(0 0 9px rgba(239,68,68,.7));scale:1.06}
+.tri-img b{grid-column:span 3;text-align:center;font-size:11px;letter-spacing:.16em;padding:5px 0;border:1px solid rgba(239,68,68,.35);color:var(--osso);background:rgba(239,68,68,.06)}
+.dz-on #dz-s-armas h2.tit{position:relative;z-index:8}
+.dz-on #dz-s-armas h2.tit::after{margin-top:6px;height:16px;padding:0 10px;box-sizing:content-box;background-color:rgba(6,5,7,.72);background-origin:content-box;background-clip:padding-box}
+
+/* checkout dos tokens do VIP (13/12) */
+.m-tk{max-width:560px;width:calc(100vw - 32px);padding:30px 30px 24px;background:#0b0809;box-shadow:inset 0 0 0 1px rgba(212,175,55,.45),0 40px 100px rgba(0,0,0,.8)}
+.tk-tit{margin:4px 0 8px;font:700 clamp(28px,3vw,40px)/1 var(--titulo);text-transform:uppercase;color:#e9c46a}
+.tk-lead{margin:0 0 16px;color:rgba(236,230,218,.85);line-height:1.5}
+.tk-lead b{color:#e9c46a}
+.tk-passos{display:flex;gap:6px;margin:0 0 16px;padding:0;list-style:none;counter-reset:tk}
+.tk-passos li{flex:1;counter-increment:tk;padding:7px 0 0;border-top:3px solid rgba(236,230,218,.15);font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(236,230,218,.45)}
+.tk-passos li::before{content:counter(tk) " · "}
+.tk-passos li.on{border-color:#e9c46a;color:#e9c46a}
+.tk-pacotes{display:grid;gap:10px;margin-bottom:16px}
+.tk-pac{position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"m b s" "m t s" "m e s";column-gap:14px;align-items:center;padding:14px 16px;cursor:pointer;
+  background:linear-gradient(120deg,rgba(212,175,55,.1),rgba(11,8,9,.9));box-shadow:inset 0 0 0 1px rgba(212,175,55,.3);transition:box-shadow .2s}
+.tk-pac:has(input:checked){box-shadow:inset 0 0 0 2px #e9c46a,0 0 24px rgba(212,175,55,.2)}
+.tk-pac input{position:absolute;opacity:0}
+.tk-pac:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}
+.tk-moeda{grid-area:m;display:inline-block;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e9c46a 35%,#8a6a16 80%);box-shadow:inset 0 0 0 3px rgba(80,55,10,.5)}
+.tk-pac b{grid-area:b;font:700 20px/1.1 var(--titulo);color:#fff}
+.tk-pac small{grid-area:t;font:600 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#e9c46a}
+.tk-pac em{grid-area:e;font-style:normal;font-size:13px;color:rgba(236,230,218,.7)}
+.tk-pac strong{grid-area:s;font:700 18px/1 var(--titulo);color:#fff}
+.tk-pac strong.tk-pend{font:600 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(236,230,218,.55);max-width:90px;text-align:right}
+.tk-campo{display:grid;gap:6px;margin-bottom:16px}
+.tk-campo span{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(236,230,218,.7)}
+.tk-campo input{height:44px;padding:0 12px;background:#050405;border:1px solid rgba(236,230,218,.25);color:#fff;font:400 15px var(--corpo)}
+.tk-campo input:focus{outline:none;border-color:#e9c46a}
+.tk-pp-off{width:100%;height:48px;border:0;border-radius:4px;background:#ffc439;opacity:.4;cursor:not-allowed;font:italic 800 22px/1 Verdana,sans-serif}
+.tk-pp-off b{color:#003087}.tk-pp-off i{color:#009cde}
+.tk-aviso{min-height:1em;margin:10px 0 0;font-size:12px;line-height:1.5;color:#e9c46a}
+.tk-nota{margin:12px 0 0;font-size:12px;color:rgba(236,230,218,.5)}
+.pt-comprar{display:inline-flex;align-items:center;gap:10px;margin-left:10px;padding:10px 18px;border:0;cursor:pointer;background:linear-gradient(180deg,#f3d27a,#c99a2e);color:#1a1205;
+  font:700 13px/1 var(--titulo);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 8px 24px rgba(212,175,55,.25)}
+.pt-comprar .tk-moeda{width:20px;height:20px}
+.pt-comprar:hover,.pt-comprar:focus-visible{filter:brightness(1.12)}
+.ps-trilha>.pt-comprar{grid-column:1/-1;justify-self:center;margin:10px 0 0}
+
+/* slide 10 redesenhado (13/12): a banda vira vitrine */
+.dz-on .rd-paineis{grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.5fr)!important}
+.dz-on .rd-paineis .rd-banda{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:22px 24px!important;
+  background:linear-gradient(160deg,rgba(60,8,10,.92),rgba(10,6,8,.95) 55%),url(img/cine_banda_palco.jpg) center/cover;box-shadow:inset 0 0 0 1px rgba(239,68,68,.55),0 0 50px rgba(239,68,68,.18)}
+.rd-banda::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 0%,rgba(239,68,68,.35),transparent 55%);pointer-events:none}
+.rd-banda>*{position:relative}
+.rb-selo{margin:0;font-size:11px;letter-spacing:.3em;color:var(--vivo)}
+.rb-tit{margin:0;font:700 clamp(24px,2.2vw,36px)/1 var(--titulo);text-transform:uppercase;color:#fff}
+.rb-txt{margin:0;font-size:14px!important;line-height:1.45;color:rgba(236,230,218,.85)}
+.rb-rot{margin:4px 0 0;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(236,230,218,.55)}
+.rb-vitrine{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.rb-vitrine li{position:relative;aspect-ratio:3/4;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(236,230,218,.2);animation:rb-sobe .6s cubic-bezier(.2,.75,.2,1) backwards;animation-delay:calc(var(--i)*90ms)}
+.rb-vitrine img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05);transition:scale .4s,filter .4s}
+.rb-vitrine li:hover img{scale:1.08;filter:saturate(1.15)}
+.rb-vitrine span{position:absolute;left:0;right:0;bottom:0;padding:18px 6px 6px;background:linear-gradient(transparent,rgba(0,0,0,.9));font:600 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff}
+@keyframes rb-sobe{0%{opacity:0;translate:0 14px}100%{opacity:1;translate:0 0}}
+.rb-passos{display:flex;gap:8px;margin:2px 0 0;padding:0;list-style:none}
+.rb-passos li{flex:1;display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.25;color:rgba(236,230,218,.85)}
+.rb-passos b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--vivo);color:#fff;font:700 13px/1 var(--titulo)}
+.rb-cta{box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:rb-pulso 2.4s ease-out infinite}
+@keyframes rb-pulso{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%,100%{box-shadow:0 0 0 14px rgba(239,68,68,0)}}
+@media (prefers-reduced-motion:reduce){.rb-vitrine li,.rb-cta{animation:none}}
+@media (max-width:1099px){.dz-on .rd-paineis{grid-template-columns:1fr!important}.rb-vitrine{grid-template-columns:repeat(4,1fr)}.rb-passos{flex-direction:column;align-items:stretch}}
+.m-tk{max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:760px){.rb-vitrine{grid-template-columns:repeat(2,1fr)!important}.rb-vitrine li{aspect-ratio:4/5}}
 
 </style>
 </head>
@@ -9867,6 +9996,8 @@ function movimento(){
    e os blocos novos. Nada daqui refaz o que existia: os slides SÃO as seções antigas, e os ganchos sec._dz só trocam a fonte
    do avanço (da rolagem da janela para o próprio slide). Fora de html.preso (celular, tela baixa, movimento reduzido) não há
    slider: os cinco blocos ficam empilhados e tudo se comporta como antes. ---------- */
+/* DZX: ganchos internos que precisam existir antes de o DZ ser devolvido */
+var DZX={};
 var DZ=(function(){
   var raiz=document.documentElement,dz=null,palco=null,slides=[],N=0,ON=false;
   var HOLD=1,TRANS=.6;            /* telas de rolagem por slide e por travessia */
@@ -9935,10 +10066,11 @@ var DZ=(function(){
   /* o slide que chega toca a sua entrada (a maquete se constrói; a câmera se aproxima do carro) */
   function chegou(nome){
     if(!pronto)return;
-    ocioAte=Math.max(ocioAte,agora()+(nome==='praga'||nome==='radio'?13000:8500));
+    ocioAte=Math.max(ocioAte,agora()+(nome==='cine'?20000:nome==='praga'||nome==='radio'?13000:8500)); /* a previa da cinematica fica 20 s antes de o slider andar sozinho */
     /* pedido de 11/12 (A6): os textos da abertura so' aparecem depois de a cidade estar construida, em ordem de relevancia, sem acao do visitante */
     if(nome==='praga'&&!explora&&P.praga<.7)tocar('praga',.72,6500,revelarAbertura);else if(nome==='praga')revelarAbertura();
     if(nome==='radio'&&P.carro<.05)tocar('carro',.6,9000);
+    if(nome==='cine'&&DZX.cinePrevia)DZX.cinePrevia();
     var cf=$('.ci-filme');if(cf&&nome!=='cine'&&!cf.paused){cf.pause();console.info('[cinematica] saiu do slide: filme pausado em '+cf.currentTime.toFixed(1)+' s')}
     if(nome!=='praga'&&explora){explorar(false);console.info('[sala] saiu do slide 1 com a sala aberta: sala fechada, a maquete volta ao estado do pai')}
   }
@@ -10122,7 +10254,8 @@ var DZ=(function(){
     var s=alvo.closest('.dz-slide');
     if(s&&ON){var k=slides.indexOf(s);rolagem=null;window.scrollTo(0,inicio(k));
       if(alvo.id==='sala'&&!explora)explorar(true);
-      if(alvo.id==='custom'||alvo.id==='abertura'||alvo.id==='cinematica'){if(explora&&k===0)explorar(false)}
+      if(alvo.closest('.ps-gaveta')&&DZX.passeGaveta)DZX.passeGaveta(true);
+      if(alvo.id==='custom'||alvo.id==='abertura'||alvo.id==='cinematica'){if(explora&&s.id!=='dz-s-praga')explorar(false)}
       return true}
     return false;
   }
@@ -10151,12 +10284,12 @@ var DZ=(function(){
       ar.innerHTML='<div class="mw"><img class="mw-mapa" src="img/mapa_praga_linhas.svg" alt="" decoding="async"><i class="mw-varre"></i>'+
         '<div class="mw-mira"><i class="mw-vista"></i><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="92"/><path d="'+tr+'"/><path class="f" d="M120 4V70M120 170V236M4 120H70M170 120H236"/><path d="M112 120H128M120 112V128"/><path class="c" d="M18 40V18H40M200 18H222V40M222 200V222H200M40 222H18V200"/></svg>'+
         '<p class="mw-rot"><b>Alvo marcado</b><span>Praha · Hradčany</span><small>50.0909 N · 14.4005 E</small></p></div><i class="mw-flash"></i></div>'})();
-/* pedido de 12/12 (B3): a cinematica ganha o ULTIMO slide; no primeiro o assunto e' explorar a maquete */
+/* pedido de 12/12 (B3) a cinematica foi ao ultimo slide; 13/12 o dono pediu de volta: "deve ser o primeiro slide" */
     (function(){var c=$('#cinematica'),u=$('#dz-s-radio');if(!c||!u){console.warn('[cinematica] slide final NAO criado: falta '+(c?'o slide do radio':'a caixa #cinematica'));return}
       var s=document.createElement('div');s.className='dz-slide';s.id='dz-s-cine';s.setAttribute('data-dz','cine');s.setAttribute('data-rot','Cinemática');s.setAttribute('data-tz','dial');
       s.innerHTML='<div class="ci-fundo" aria-hidden="true"><img src="img/cine_relampago.jpg" alt="" loading="lazy"></div><div class="ci-meio"><p class="dz-moldura"><span>Primeira amostra</span><i></i><span>A cinemática de abertura</span></p></div>';
-      u.after(s);s.querySelector('.ci-meio').appendChild(c);
-      console.info('[cinematica] caixa movida do slide 1 para o slide final (#dz-s-cine); slides agora: '+$$('.dz-slide',dz).length)})();
+      $('#dz-s-praga').before(s);s.querySelector('.ci-meio').appendChild(c);
+      console.info('[cinematica] caixa movida para o PRIMEIRO slide (#dz-s-cine, pedido de 13/12); slides agora: '+$$('.dz-slide',dz).length)})();
     slides=$$('.dz-slide',dz);N=slides.length;
     ON=PRESO;raiz.classList.add(ON?'dz-on':'dz-off');
     if(!ON){slides.forEach(function(s){s.classList.add('on')});return}
@@ -10165,18 +10298,35 @@ var DZ=(function(){
     (function(){var s=$('#dz-s-cine'),bt=$('#cine-abrir'),fd=s&&$('.ci-fundo',s);if(!s||!bt||!fd){console.warn('[cinematica] tela cheia NAO montada: falta '+(!s?'o slide':!bt?'o botao #cine-abrir':'o fundo'));return}
       var v=document.createElement('video');v.className='ci-filme';v.preload='none';v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-label','A cinemática de abertura');
       var cart=$('#cine-poster');v.poster=(cart&&cart.getAttribute('src'))||'media/cinematica_poster.jpg';fd.appendChild(v);s.classList.add('ci-cheio');
-      var avisou=false;
-      function estado(){var toca=!v.paused&&!v.ended;s.classList.toggle('ci-tocando',toca);raiz.classList.toggle('ci-play',toca);v.controls=toca}
-      bt.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();
-        if(!v.getAttribute('src')){var m=$('#filme');v.src=(m&&m.getAttribute('src'))||'media/cinematica.mp4';var p0=$('#cine-poster');if(p0)v.poster=p0.getAttribute('src')}
-        var p=v.play();if(p&&p.catch)p.catch(function(er){console.warn('[cinematica] o play NAO comecou: '+(er&&er.name))})},true);
+      var avisou=false,assistindo=false,fic=$('#cine-ficha');
+      /* 13/12, palavras do dono: "botao de player tipo da netflix", "ja' inicia o video com opacidade e ao apertar play fica visivel" */
+      var hero=document.createElement('div');hero.className='nf-hero';
+      hero.innerHTML='<p class="nf-selo"><b>B</b> CINEMÁTICA</p><h2 class="nf-tit">A caçada de sangue</h2>'+
+        '<p class="nf-meta"><span class="nf-novo">Primeira amostra</span><span>'+esc((fic&&fic.textContent.trim())||'Praga · noite sem fim')+'</span></p>'+
+        '<p class="nf-sinopse">Praga nunca amanhece. A cinemática de abertura do BESTIAL: a cidade, a catedral e a caçada que começa no alto das torres.</p>'+
+        '<div class="nf-bts"><button type="button" class="nf-assistir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Assistir</button>'+
+        '<button type="button" class="nf-info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.2v.6"/></svg>Explorar Praga</button></div>';
+      $('.ci-meio',s).appendChild(hero);
+      function fonte(){if(!v.getAttribute('src')){var m=$('#filme');v.src=(m&&m.getAttribute('src'))||'media/cinematica.mp4'}}
+      function estado(){var toca=assistindo&&!v.paused&&!v.ended;s.classList.toggle('ci-tocando',toca);raiz.classList.toggle('ci-play',toca);v.controls=toca}
+      /* a previa: muda e em laco, esmaecida atras do texto, so' enquanto o slide da cinematica esta' na tela */
+      function previa(){if(assistindo||CALMO||(navigator.connection&&navigator.connection.saveData))return;fonte();v.muted=true;v.loop=true;
+        var p=v.play();if(p&&p.then)p.then(function(){console.info('[cinematica] previa muda tocando esmaecida (opacidade '+getComputedStyle(v).opacity+')')},function(er){console.warn('[cinematica] previa NAO tocou: '+(er&&er.name))})}
+      function assistir(){fonte();assistindo=true;v.loop=false;v.muted=false;v.currentTime=0;
+        var p=v.play();estado(); /* a previa ja' tocava: sem evento play novo, entao acende aqui */
+        if(p&&p.then)p.then(estado,function(er){assistindo=false;estado();console.warn('[cinematica] o play NAO comecou: '+(er&&er.name))})}
+      DZX.cinePrevia=previa;
+      $('.nf-assistir',hero).addEventListener('click',assistir);
+      $('.nf-info',hero).addEventListener('click',function(){irSlide(slides.indexOf(s)+1)});
+      bt.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();assistir()},true);
       ['play','pause','ended'].forEach(function(n){v.addEventListener(n,estado)});
-      v.addEventListener('playing',function(){if(avisou)return;avisou=true;var r=v.getBoundingClientRect();
-        console.info('[cinematica] tocando no slide inteiro: video '+v.videoWidth+'x'+v.videoHeight+', '+v.duration.toFixed(1)+' s, ocupa '+Math.round(r.width)+'x'+Math.round(r.height)+' px, opacidade '+getComputedStyle(v).opacity+' a caminho de 1')});
-      v.addEventListener('timeupdate',function(){ocioAte=agora()+9000});
-      v.addEventListener('ended',function(){v.currentTime=0});
+      v.addEventListener('pause',function(){if(assistindo&&!v.ended){assistindo=false;estado();console.info('[cinematica] pausado pelo visitante em '+v.currentTime.toFixed(1)+' s: volta o cartaz')}});
+      v.addEventListener('playing',function(){if(!assistindo||avisou)return;avisou=true;var r=v.getBoundingClientRect();
+        console.info('[cinematica] ASSISTINDO com som no slide inteiro: video '+v.videoWidth+'x'+v.videoHeight+', '+v.duration.toFixed(1)+' s, ocupa '+Math.round(r.width)+'x'+Math.round(r.height)+' px')});
+      v.addEventListener('timeupdate',function(){if(assistindo)ocioAte=agora()+9000});
+      v.addEventListener('ended',function(){assistindo=false;v.currentTime=0;estado();previa()});
       v.addEventListener('error',function(){console.warn('[cinematica] o video NAO carregou: '+v.getAttribute('src'))});
-      console.info('[cinematica] slide final em tela cheia: cartaz ao fundo esmaecido, filme so\' no play')})();
+      console.info('[cinematica] primeiro slide estilo Netflix: previa muda esmaecida, "Assistir" acende e liga o som')})();
     /* referencia 1: horizonte do fundo infinito (foto real de Praga a noite, linha vermelha do gas, nevoa) atras da maquete */
     (function(){var sp=$('#dz-s-praga .sala-palco');if(!sp)return;var h=document.createElement('div');h.className='pg-horiz';h.setAttribute('aria-hidden','true');
       h.innerHTML='<i class="pg-foto"></i><i class="pg-nevoa a"></i><i class="pg-gas"></i><i class="pg-nevoa b"></i>';sp.insertBefore(h,sp.firstChild)})();
@@ -10292,7 +10442,7 @@ var DZ=(function(){
           if(liga)sai=setTimeout(function(){foco(false,'mouse nao foi ate\' as runas')},4000);
           var l=lista.getBoundingClientRect();
           console.info('[runas] seletor '+(liga?'ABERTO: tela embacada, '+itens.length+' runas na horizontal, de x='+Math.round(pa[0].left)+' a '+Math.round(pa[pa.length-1].right)+' de '+innerWidth+' px, desnivel '+Math.round(Math.abs(pa[0].top-pa[pa.length-1].top))+' px':'fechado ('+porque+'), runas de volta a\' coluna x='+Math.round(pa[0].left)))}
-        tr.addEventListener('mouseenter',function(){if(armado&&!raiz.classList.contains('rn-entrando'))foco(true)});
+        tr.addEventListener('mouseenter',function(){if(armado&&!raiz.classList.contains('rn-entrando')&&!raiz.classList.contains('dz-dentro'))foco(true)});
         /* fecha quando o mouse sai da faixa das runas; so' rearma depois que ele deixa a coluna, para nao abrir de novo sozinho */
         document.addEventListener('mousemove',function(e){mx=e.clientX;if(!aberto){if(!armado&&e.clientX>90)armado=true;return}
           var l=lista.getBoundingClientRect(),perto=(e.clientX>l.left-60&&e.clientX<l.right+60&&e.clientY>l.top-70&&e.clientY<l.bottom+70)||(e.target.closest&&e.target.closest('.tr-drop'));
@@ -10303,7 +10453,11 @@ var DZ=(function(){
       setTimeout(function(){var s=slides[at].getBoundingClientRect(),r=tr.getBoundingClientRect(),ic=$('.tr-ic',tr).getBoundingClientRect();
         console.info('[runas] coluna propria: runas de x='+Math.round(ic.left)+' a '+Math.round(ic.right)+' px, o slide comeca em x='+Math.round(s.left)+' ('+(s.left>=ic.right?'sem sobreposicao':'SOBREPOE '+Math.round(ic.right-s.left)+' px')+')')},5200);
       /* entrada: so' as runas no centro, sob a logo; cada uma voa para o seu lugar e o slider e' revelado no fim */
-      if(CALMO||!itens.length){console.info('[runas] entrada sem animacao (movimento reduzido)');return}
+      /* 13/12, palavras do dono: "nessa parte do slide show elas nao aparecam, e apos pular a abertura sim": a entrada pelo centro saiu;
+         as runas surgem uma a uma quando a abertura sai da tela (CSS v43) */
+      (function(){var ult=null;setInterval(function(){var d=raiz.classList.contains('dz-dentro');if(d!==ult){ult=d;console.info('[runas] '+(d?'escondidas: a abertura esta\' na tela':'VISIVEIS: a abertura ja\' passou')+' (opacidade '+getComputedStyle(tr).opacity+' logo apos a troca)')}},700)})();
+      itens.forEach(function(li,i){li.style.setProperty('--ri',i)});
+      if(true)return;
       var veu=document.createElement('div');veu.className='rn-intro';veu.setAttribute('aria-hidden','true');veu.innerHTML='<img src="img/bestial.png" alt="">';document.body.appendChild(veu);
       raiz.classList.add('rn-entrando');
       var n=itens.length,passo=Math.min(74,(window.innerWidth-200)/n),cx=window.innerWidth/2,cy=window.innerHeight*.56;
@@ -10393,6 +10547,20 @@ var DZ=(function(){
     var fx=$('#rd-faixas');if(fx)fx.innerHTML=(BD.musicas||[]).map(function(m){return '<li>'+esc(m)+'</li>'}).join('');
     if(DI.link&&$('#rd-link')){$('#rd-link').href=DI.link;$('#rd-link').textContent=DI.link_texto||'Conheça a ERDOP'}
     if($('#rd-banda-txt'))$('#rd-banda-txt').textContent=(DI.convite_bandas||{}).texto||'';
+    /* 13/12, palavras do dono: "recrie o design de 10 ... que de mais apelo visual a banda enviar o material para ter acesso ao que tem no jogo".
+       O painel da banda vira vitrine: o que a ERDOP JA' tem dentro do jogo (cartaz, grafite, mural, radio) e os tres passos para a proxima banda.
+       Textos do convite_bandas; imagens que ja' estavam no site. */
+    (function(){var rb=$('.rd-banda');if(!rb)return;var CB=DI.convite_bandas||{},MD=CB.modal||{};
+      var V=[['img/erdop_cartaz_de_rua.jpg','Cartaz nos muros'],['img/erdop_grafite_beijo_na_pele.jpg','Grafite nas vielas'],['img/erdop_mural_ao_vivo.jpg','Mural ao vivo'],['img/banda.jpg','Faixas na 66,6 FM']];
+      rb.innerHTML='<p class="rb-selo mono">'+esc(CB.titulo||'Tem uma banda?')+'</p>'+
+        '<h3 class="rb-tit">'+esc(MD.titulo||'Sua banda nas paredes de Praga')+'</h3>'+
+        '<p class="rb-txt" id="rd-banda-txt">'+esc(CB.texto||'')+'</p>'+
+        '<p class="rb-rot mono">O que a ERDOP já tem dentro do jogo</p>'+
+        '<ul class="rb-vitrine">'+V.map(function(v,i){return '<li style="--i:'+i+'"><img src="'+v[0]+'" alt="" loading="lazy"><span>'+esc(v[1])+'</span></li>'}).join('')+'</ul>'+
+        '<ol class="rb-passos"><li><b>1</b>Mande o link da banda</li><li><b>2</b>A curadoria ouve</li><li><b>3</b>Rádio e muros na temporada</li></ol>'+
+        '<div class="rd-acoes"><button type="button" class="botao p rb-cta" id="rd-banda-abrir" aria-haspopup="dialog">'+esc(CB.botao||'Inscrever a sua banda')+'</button>'+
+        '<button type="button" class="botao fio p" data-dz-abre="dobra-banda" data-dz-alvo="bandas">O que a banda ganha</button></div>';
+      console.info('[banda] slide 10 redesenhado: vitrine com '+V.length+' pecas da ERDOP no jogo, 3 passos, chamada "'+(CB.botao||'')+'"')})();
     ['#rd-banda-abrir','#bd-banda-abrir'].forEach(function(s){var b=$(s);if(b)b.addEventListener('click',function(){Modal.abrir('#m-banda',this)})});
     var art=$('#bd-artista-abrir');if(art)art.addEventListener('click',function(){var h=$('#fb-titulo'),v=h.textContent;h.textContent='Sua arte na próxima temporada';
       Modal.abrir('#m-banda',this,{aoFechar:function(){h.textContent=v}})});
@@ -10484,8 +10652,19 @@ var DZ=(function(){
           bx.addEventListener('click',function(ev){var q=ev.target.closest('.ps-int-nav button');if(q)fl.scrollBy({left:+q.getAttribute('data-d')*fl.clientWidth*.8,behavior:CALMO?'auto':'smooth'})});
           var ax=null,as=0;fl.addEventListener('pointerdown',function(ev){if(ev.pointerType==='mouse'){ax=ev.clientX;as=fl.scrollLeft}});
           window.addEventListener('pointermove',function(ev){if(ax!=null)fl.scrollLeft=as-(ev.clientX-ax)});window.addEventListener('pointerup',function(){ax=null})}
-        bt.setAttribute('aria-haspopup','false');bt.setAttribute('aria-controls','dobra-passe');
-        document.addEventListener('click',function(ev){if(ev.target.closest('#ps-tudo')){ev.stopPropagation();ev.preventDefault();abrirDobra('dobra-passe','passe-inteiro')}},true)})();
+        /* 13/12, palavras do dono: "nao precisa abrir outra aba apenas revelar textos relevantes na janela anterior":
+           o passe inteiro abre numa gaveta DENTRO do slide do passe; a cascata #dobra-passe fica vazia e escondida */
+        var sl=$('#dz-s-passe'),gv=document.createElement('div');gv.className='ps-gaveta';gv.id='ps-gaveta';gv.hidden=true;gv.setAttribute('role','region');gv.setAttribute('aria-label','O passe inteiro');
+        gv.innerHTML='<div class="ps-gv-cab"><p class="mono">O passe inteiro · as duas trilhas, degrau por degrau</p><button type="button" class="ps-gv-x" aria-label="Fechar o passe inteiro">Fechar ✕</button></div>';
+        var sec=$('#passe-inteiro');if(sl&&sec){gv.appendChild(sec);sl.appendChild(gv);var db=$('#dobra-passe');if(db)db.hidden=true}
+        function gaveta(abre,porque){if(!sl)return;gv.hidden=!abre;sl.classList.toggle('ps-aberto',abre);bt.setAttribute('aria-expanded',abre?'true':'false');
+          if(abre){gv.scrollTop=0;ocioAte=agora()+600000;if(auto){var ba=$("#dz-auto");if(ba)ba.click()}}
+          console.info('[passe] passe inteiro '+(abre?'ABERTO dentro do slide ('+Math.round(gv.getBoundingClientRect().height)+' px de altura, '+$$('.ps-it-fila li',gv).length+' itens)':'fechado ('+porque+')'))}
+        DZX.passeGaveta=gaveta;
+        bt.setAttribute('aria-haspopup','false');bt.setAttribute('aria-controls','ps-gaveta');bt.setAttribute('aria-expanded','false');
+        document.addEventListener('click',function(ev){if(ev.target.closest('#ps-tudo')){ev.stopPropagation();ev.preventDefault();var s0=slides.indexOf(sl);if(at!==s0)irSlide(s0,true);gaveta(gv.hidden)}},true);
+        gv.addEventListener('click',function(ev){if(ev.target.closest('.ps-gv-x'))gaveta(false,'botao fechar')});
+        document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!gv.hidden)gaveta(false,'Esc')})})();
       /* pedido de 11/12 (B4): "ver o VIP" abre o modal do passe de alquimia. Textos e numeros sao os de passe.rodada4.vip_roteiro; nada de dinheiro */
       (function(){var m=document.createElement('div');m.className='modal m-alq-m';m.id='m-vip';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','alq-tit');m.hidden=true;
         var volta=+VN.devolve_tokens||1500,pecas=+VN.pecas_exclusivas||22,tit=+VN.titulos_proprios||5,tokL=+VN.tokens||400,SIM=['I','II','III','IV','V'];
@@ -10494,10 +10673,50 @@ var DZ=(function(){
           '<ol class="alq-passos">'+VR.map(function(p2,i){return '<li style="--i:'+i+'"><i aria-hidden="true">'+SIM[i%5]+'</i><b>'+esc(p2.titulo)+'</b><span>'+esc(p2.texto)+'</span></li>'}).join('')+'</ol>'+
           '<ul class="alq-num"><li><b>'+custo.toLocaleString('pt-BR')+'</b><span>tokens para abrir</span></li><li><b>'+volta.toLocaleString('pt-BR')+'</b><span>tokens de volta</span></li><li><b>'+paga+'</b><span>degrau em que se paga</span></li><li><b>+'+pecas+'</b><span>peças só da dourada</span></li><li><b>'+tit+'</b><span>títulos próprios</span></li></ul>'+
           '<p class="alq-nota">Dá para abrir a dourada com tokens e também juntar jogando: a trilha prateada, que é de todos, rende '+tokL+' tokens por temporada.</p>'+
-          '<div class="alq-acoes"><a class="botao p" href="#lista" data-alq-x><span>Garanta seu lugar</span></a><button type="button" class="botao fio p" data-alq-passe>Ver o passe inteiro</button></div></div>';
+          '<div class="alq-acoes"><button type="button" class="botao p" data-tk-abrir><span>Adquirir os tokens</span></button><a class="botao fio p" href="#lista" data-alq-x><span>Garanta seu lugar</span></a><button type="button" class="botao fio p" data-alq-passe>Ver o passe inteiro</button></div></div>';
         document.body.appendChild(m);
-        m.addEventListener('click',function(ev){if(ev.target===m||ev.target.closest('[data-alq-x]'))Modal.fechar(m);if(ev.target.closest('[data-alq-passe]')){Modal.fechar(m);abrirDobra('dobra-passe','passe-inteiro')}});
+        m.addEventListener('click',function(ev){if(ev.target===m||ev.target.closest('[data-alq-x]'))Modal.fechar(m);if(ev.target.closest('[data-alq-passe]')){Modal.fechar(m);if(DZX.passeGaveta){irSlide(slides.indexOf($('#dz-s-passe')),true);DZX.passeGaveta(true)}}});
         $('#pt-vip').setAttribute('aria-haspopup','dialog');$('#pt-vip').addEventListener('click',function(){Modal.abrir(m,this)})})();
+      /* 13/12, palavras do dono: "deve ser um canal de checkout pra adquirir tokens do vip e ja' fazer o pagamento recebimento no paypal".
+         Dados em dados/checkout_vip.json. Sem client-id publica e sem preco (pendentes do dono) o botao do PayPal fica desligado: nada se inventa. */
+      json('dados/checkout_vip.json').then(function(CK){
+        var PC=CK.pacotes||[],moe=CK.moeda||'BRL',cid=String(CK.paypal_client_id||'').trim(),esc2=esc;
+        function reais(v){return v==null?'Preço a definir':Number(v).toLocaleString('pt-BR',{style:'currency',currency:moe})}
+        var mk=document.createElement('div');mk.className='modal m-tk-m';mk.id='m-tokens';mk.setAttribute('role','dialog');mk.setAttribute('aria-modal','true');mk.setAttribute('aria-labelledby','tk-tit');mk.hidden=true;
+        mk.innerHTML='<div class="m-caixa m-tk"><button class="m-x" type="button" aria-label="Fechar" data-tk-x>&#215;</button>'+
+          '<p class="rot">Checkout · trilha dourada</p><h3 class="tk-tit" id="tk-tit">Tokens do VIP</h3>'+
+          '<p class="tk-lead">O VIP abre com <b>'+(+CK.vip_tokens||790).toLocaleString('pt-BR')+' tokens</b>. Escolha o pacote e pague pelo PayPal; os tokens caem na conta do jogo ligada ao e-mail.</p>'+
+          '<ol class="tk-passos"><li class="on">Pacote</li><li>Conta</li><li>Pagamento</li></ol>'+
+          '<div class="tk-pacotes" role="radiogroup" aria-label="Pacotes de tokens">'+PC.map(function(p,i){return '<label class="tk-pac"><input type="radio" name="tk-pac" value="'+i+'"'+(i?'':' checked')+'><span class="tk-moeda" aria-hidden="true"></span><b>'+(+p.tokens).toLocaleString('pt-BR')+' tokens</b><small>'+esc2(p.titulo||'')+'</small><em>'+esc2(p.texto||'')+'</em><strong class="'+(p.preco==null?'tk-pend':'')+'">'+reais(p.preco)+'</strong></label>'}).join('')+'</div>'+
+          '<label class="tk-campo"><span>E-mail da conta do jogo</span><input type="email" id="tk-mail" autocomplete="email" placeholder="o mesmo da lista de espera" required></label>'+
+          '<div class="tk-pagar"><div id="tk-paypal"></div><button type="button" class="tk-pp-off" disabled aria-describedby="tk-aviso"><b>Pay</b><i>Pal</i></button>'+
+          '<p class="tk-aviso mono" id="tk-aviso" role="status"></p></div>'+
+          '<p class="tk-nota">Pagamento processado pelo PayPal: o site não vê nem guarda cartão ou senha.</p></div>';
+        document.body.appendChild(mk);
+        var av=$('#tk-aviso',mk),off=$('.tk-pp-off',mk),caixa=$('#tk-paypal',mk),mail=$('#tk-mail',mk),passos=$$('.tk-passos li',mk);
+        function pac(){var r=$('input[name=tk-pac]:checked',mk);return PC[r?+r.value:0]}
+        function passo(n){passos.forEach(function(li,i){li.classList.toggle('on',i<=n)})}
+        function pronto(){var p=pac();return cid&&p&&p.preco!=null}
+        function aviso(){var p=pac(),falta=[];if(!cid)falta.push('a conta PayPal');if(!p||p.preco==null)falta.push('o preço');
+          av.textContent=falta.length?'Pagamento em preparação: falta definir '+falta.join(' e ')+'. Deixe seu e-mail na lista de espera e avisamos quando abrir.':'';off.hidden=!falta.length;caixa.hidden=!!falta.length}
+        var sdk=null;function carregar(){if(sdk)return sdk;sdk=new Promise(function(ok,er){var s=document.createElement('script');
+          s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(cid)+'&currency='+encodeURIComponent(moe)+'&locale=pt_BR&intent=capture';s.onload=ok;s.onerror=er;document.head.appendChild(s)});return sdk}
+        function botoes(){if(!pronto()||caixa.childElementCount)return;carregar().then(function(){
+          window.paypal.Buttons({style:{layout:'vertical',color:'gold',shape:'rect',label:'pay'},
+            onClick:function(d,a){if(!mail.checkValidity()){mail.reportValidity();return a.reject()}passo(2);return a.resolve()},
+            createOrder:function(d,a){var p=pac();return a.order.create({purchase_units:[{description:'BESTIAL · '+p.tokens+' tokens',custom_id:p.id+'|'+mail.value,amount:{currency_code:moe,value:Number(p.preco).toFixed(2)}}]})},
+            onApprove:function(d,a){return a.order.capture().then(function(r){av.textContent='Pagamento recebido. Ordem '+r.id+'. Os tokens entram na conta '+mail.value+' assim que o servidor confirmar.';console.info('[checkout] PAGO: ordem '+r.id+', status '+r.status)})},
+            onError:function(e){av.textContent='O PayPal não concluiu o pagamento. Nada foi cobrado; tente de novo.';console.warn('[checkout] erro do PayPal: '+e)}}).render(caixa)
+        },function(){av.textContent='O PayPal não carregou. Tente de novo em instantes.';console.warn('[checkout] o SDK do PayPal NAO carregou')})}
+        mk.addEventListener('change',function(ev){if(ev.target.name==='tk-pac'){aviso();botoes()}});
+        mail.addEventListener('input',function(){passo(mail.checkValidity()?1:0)});
+        mk.addEventListener('click',function(ev){if(ev.target===mk||ev.target.closest('[data-tk-x]'))Modal.fechar(mk)});
+        function abrir(g){aviso();Modal.abrir(mk,g);botoes();console.info('[checkout] aberto: '+PC.length+' pacote(s), PayPal '+(cid?'com client-id':'SEM client-id (pendente do dono)')+', preco '+(pac()&&pac().preco!=null?'definido':'PENDENTE do dono')+' -> botao '+(pronto()?'LIGADO':'desligado'))}
+        document.addEventListener('click',function(ev){var b=ev.target.closest('[data-tk-abrir]');if(!b)return;ev.preventDefault();var mv=$('#m-vip');if(mv&&!mv.hidden)Modal.fechar(mv);abrir(b)});
+        var pv=$('#pt-vip');if(pv&&!$('#pt-comprar')){var bc=document.createElement('button');bc.type='button';bc.id='pt-comprar';bc.className='pt-comprar';bc.setAttribute('data-tk-abrir','');bc.setAttribute('aria-haspopup','dialog');
+          bc.innerHTML='<span class="tk-moeda" aria-hidden="true"></span>Adquirir tokens';pv.after(bc)}
+        console.info('[checkout] canal de tokens pronto: '+PC.length+' pacote(s); PayPal '+(cid?'configurado':'aguardando a client-id do dono'))
+      },function(){console.warn('[checkout] dados/checkout_vip.json NAO carregou: sem canal de compra')});
       var rec=$('#ps-rec'),cs=$('#pt-casas');if(cs){var tk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
         var u3=$('#pt-3d');if(u3)u3.insertAdjacentHTML('afterbegin','<li class="pr" aria-label="degrau já alcançado">'+tk+'</li><li class="pr" aria-label="degrau já alcançado">'+tk+'</li>');
         cs.innerHTML=(rec?[].slice.call(rec.children).map(function(li){var b=$('b',li),sp=$('span',li),sv=$('svg',li);return '<li class="ou"><b>'+esc(b?b.textContent:'')+'</b><span>'+esc(sp?sp.textContent:'')+'</span></li>'}).join(''):'')}
