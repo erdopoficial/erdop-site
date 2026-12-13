@@ -10284,9 +10284,9 @@ var DZ=(function(){
          clicar numa avanca; afastar o mouse devolve a tela como estava */
       (function(){var veu=document.createElement('i');veu.className='rn-veu';veu.setAttribute('aria-hidden','true');document.body.appendChild(veu);var sai=0,aberto=false;
         /* o dono pediu na HORIZONTAL, nome embaixo, escala no mouse: a coluna abre numa fileira no meio da tela (cada runa voa ate' la') */
-        var entrou=false,armado=true,lista=$('.tr-lista',tr);
+        var entrou=false,armado=true,mx=0,lista=$('.tr-lista',tr);
         function caixas(){return itens.map(function(li){return $('.tr-ic',li).getBoundingClientRect()})}
-        function foco(liga,porque){clearTimeout(sai);sai=0;if(liga===aberto)return;if(tr.contains(document.activeElement))document.activeElement.blur(); /* sem isto a ultima runa clicada reabria grande */var de=caixas();aberto=liga;entrou=false;if(!liga)armado=false;raiz.classList.toggle('rn-foco',liga);var pa=caixas();
+        function foco(liga,porque){clearTimeout(sai);sai=0;if(liga===aberto)return;if(tr.contains(document.activeElement))document.activeElement.blur(); /* sem isto a ultima runa clicada reabria grande */var de=caixas();aberto=liga;entrou=false;if(!liga)armado=mx>90;raiz.classList.toggle('rn-foco',liga);var pa=caixas();
           if(!CALMO)itens.forEach(function(li,i){if(!li.animate)return;var ic=$('.tr-ic',li),s=de[i].width/pa[i].width;
             ic.animate([{transform:'translate('+(de[i].left+de[i].width/2-pa[i].left-pa[i].width/2)+'px,'+(de[i].top+de[i].height/2-pa[i].top-pa[i].height/2)+'px) scale('+s+')'},{transform:'none'}],{duration:420,delay:i*16,easing:'cubic-bezier(.3,.7,.2,1)',fill:'backwards'})});
           if(liga)sai=setTimeout(function(){foco(false,'mouse nao foi ate\' as runas')},4000);
@@ -10294,7 +10294,7 @@ var DZ=(function(){
           console.info('[runas] seletor '+(liga?'ABERTO: tela embacada, '+itens.length+' runas na horizontal, de x='+Math.round(pa[0].left)+' a '+Math.round(pa[pa.length-1].right)+' de '+innerWidth+' px, desnivel '+Math.round(Math.abs(pa[0].top-pa[pa.length-1].top))+' px':'fechado ('+porque+'), runas de volta a\' coluna x='+Math.round(pa[0].left)))}
         tr.addEventListener('mouseenter',function(){if(armado&&!raiz.classList.contains('rn-entrando'))foco(true)});
         /* fecha quando o mouse sai da faixa das runas; so' rearma depois que ele deixa a coluna, para nao abrir de novo sozinho */
-        document.addEventListener('mousemove',function(e){if(!aberto){if(!armado&&e.clientX>90)armado=true;return}
+        document.addEventListener('mousemove',function(e){mx=e.clientX;if(!aberto){if(!armado&&e.clientX>90)armado=true;return}
           var l=lista.getBoundingClientRect(),perto=(e.clientX>l.left-60&&e.clientX<l.right+60&&e.clientY>l.top-70&&e.clientY<l.bottom+70)||(e.target.closest&&e.target.closest('.tr-drop'));
           if(perto){entrou=true;clearTimeout(sai);sai=0}else if(entrou&&!sai)sai=setTimeout(function(){foco(false,'mouse afastou')},650)},{passive:true});
         tr.addEventListener('click',function(e){if(!aberto)return;if(!e.target.closest('.tr-bt,.tr-drop')){foco(false,'clique fora');return}
