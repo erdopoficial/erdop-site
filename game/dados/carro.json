@@ -1,7 +1,9 @@
 {
- "versao": "rodada3",
- "previa": true,
- "nota": "Render no Blender (Eevee) com o seda e a rua do acervo r3; da janela para dentro a cabine e montada (painel, volante, colunas) e a rua vira bokeh. A tela do multimidia e um retangulo escuro: a pagina desenha a interface por cima, na caixa em % (x0,y0,x1,y1) do quadro.",
+ "versao": "rodada5",
+ "modo": "rua",
+ "nota": "13/12: Blender (Cycles) com a Mostecka do fechamento da intro e a catedral AAA; o seda do jogo (vehicle12) com a pintura de M_WAR_PinturaDoCarro (verniz 1,0, aspereza do verniz 0,04, tinta prata 0,38) sai da vaga e sobe a rua. A camera fica fora do carro. O cartaz da ERDOP, o grafite BEIJO NA PELE, as tags e o estencil AO VIVO estao na parede. ganho = volume do radio do carro por quadro. Roteiro: Ferramentas/site/reorganizar/carro_rua_cena.py.",
+ "titulo": "Uma rua de Praga à noite, com o cartaz da ERDOP na parede, pichações e um carro saindo com o rádio ligado",
+ "descricao": "Rua de Praga molhada de chuva, à noite: o sedã prata sai da vaga e sobe a rua rumo à catedral, e revela na parede o cartaz da ERDOP colado três vezes, o grafite BEIJO NA PELE e as tags da banda",
  "largura": 1280,
  "altura": 720,
  "quadros": [
@@ -52,145 +54,56 @@
   "img/carro/q_44.webp",
   "img/carro/q_45.webp",
   "img/carro/q_46.webp",
-  "img/carro/q_47.webp",
-  "img/carro/q_48.webp",
-  "img/carro/q_49.webp",
-  "img/carro/q_50.webp",
-  "img/carro/q_51.webp"
+  "img/carro/q_47.webp"
  ],
- "interior_desde": 30,
- "tela": {
-  "30": {
-   "x0": 46.48,
-   "y0": 43.03,
-   "x1": 53.31,
-   "y1": 57.93
-  },
-  "31": {
-   "x0": 45.6,
-   "y0": 42.21,
-   "x1": 54.03,
-   "y1": 59.0
-  },
-  "32": {
-   "x0": 44.37,
-   "y0": 41.2,
-   "x1": 55.02,
-   "y1": 60.32
-  },
-  "33": {
-   "x0": 43.13,
-   "y0": 40.29,
-   "x1": 56.03,
-   "y1": 61.45
-  },
-  "34": {
-   "x0": 42.56,
-   "y0": 39.91,
-   "x1": 56.5,
-   "y1": 61.91
-  },
-  "35": {
-   "x0": 42.51,
-   "y0": 39.87,
-   "x1": 56.55,
-   "y1": 61.95
-  },
-  "36": {
-   "x0": 42.35,
-   "y0": 39.75,
-   "x1": 56.69,
-   "y1": 62.09
-  },
-  "37": {
-   "x0": 42.1,
-   "y0": 39.57,
-   "x1": 56.92,
-   "y1": 62.29
-  },
-  "38": {
-   "x0": 41.76,
-   "y0": 39.32,
-   "x1": 57.22,
-   "y1": 62.56
-  },
-  "39": {
-   "x0": 41.36,
-   "y0": 39.04,
-   "x1": 57.58,
-   "y1": 62.86
-  },
-  "40": {
-   "x0": 40.91,
-   "y0": 38.73,
-   "x1": 58.01,
-   "y1": 63.18
-  },
-  "41": {
-   "x0": 40.41,
-   "y0": 38.4,
-   "x1": 58.47,
-   "y1": 63.51
-  },
-  "42": {
-   "x0": 39.91,
-   "y0": 38.07,
-   "x1": 58.97,
-   "y1": 63.82
-  },
-  "43": {
-   "x0": 39.4,
-   "y0": 37.75,
-   "x1": 59.47,
-   "y1": 64.1
-  },
-  "44": {
-   "x0": 38.93,
-   "y0": 37.44,
-   "x1": 59.97,
-   "y1": 64.34
-  },
-  "45": {
-   "x0": 38.5,
-   "y0": 37.17,
-   "x1": 60.44,
-   "y1": 64.54
-  },
-  "46": {
-   "x0": 38.12,
-   "y0": 36.94,
-   "x1": 60.87,
-   "y1": 64.69
-  },
-  "47": {
-   "x0": 37.81,
-   "y0": 36.75,
-   "x1": 61.23,
-   "y1": 64.8
-  },
-  "48": {
-   "x0": 37.58,
-   "y0": 36.59,
-   "x1": 61.53,
-   "y1": 64.86
-  },
-  "49": {
-   "x0": 37.41,
-   "y0": 36.48,
-   "x1": 61.75,
-   "y1": 64.91
-  },
-  "50": {
-   "x0": 37.3,
-   "y0": 36.42,
-   "x1": 61.89,
-   "y1": 64.93
-  },
-  "51": {
-   "x0": 37.27,
-   "y0": 36.39,
-   "x1": 61.94,
-   "y1": 64.93
-  }
+ "ganho": {
+  "0": 0.983,
+  "1": 0.983,
+  "2": 0.985,
+  "3": 0.986,
+  "4": 0.988,
+  "5": 0.991,
+  "6": 0.994,
+  "7": 0.997,
+  "8": 1.0,
+  "9": 1.0,
+  "10": 0.997,
+  "11": 0.992,
+  "12": 0.985,
+  "13": 0.974,
+  "14": 0.962,
+  "15": 0.947,
+  "16": 0.931,
+  "17": 0.912,
+  "18": 0.894,
+  "19": 0.873,
+  "20": 0.852,
+  "21": 0.83,
+  "22": 0.808,
+  "23": 0.785,
+  "24": 0.762,
+  "25": 0.739,
+  "26": 0.717,
+  "27": 0.695,
+  "28": 0.674,
+  "29": 0.653,
+  "30": 0.634,
+  "31": 0.615,
+  "32": 0.597,
+  "33": 0.581,
+  "34": 0.565,
+  "35": 0.549,
+  "36": 0.536,
+  "37": 0.522,
+  "38": 0.51,
+  "39": 0.498,
+  "40": 0.487,
+  "41": 0.476,
+  "42": 0.466,
+  "43": 0.457,
+  "44": 0.45,
+  "45": 0.45,
+  "46": 0.45,
+  "47": 0.45
  }
 }

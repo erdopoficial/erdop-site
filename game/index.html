@@ -4974,6 +4974,10 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 @media (max-width:1099px){.dz-on .rd-paineis{grid-template-columns:1fr!important}.rb-vitrine{grid-template-columns:repeat(4,1fr)}.rb-passos{flex-direction:column;align-items:stretch}}
 .m-tk{max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain}
 @media (max-width:760px){.rb-vitrine{grid-template-columns:repeat(2,1fr)!important}.rb-vitrine li{aspect-ratio:4/5}}
+/* rodada 5 (13/12): a cena do carro e' a rua de Praga com o carro saindo (carro.json -> modo "rua"). A camera nao entra mais no carro:
+   o multimidia sai de dentro dela e vira o radio do carro, um cartao no canto da cena; a moldura da janela some do muro */
+#carro.cr-rua .cr-tela{left:auto;top:auto;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vh,22px);width:min(330px,calc(100% - 24px));height:auto;font-size:clamp(11px,.9vw,13.5px);z-index:4;opacity:1;visibility:visible;border-radius:10px;background:radial-gradient(ellipse 80% 70% at 24% 0,rgba(255,45,58,.22),transparent 70%),linear-gradient(180deg,rgba(10,13,20,.9),rgba(5,7,11,.92));box-shadow:inset 0 0 0 1px rgba(155,185,222,.3),0 10px 30px rgba(0,0,0,.5)}
+#carro.cr-rua .cr-janela{display:none}
 
 </style>
 </head>
@@ -5355,7 +5359,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
       <button type="button" class="botao fio p" data-dz-abre="dobra-banda" data-dz-alvo="bandas">O que a banda ganha</button></div>
   </article>
 </div>
-<label class="dz-tempo rd-tempo" id="rd-tempo"><span class="mono">aproximar</span><input type="range" min="0" max="1000" value="0" aria-label="Câmera do carro: da rua ao painel e ao muro"></label>
+<label class="dz-tempo rd-tempo" id="rd-tempo"><span class="mono">o carro sai</span><input type="range" min="0" max="1000" value="0" aria-label="Cena da rua: o carro sai da vaga, sobe a rua e a câmera vira para o muro"></label>
 
 </div>
 <div class="dz-veu" id="dz-veu" aria-hidden="true" hidden></div>
@@ -9555,6 +9559,7 @@ function abrirBanda(D,S){
   pecasMuro=$$('#cr-pecas .mp').concat(ficha?[ficha]:[]).concat([$('.cr-cta',muro)]);
   function pintarQuadro(k,q){
     if(!cvq)return;
+    var gk=(QD.ganho||{})[k];if(gk!=null&&gk!==GANHO){GANHO=gk;pintaVol()}
     var im=null;for(var z=k;z>=0;z--){if(qImgs[z]&&qImgs[z].complete&&qImgs[z].naturalWidth){im=qImgs[z];break}}
     if(im&&k!==qAt){cxq.drawImage(im,0,0,cvq.width,cvq.height);qAt=im===qImgs[k]?k:-1}
     var t=(QD.tela||{})[k],dentro=!!t&&k>=(QD.interior_desde||30)+5,tela=$('#cr-tela');
@@ -9587,7 +9592,7 @@ function abrirBanda(D,S){
     if(!C||!(C.quadros||[]).length)return;
     QD=C;nq=C.quadros.length;cvq=document.createElement('canvas');cvq.className='cr-cv';cvq.width=C.largura||1280;cvq.height=C.altura||720;cvq.setAttribute('aria-hidden','true');
     cxq=cvq.getContext('2d');cam.insertBefore(cvq,cam.firstChild);cam.classList.add('quadros');
-    cam.setAttribute('role','img');cam.setAttribute('aria-label','A câmera se aproxima de um carro parado numa rua de Praga molhada, à noite, e entra até o painel com o rádio ligado');
+    cam.setAttribute('role','img');cam.setAttribute('aria-label',C.descricao||'A câmera se aproxima de um carro parado numa rua de Praga molhada, à noite, e entra até o painel com o rádio ligado');if(C.modo==='rua'){sec.classList.add('cr-rua');if(C.titulo)sec.setAttribute('aria-label',C.titulo);cam.parentNode.insertBefore($('#cr-tela'),cam.nextSibling);console.info('[carro] rua: '+nq+' quadros, '+C.versao+', radio do carro com ganho por quadro')}
     var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var prox=0;
       function um(){if(prox>=nq)return;var k=prox++,im=new Image();qImgs[k]=im;im.onload=im.onerror=function(){qAt=-1;enquadrar();um()};im.src=C.quadros[k]}
       for(var c=0;c<6;c++)um()},{rootMargin:'1400px'});
@@ -9595,7 +9600,7 @@ function abrirBanda(D,S){
   }).catch(function(){});
   /* som: uma barra só. O rádio só começa a tocar depois do primeiro toque no alto-falante ou na barra */
   var vol=$('#mt-vol'),mudoBt=$('#mt-mudo'),barras=$$('.mt-eq i'),ligado=false,mudo=true,voz=null,chiado=null,falaAt=-1,visivel=false;
-  function nivel(){return mudo?0:(+vol.value)/100}
+  var GANHO=1;function nivel(){return mudo?0:(+vol.value)/100*GANHO}
   function pintaVol(){vol.style.setProperty('--v',vol.value);$('#mt-vn').textContent=mudo?'mudo':vol.value;mudoBt.setAttribute('aria-pressed',mudo?'true':'false');
     mudoBt.setAttribute('aria-label',mudo?'Som do rádio: mudo. Clique para ligar.':'Som do rádio: ligado. Clique para deixar mudo.');
     if(voz)voz.volume=nivel();if(chiado)chiado.volume=nivel()*.3;$('#mt-dica').hidden=ligado}
