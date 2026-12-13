@@ -96,5 +96,156 @@
    "arquivo": "media/radio/erdop_fica_bem.mp3",
    "liberada": true
   }
- }
+ },
+ "propagandas": [
+  {
+   "id": "vinheta",
+   "titulo": "66,6 FM",
+   "arquivo": "media/radio/prop_vinheta.mp3",
+   "falas": [
+    [
+     "Daniel",
+     "Sessenta e seis vírgula seis. | A frequência da noite."
+    ],
+    [
+     "Maria",
+     "Você está em Praga. | E Praga não dorme."
+    ]
+   ]
+  },
+  {
+   "id": "sussurro",
+   "titulo": "SUSSURRO",
+   "arquivo": "media/radio/prop_sussurro.mp3",
+   "falas": [
+    [
+     "Maria",
+     "Couro, capuz, tachas e correntes."
+    ],
+    [
+     "Daniel",
+     "Sussurro. | Moda para quem não aparece no espelho, mas faz questão de ser visto."
+    ],
+    [
+     "Maria",
+     "Na loja do jogo."
+    ]
+   ]
+  },
+  {
+   "id": "forja",
+   "titulo": "FORJA",
+   "arquivo": "media/radio/prop_forja.mp3",
+   "falas": [
+    [
+     "Daniel",
+     "Levou três tiros, uma espada e uma crítica? | Forja."
+    ],
+    [
+     "Maria",
+     "Do exo de entrada ao Cavaleiro e ao Tirano."
+    ],
+    [
+     "Daniel",
+     "Forja. | Armadura para quem pretende voltar."
+    ]
+   ]
+  },
+  {
+   "id": "alta_noite",
+   "titulo": "ALTA NOITE",
+   "arquivo": "media/radio/prop_alta_noite.mp3",
+   "falas": [
+    [
+     "Maria",
+     "O convite chegou. | O sol, felizmente, não."
+    ],
+    [
+     "Daniel",
+     "Alta Noite. | Gala vampírica, o traje completo."
+    ],
+    [
+     "Maria",
+     "Porque a eternidade é longa demais para se vestir mal."
+    ]
+   ]
+  },
+  {
+   "id": "beco",
+   "titulo": "BECO",
+   "arquivo": "media/radio/prop_beco.mp3",
+   "falas": [
+    [
+     "Daniel",
+     "Ei, você aí no beco!"
+    ],
+    [
+     "Maria",
+     "Dança, provocação, pose e pichação."
+    ],
+    [
+     "Daniel",
+     "Beco. | A rua de Praga fala com o corpo."
+    ]
+   ]
+  },
+  {
+   "id": "inquisicao",
+   "titulo": "AVISO DA INQUISIÇÃO",
+   "arquivo": "media/radio/prop_inquisicao.mp3",
+   "falas": [
+    [
+     "Maria",
+     "Aviso da Inquisição aos moradores de Praga. | Seu vizinho é pálido, educado e só sai à noite?"
+    ],
+    [
+     "Daniel",
+     "Denuncie."
+    ],
+    [
+     "Maria",
+     "Se ele for músico, | aguarde. Pode ser só músico."
+    ]
+   ]
+  },
+  {
+   "id": "banda",
+   "titulo": "SUA BANDA",
+   "arquivo": "media/radio/prop_banda.mp3",
+   "falas": [
+    [
+     "Daniel",
+     "Tem uma banda? | A cada temporada, os rádios e os muros de Praga podem tocar outra."
+    ],
+    [
+     "Maria",
+     "Inscreva a sua, aqui mesmo no site."
+    ],
+    [
+     "Daniel",
+     "Volume alto. | Os mortos agradecem."
+    ]
+   ]
+  },
+  {
+   "id": "tregua",
+   "titulo": "TRÉGUA DE SÃO VITO",
+   "arquivo": "media/radio/prop_tregua.mp3",
+   "falas": [
+    [
+     "Maria",
+     "Ninguém caça sozinho."
+    ],
+    [
+     "Daniel",
+     "Rompa o lacre, assine o convite e chame dois amigos."
+    ],
+    [
+     "Maria",
+     "Trégua de São Vito. | Garanta o seu lugar antes do amanhecer."
+    ]
+   ]
+  }
+ ],
+ "propagandas_nota": "Voz sintética. Marcas e fatos saem do próprio site (loja, convite, bandas); nenhum preço."
 }

@@ -4829,6 +4829,23 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
   .cm-um .ficha-m .fm-fecha{position:fixed;background:rgba(5,5,7,.8)}
 }
 
+/* ===== v42 · 12/12 noite: runas na HORIZONTAL, nome embaixo, escala no mouse (pedido do dono) ===== */
+@media (min-width:1100px){
+.rn-foco #trilho{left:0;top:0;right:0;bottom:0;width:auto;height:auto;transform:none;display:grid;place-items:center;margin:0}
+.rn-foco #trilho .tr-lista{flex-direction:row;justify-content:center;align-items:flex-start;gap:clamp(4px,1vw,18px)}
+.rn-foco #trilho .tr-item{width:clamp(78px,7.4vw,124px)}
+.rn-foco #trilho .tr-bt{flex-direction:column;justify-content:flex-start;gap:16px;width:100%;height:auto;padding:14px 0;font-size:11px;letter-spacing:.14em;color:rgba(236,230,218,.82);transition:scale .28s cubic-bezier(.2,.75,.2,1),color .25s,opacity .25s;transform-origin:50% 40%}
+.rn-foco #trilho .tr-ic{width:clamp(50px,4.8vw,78px);height:clamp(50px,4.8vw,78px);scale:1}
+.rn-foco #trilho .tr-ic svg.tr-runa{width:62%;height:62%}
+.rn-foco #trilho .tr-rot{opacity:1;translate:0 0;background:none;padding:0;text-align:center;text-shadow:0 0 10px #000}
+.rn-foco #trilho .tr-lista:has(.tr-bt:is(:hover,:focus-visible)) .tr-bt:not(:hover,:focus-visible){opacity:.55}
+.rn-foco #trilho .tr-bt:is(:hover,:focus-visible){scale:1.42;color:#fff}
+.rn-foco #trilho .tr-drop{left:50%;top:calc(100% + 26px);translate:-50% 0;text-align:left}
+.rn-foco #trilho .tr-item:nth-last-child(-n+2) .tr-drop{left:auto;right:0;translate:none}
+.rn-foco #trilho .tr-item:nth-child(-n+2) .tr-drop{left:0;translate:none}
+}
+@media (prefers-reduced-motion:reduce){.rn-foco #trilho .tr-bt{transition:none}}
+
 </style>
 </head>
 <body>
@@ -10266,11 +10283,22 @@ var DZ=(function(){
       /* pedido de 12/12 (noite): as runas como seletor. Mouse em cima: a tela embaca e as runas ganham destaque com os nomes;
          clicar numa avanca; afastar o mouse devolve a tela como estava */
       (function(){var veu=document.createElement('i');veu.className='rn-veu';veu.setAttribute('aria-hidden','true');document.body.appendChild(veu);var sai=0,aberto=false;
-        function foco(liga,porque){clearTimeout(sai);if(liga===aberto)return;aberto=liga;raiz.classList.toggle('rn-foco',liga);
-          console.info('[runas] seletor '+(liga?'ABERTO: tela embacada, '+itens.length+' runas em destaque':'fechado ('+porque+')'))}
-        tr.addEventListener('mouseenter',function(){if(!raiz.classList.contains('rn-entrando'))foco(true)});
-        tr.addEventListener('mouseleave',function(){clearTimeout(sai);sai=setTimeout(function(){foco(false,'mouse afastou')},380)});
-        tr.addEventListener('click',function(e){if(e.target.closest('a,.tr-bt'))setTimeout(function(){if(!tr.querySelector('.tr-bt[aria-expanded="true"]'))foco(false,'runa escolhida')},60)});
+        /* o dono pediu na HORIZONTAL, nome embaixo, escala no mouse: a coluna abre numa fileira no meio da tela (cada runa voa ate' la') */
+        var entrou=false,armado=true,lista=$('.tr-lista',tr);
+        function caixas(){return itens.map(function(li){return $('.tr-ic',li).getBoundingClientRect()})}
+        function foco(liga,porque){clearTimeout(sai);sai=0;if(liga===aberto)return;if(tr.contains(document.activeElement))document.activeElement.blur(); /* sem isto a ultima runa clicada reabria grande */var de=caixas();aberto=liga;entrou=false;if(!liga)armado=false;raiz.classList.toggle('rn-foco',liga);var pa=caixas();
+          if(!CALMO)itens.forEach(function(li,i){if(!li.animate)return;var ic=$('.tr-ic',li),s=de[i].width/pa[i].width;
+            ic.animate([{transform:'translate('+(de[i].left+de[i].width/2-pa[i].left-pa[i].width/2)+'px,'+(de[i].top+de[i].height/2-pa[i].top-pa[i].height/2)+'px) scale('+s+')'},{transform:'none'}],{duration:420,delay:i*16,easing:'cubic-bezier(.3,.7,.2,1)',fill:'backwards'})});
+          if(liga)sai=setTimeout(function(){foco(false,'mouse nao foi ate\' as runas')},4000);
+          var l=lista.getBoundingClientRect();
+          console.info('[runas] seletor '+(liga?'ABERTO: tela embacada, '+itens.length+' runas na horizontal, de x='+Math.round(pa[0].left)+' a '+Math.round(pa[pa.length-1].right)+' de '+innerWidth+' px, desnivel '+Math.round(Math.abs(pa[0].top-pa[pa.length-1].top))+' px':'fechado ('+porque+'), runas de volta a\' coluna x='+Math.round(pa[0].left)))}
+        tr.addEventListener('mouseenter',function(){if(armado&&!raiz.classList.contains('rn-entrando'))foco(true)});
+        /* fecha quando o mouse sai da faixa das runas; so' rearma depois que ele deixa a coluna, para nao abrir de novo sozinho */
+        document.addEventListener('mousemove',function(e){if(!aberto){if(!armado&&e.clientX>90)armado=true;return}
+          var l=lista.getBoundingClientRect(),perto=(e.clientX>l.left-60&&e.clientX<l.right+60&&e.clientY>l.top-70&&e.clientY<l.bottom+70)||(e.target.closest&&e.target.closest('.tr-drop'));
+          if(perto){entrou=true;clearTimeout(sai);sai=0}else if(entrou&&!sai)sai=setTimeout(function(){foco(false,'mouse afastou')},650)},{passive:true});
+        tr.addEventListener('click',function(e){if(!aberto)return;if(!e.target.closest('.tr-bt,.tr-drop')){foco(false,'clique fora');return}
+          if(e.target.closest('a,.tr-bt'))setTimeout(function(){if(!tr.querySelector('.tr-bt[aria-expanded="true"]'))foco(false,'runa escolhida')},60)});
         document.addEventListener('keydown',function(e){if(e.key==='Escape'&&aberto)foco(false,'Esc')})})();
       setTimeout(function(){var s=slides[at].getBoundingClientRect(),r=tr.getBoundingClientRect(),ic=$('.tr-ic',tr).getBoundingClientRect();
         console.info('[runas] coluna propria: runas de x='+Math.round(ic.left)+' a '+Math.round(ic.right)+' px, o slide comeca em x='+Math.round(s.left)+' ('+(s.left>=ic.right?'sem sobreposicao':'SOBREPOE '+Math.round(ic.right-s.left)+' px')+')')},5200);
@@ -10398,17 +10426,20 @@ var DZ=(function(){
       function le(){try{return localStorage.getItem(CH)}catch(x){return null}}
       var fav=acha(le())||E.filter(function(e){return e.tipo!=='falas'&&toca(e)})[0]||E[0];at=fav;
       function para(){quer=false;au.pause()}
-      function faixa(){var l=livres(at);return F[l[k%l.length]]}
+      /* 12/12 noite: entre uma musica e outra entra UMA propaganda de voz sintetica (Ferramentas/narracao/propagandas_radio.py) */
+      var PR=J.propagandas||[],ad=null,pk=Math.floor(Math.random()*(PR.length||1));
+      function faixa(){var l=livres(at);return ad||F[l[k%l.length]]}
+      function segue(){if(!ad&&PR.length){ad=PR[pk++%PR.length]}else{ad=null;k++}musica()}
       function musica(){if(ligado())mudo.click();var f=faixa(),e=at;quer=true;
         if(!subiu){subiu=true;if(+volC.value<30)$('#rd-vol').value=volC.value=30;}
         au.volume=+$('#rd-vol').value/100;if(au.getAttribute('src')!==f.arquivo)au.src=f.arquivo;
-        au.play().then(function(){console.info('[radio] NO AR: estacao '+e.nome+(e===fav?' (favorita)':'')+', "'+f.titulo+'", volume '+Math.round(au.volume*100)+'%')},
-          function(x){if(x.name==='AbortError')return;quer=false;pintaRadio();console.error('[radio] "'+f.titulo+'" NAO tocou: '+x.message)});pintaRadio()}
-      function liga(e,topo){if(e!==at){k=0;au.pause()}at=e;
+        au.play().then(function(){console.info('[radio] NO AR: estacao '+e.nome+(e===fav?' (favorita)':'')+(f.falas?', PROPAGANDA':'')+', "'+f.titulo+'", volume '+Math.round(au.volume*100)+'%')},
+          function(x){if(x.name==='AbortError'||f!==faixa()||f.falas)return;quer=false;pintaRadio();console.error('[radio] "'+f.titulo+'" NAO tocou: '+x.message)});pintaRadio()}
+      function liga(e,topo){if(e!==at){k=0;ad=null;au.pause()}at=e;
         if(e.tipo==='falas'){para();if(!ligado()){radioTopo=true;DZ.radioTopo=true;mudo.click()}console.info('[radio] NO AR: estacao '+e.nome+' (falas e estatica)');pintaRadio()}else musica()}
       function desliga(){para();if(ligado())mudo.click();console.info('[radio] desligado: musica '+(au.paused?'parada':'AINDA TOCANDO')+', falas '+(ligado()?'AINDA LIGADAS':'mudas'));pintaRadio()}
-      au.addEventListener('ended',function(){k++;musica()});
-      au.addEventListener('error',function(){if(!quer)return;quer=false;console.error('[radio] arquivo da faixa falhou: '+au.getAttribute('src'));pintaRadio()});
+      au.addEventListener('ended',segue);
+      au.addEventListener('error',function(){if(!quer)return;if(ad){console.error('[radio] propaganda "'+ad.titulo+'" falhou: pulo para a musica');segue();return}quer=false;console.error('[radio] arquivo da faixa falhou: '+au.getAttribute('src'));pintaRadio()});
       /* o alto-falante do carro continua sendo das falas: ligado por la', a musica cede */
       new MutationObserver(function(){if(ligado()&&quer){para();at=E.filter(function(e){return e.tipo==='falas'})[0]||at;pintaRadio()}}).observe(mudo,{attributes:true,attributeFilter:['aria-pressed']});
       ul.className='rd-estacoes';ul.setAttribute('aria-label','Estações do rádio');
@@ -10424,13 +10455,13 @@ var DZ=(function(){
         volume:function(v){if(at.tipo==='falas')return false;volC.value=v;au.volume=v/100;return true},
         pinta:function(){var no=quer||ligado(),m=at.tipo!=='falas',mostra=no?at:fav;
           if($('#tp-est'))$('#tp-est').textContent=mostra.nome;if($('#rd-est'))$('#rd-est').textContent=at.nome;
-          if($('#mt-faixa'))$('#mt-faixa').textContent=quer?'ERDOP — '+faixa().titulo:visor;
+          if($('#mt-faixa'))$('#mt-faixa').textContent=quer?(ad?'PROPAGANDA — ':'ERDOP — ')+faixa().titulo:visor;
           var b=$('#tp-radio');b.setAttribute('aria-label','Rádio 66,6 FM, estação '+mostra.nome+(no?': no ar. Clique para desligar.':': desligado. Clique para ouvir a sua estação favorita.'));b.title=no?'Desligar o rádio':'Ouvir a estação favorita: '+fav.nome;
-          if(m&&$('#rd-quem')){$('#rd-quem').textContent='ERDOP';$('#rd-txt').textContent=faixa().titulo+' · estação '+at.nome}
+          if(m&&$('#rd-quem')){$('#rd-quem').textContent=ad?'PROPAGANDA':'ERDOP';$('#rd-txt').textContent=faixa().titulo+' · estação '+at.nome}
           $$('li',ul).forEach(function(li){var e=li.getAttribute('data-e'),s=li.querySelector('.re-fav');li.classList.toggle('no-ar',no&&e===at.id);li.classList.toggle('fav',e===fav.id);
             li.firstChild.setAttribute('aria-pressed',no&&e===at.id?'true':'false');
             if(s){s.setAttribute('aria-pressed',e===fav.id?'true':'false');s.setAttribute('aria-label',e===fav.id?'Estação favorita':'Tornar favorita')}})}};
-      pintaRadio();console.info('[radio] '+E.length+' estacoes, '+E.filter(toca).length+' no ar, '+Object.keys(F).filter(function(f){return F[f].liberada}).length+' de '+Object.keys(F).length+' musicas liberadas; favorita: '+fav.nome)}
+      pintaRadio();console.info('[radio] '+E.length+' estacoes, '+E.filter(toca).length+' no ar, '+Object.keys(F).filter(function(f){return F[f].liberada}).length+' de '+Object.keys(F).length+' musicas liberadas, '+PR.length+' propagandas entre elas; favorita: '+fav.nome)}
     var rt=$('#rd-tempo input');if(rt)rt.addEventListener('input',function(){delete anims.carro;P.carro=(+rt.value)/1000;pintarTempos();medirFluxos();ocioAte=agora()+12000});
 
     /* slide 2 · passe: a trilha única (prateada vira dourada) com o degrau em que o VIP se paga. Números de projeto.json. */
