@@ -1,0 +1,126 @@
+{
+ "_leia": "Colecao Vestir a Noite, 19/12. Desenho original gerado no Gemini; sem preco e sem raridade ate o dono decidir. Campo camada: 1 calca, 2 camisa, 3 casaco, 4 acessorio.",
+ "nome": "Vestir a Noite",
+ "pecas": [
+  {
+   "id": "atelie.gola_de_pele",
+   "nome": "Gola de Pele",
+   "categoria": "Sobretudo",
+   "camada": 3,
+   "texto": "Couro até o tornozelo, gola e punhos de pelo.",
+   "modelagem": "couro com rugosidade alta; pelo em Groom curto na gola e nos punhos",
+   "imagem": "img/moda/atelie_gola_de_pele.webp",
+   "estado": "em desenho"
+  },
+  {
+   "id": "atelie.vigilia",
+   "nome": "Vigília",
+   "categoria": "Sobretudo",
+   "camada": 3,
+   "texto": "Lã pesada e um cachecol ameixa que corre com você.",
+   "modelagem": "lã em dobra larga; cachecol solto, preso só na nuca",
+   "imagem": "img/moda/atelie_vigilia.webp",
+   "estado": "em desenho"
+  },
+  {
+   "id": "atelie.corselete",
+   "nome": "Corselete de Poeta",
+   "categoria": "Conjunto",
+   "camada": 2,
+   "texto": "Camisa marfim de manga cheia sob couro com barbatana.",
+   "modelagem": "corselete rígido preso ao tronco; manga e babado soltos",
+   "imagem": "img/moda/atelie_corselete.webp",
+   "estado": "em desenho"
+  },
+  {
+   "id": "atelie.arreio",
+   "nome": "Camisa de Arreio",
+   "categoria": "Camisa",
+   "camada": 2,
+   "texto": "Arnês de couro, ligas no braço, cinto na cintura.",
+   "modelagem": "correias com malha rígida e fivela de metal",
+   "imagem": "img/moda/atelie_arreio.webp",
+   "estado": "em desenho"
+  },
+  {
+   "id": "atelie.jaqueta_curta",
+   "nome": "Jaqueta Curta",
+   "categoria": "Jaqueta",
+   "camada": 3,
+   "texto": "Couro de motoqueiro sobre tela vinho.",
+   "modelagem": "couro rígido; zíper como malha; tela com opacidade",
+   "imagem": "img/moda/atelie_jaqueta_curta.webp",
+   "estado": "em desenho"
+  },
+  {
+   "id": "atelie.espinho",
+   "nome": "Camisa Espinho",
+   "categoria": "Camisa",
+   "camada": 2,
+   "texto": "Espinhos e morcegos bordados a prata nos ombros.",
+   "modelagem": "bordado em normal e mapa de metal",
+   "imagem": "img/moda/atelie_espinho.webp",
+   "estado": "em desenho"
+  },
+  {
+   "id": "atelie.saia_de_ronda",
+   "nome": "Saia de Ronda",
+   "categoria": "Saia",
+   "camada": 1,
+   "texto": "Pregas, correias e bolsos de quem caça a pé.",
+   "modelagem": "presa no cós, solta abaixo; colisão com as pernas",
+   "imagem": "img/moda/atelie_saia_de_ronda.webp",
+   "estado": "em desenho"
+  },
+  {
+   "id": "atelie.cos_alto",
+   "nome": "Cós Alto",
+   "categoria": "Calça",
+   "camada": 1,
+   "texto": "Perna larga e cintura amarrada como corselete.",
+   "modelagem": "presa na cintura; perna larga com dobra",
+   "imagem": "img/moda/atelie_cos_alto.webp",
+   "estado": "em desenho"
+  },
+  {
+   "id": "atelie.salto_de_osso",
+   "nome": "Salto de Osso",
+   "categoria": "Botas",
+   "camada": 1,
+   "texto": "Plataforma de couro com salto torneado em prata.",
+   "modelagem": "malha rígida; altura do salto muda o pouso do pé",
+   "imagem": "img/moda/atelie_salto_de_osso.webp",
+   "estado": "em desenho"
+  },
+  {
+   "id": "atelie.navalha",
+   "nome": "Correntes de Navalha",
+   "categoria": "Joia",
+   "camada": 4,
+   "texto": "Três voltas de prata, uma navalha, um morcego e uma gota.",
+   "modelagem": "correntes com corpo simples de poucos ossos",
+   "imagem": "img/moda/atelie_navalha.webp",
+   "estado": "em desenho"
+  },
+  {
+   "id": "atelie.lente_rubra",
+   "nome": "Lente Rubra",
+   "categoria": "Óculos",
+   "camada": 4,
+   "texto": "Aro redondo e corrente fina.",
+   "modelagem": "vidro com cor e reflexo; corrente leve",
+   "imagem": "img/moda/atelie_lente_rubra.webp",
+   "estado": "em desenho"
+  },
+  {
+   "id": "atelie.aba_larga",
+   "nome": "Aba Larga",
+   "categoria": "Chapéu",
+   "camada": 4,
+   "texto": "Feltro preto com corrente de prata.",
+   "modelagem": "cabelo com touca por baixo da copa",
+   "imagem": "img/moda/atelie_aba_larga.webp",
+   "estado": "em desenho"
+  }
+ ]
+}
