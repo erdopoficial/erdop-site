@@ -3326,12 +3326,12 @@ html.x-pulso .tp-cta{animation:dz-pulso-f 1.3s ease-out}
 .dz-on #dz-s-praga .abertura .role{display:none}
 .dz-on #dz-s-praga #cidade{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:1;padding:0;overflow:hidden}
 .dz-on #dz-s-praga #sala{height:100%}
-.dz-on #dz-s-praga:not(.pg-explora) #sala{background:transparent}
+.dz-on #dz-s-praga #sala{background:transparent}
 .dz-on #dz-s-praga:not(.pg-explora) #cidade{pointer-events:none}
 .dz-on #dz-s-praga:not(.pg-explora) #gl-maquete{pointer-events:auto}
 .dz-on #dz-s-praga .sala-palco{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;height:auto;background:transparent}
-.dz-on #dz-s-praga:not(.pg-explora) .sala-palco .mesa{background:transparent;translate:16% 2%}
-.dz-on #dz-s-praga:not(.pg-explora) :is(.obra-txt,.sala-cab,.vistas,.locais,.sala-lado,.quadro-props,.gira,#mesa-dica,.jornal-mini,.objs){opacity:0 !important;pointer-events:none !important;visibility:hidden}
+.dz-on #dz-s-praga .sala-palco .mesa{background:transparent;translate:16% 2%}
+.dz-on #dz-s-praga :is(.obra-txt,.sala-cab,.vistas,.locais,.sala-lado,.quadro-props,.gira,#mesa-dica,.jornal-mini,.objs){opacity:0 !important;pointer-events:none !important;visibility:hidden}
 .dz-on #dz-s-praga.pg-explora .abertura :is(.copy,.cine-caixa,.veu){opacity:0;pointer-events:none;visibility:hidden}
 .dz-on #dz-s-praga.pg-explora .abertura .copy :is(a,button){pointer-events:none}
 .pg-ctrl{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:5;pointer-events:none}
@@ -3658,7 +3658,7 @@ html.x-pulso .dz-slide::before,html.x-pulso .dz-slide::after{animation:dz-pulso-
 .lr-menu .botao{background:linear-gradient(180deg,#c81e24,#8f1016);border-color:var(--vivo);color:#fff}
 
 /* slide 1 · Praga: o brilho vermelho em volta da maquete e o texto legível à esquerda */
-.dz-on #dz-s-praga:not(.pg-explora) .sala-palco::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,9,11,.94) 0,rgba(9,9,11,.72) 26%,rgba(9,9,11,0) 50%),radial-gradient(ellipse 46% 40% at 66% 58%,rgba(239,68,68,.16),transparent 70%),linear-gradient(0deg,var(--preto),transparent 26%),linear-gradient(180deg,rgba(9,9,11,.9),transparent 30%)}
+.dz-on #dz-s-praga .sala-palco::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,9,11,.94) 0,rgba(9,9,11,.72) 26%,rgba(9,9,11,0) 50%),radial-gradient(ellipse 46% 40% at 66% 58%,rgba(239,68,68,.16),transparent 70%),linear-gradient(0deg,var(--preto),transparent 26%),linear-gradient(180deg,rgba(9,9,11,.9),transparent 30%)}
 .dz-on #dz-s-praga .abertura h1{text-shadow:0 2px 30px rgba(0,0,0,.95)}
 .dz-on #dz-s-praga .abertura .mono{color:var(--texto)}
 
@@ -3688,8 +3688,8 @@ html.x-pulso .dz-slide::before,html.x-pulso .dz-slide::after{animation:dz-pulso-
 .tp-cta{clip-path:none;border-radius:4px;box-shadow:0 0 0 1px var(--vivo),0 0 18px rgba(239,68,68,.45)}
 
 /* slide 1: a maquete solta sobre a noite de Praga, com o céu e os morcegos do site atrás */
-.dz-on #dz-s-praga:not(.pg-explora) .sala-palco::after{background:linear-gradient(90deg,rgba(9,9,11,.82) 0,rgba(9,9,11,.5) 24%,rgba(9,9,11,0) 46%),linear-gradient(0deg,var(--preto),transparent 22%)}
-.dz-on #dz-s-praga:not(.pg-explora) .sala-palco .mesa{translate:17% 6%;filter:drop-shadow(0 30px 60px rgba(239,68,68,.28)) saturate(1.08)}
+.dz-on #dz-s-praga .sala-palco::after{background:linear-gradient(90deg,rgba(9,9,11,.82) 0,rgba(9,9,11,.5) 24%,rgba(9,9,11,0) 46%),linear-gradient(0deg,var(--preto),transparent 22%)}
+.dz-on #dz-s-praga .sala-palco .mesa{translate:17% 6%;filter:drop-shadow(0 30px 60px rgba(239,68,68,.28)) saturate(1.08)}
 .dz-on #dz-s-praga .abertura .veu{opacity:.55}
 .dz-on #dz-s-praga .abertura .logo{width:min(330px,26vw)}
 .dz-on #dz-s-praga .abertura .rot{margin-bottom:10px}
@@ -3723,12 +3723,12 @@ html.x-pulso .dz-slide::before,html.x-pulso .dz-slide::after{animation:dz-pulso-
 .pt-vip:hover{background:linear-gradient(180deg,#f6dd8a,#c39a33);color:#000}
 .dz-on #dz-s-passe .ps-faixa{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"oque tudo" "linha linha";padding:14px 20px;margin-top:18px;max-width:900px}
 .dz-on #dz-s-passe .ps-faixa .ps-o,.dz-on #dz-s-passe .ps-faixa .ps-rec{display:none}
-.dz-on #dz-s-praga:not(.pg-explora) .sala-palco::before{display:none}
-.dz-on #dz-s-praga:not(.pg-explora) .sala-palco::after{background:linear-gradient(90deg,rgba(9,9,11,.7) 0,rgba(9,9,11,.35) 26%,rgba(9,9,11,0) 44%),linear-gradient(0deg,var(--preto),transparent 18%)}
+.dz-on #dz-s-praga .sala-palco::before{display:none}
+.dz-on #dz-s-praga .sala-palco::after{background:linear-gradient(90deg,rgba(9,9,11,.7) 0,rgba(9,9,11,.35) 26%,rgba(9,9,11,0) 44%),linear-gradient(0deg,var(--preto),transparent 18%)}
 .dz-on #dz-s-praga .abertura .veu{opacity:0}
 
 /* o céu do site (lua, morcegos, silhueta) aparece atrás da maquete no herói */
-.dz-on #dz-s-praga:not(.pg-explora) :is(#sala,.sala-palco,.mesa){background:none !important}
+.dz-on #dz-s-praga :is(#sala,.sala-palco,.mesa){background:none !important}
 /* passe: as peças em 3D */
 .pt-3d{grid-column:1/-1;display:flex;justify-content:center;gap:14px;list-style:none;margin:16px 0 0;padding:0;flex-wrap:wrap}
 .pt-3d:empty{display:none}
@@ -3834,9 +3834,9 @@ html.x-pulso .dz-slide::before,html.x-pulso .dz-slide::after{animation:dz-pulso-
 
 /* ---- v5 · referencia 1: fundo infinito. Foto real no horizonte, linha vermelha do gas, nevoa densa; sem mesa ---- */
 .pg-horiz{display:none}
-.dz-on #dz-s-praga:not(.pg-explora) .pg-horiz{display:block;position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.dz-on #dz-s-praga:not(.pg-explora) .sala-palco .mesa{z-index:1}
-.dz-on #dz-s-praga:not(.pg-explora) :is(.obj3d,.sala-ui .obj3d){display:none !important}
+.dz-on #dz-s-praga .pg-horiz{display:block;position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.dz-on #dz-s-praga .sala-palco .mesa{z-index:1}
+.dz-on #dz-s-praga :is(.obj3d,.sala-ui .obj3d){display:none !important}
 .pg-foto{position:absolute;left:0;right:0;top:30%;height:36%;background:url(img/praga/ponte_carlos.jpg) 50% 78%/cover;filter:brightness(.5) saturate(.55) contrast(1.15) hue-rotate(-18deg);
   -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.5) 34%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 34%,#000 100%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.5) 34%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 34%,#000 100%);mask-composite:intersect;opacity:.85}
@@ -3860,7 +3860,7 @@ html.x-pulso .dz-slide::before,html.x-pulso .dz-slide::after{animation:dz-pulso-
 .pg-gas{top:46.2%}
 .pg-nevoa{top:34%;height:30%}
 .pg-nevoa.b{top:47%;height:56%}
-.dz-on #dz-s-praga:not(.pg-explora) .mesa-foto{display:none}
+.dz-on #dz-s-praga .mesa-foto{display:none}
 
 /* ---- v5 · referencias 2 e 6: moldura gotica (ponteiras com volutas, fio duplo) e botao dourado que acende ---- */
 .dz-moldura{padding:11px 34px;border-block:0;background:
@@ -5101,7 +5101,7 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 @media (prefers-reduced-motion:reduce){.rc-nuv{animation:none}}
 
 /* ---------- 1 · home: interior da catedral, a cidade e' projecao sobre a mesa ---------- */
-.dz-on #dz-s-praga:not(.pg-explora) .pg-horiz :is(.pg-foto,.pg-nevoa,.pg-gas){display:none}
+.dz-on #dz-s-praga .pg-horiz :is(.pg-foto,.pg-nevoa,.pg-gas){display:none}
 .hm-placa{position:absolute}
 .hm-placa>img{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;display:block}
 .hm-jan{position:absolute;overflow:hidden;mix-blend-mode:color-dodge;opacity:.62}
@@ -5112,8 +5112,8 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 @keyframes hm-vela{0%,100%{opacity:.75}18%{opacity:1}31%{opacity:.6}52%{opacity:.95}74%{opacity:.68}}
 .hm-feixes{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;mix-blend-mode:screen;animation:hm-feixe 4.6s ease-in-out infinite}
 @keyframes hm-feixe{0%,100%{opacity:.8}48%{opacity:.5}52%{opacity:.95}}
-.dz-on #dz-s-praga:not(.pg-explora) .sala-palco .mesa{filter:drop-shadow(0 0 14px rgba(70,225,255,.38)) !important;translate:16.6% 5%;scale:.9;transform-origin:50% 58%}
-.dz-on #dz-s-praga:not(.pg-explora) .sala-palco::after{background:linear-gradient(90deg,rgba(5,6,9,.82) 0,rgba(5,6,9,.5) 24%,rgba(5,6,9,0) 42%),linear-gradient(0deg,var(--preto),transparent 14%) !important}
+.dz-on #dz-s-praga .sala-palco .mesa{filter:drop-shadow(0 0 14px rgba(70,225,255,.38)) !important;translate:16.6% 5%;scale:.9;transform-origin:50% 58%}
+.dz-on #dz-s-praga .sala-palco::after{background:linear-gradient(90deg,rgba(5,6,9,.82) 0,rgba(5,6,9,.5) 24%,rgba(5,6,9,0) 42%),linear-gradient(0deg,var(--preto),transparent 14%) !important}
 /* o controlador e' o painel fisico da mesa: o botao giratorio gira a cidade, o radar inclina, a regua aproxima */
 .dz-on #dz-s-praga:not(.pg-explora) .pg-orbita{display:block;right:auto;bottom:auto;padding:0;gap:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
 .dz-on #dz-s-praga:not(.pg-explora) .pg-orbita button{position:absolute;display:grid;place-items:center;height:auto;min-height:0;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;font-size:clamp(9px,.75vw,14px);color:#9ff3ff;opacity:.78;text-shadow:0 0 8px #28d7ff;transition:opacity .2s,background .2s}
@@ -5790,6 +5790,401 @@ h1.nf-tit{margin:0;max-width:13ch;text-wrap:balance}
 @media (min-width:761px) and (max-width:1060px){.dz-off .ps-trilha{grid-template-columns:minmax(0,1fr)!important;justify-items:stretch}.dz-off .ps-trilha>*{grid-column:1!important}.dz-off .ps-trilha>:is(.pt-vip,.pt-comprar){justify-self:center}.dz-off .ps-trilha .pt-casas{flex-wrap:wrap;justify-content:center}}
 @media (pointer:coarse){.sq-enviar{min-height:44px}}
 
+/* ---------- 19/12 · home em dois sliders, interiores, sala, personagens, passe, loja unica, celular ---------- */
+/* interiores: por cima da pagina, atras de duas portas */
+.dz-dobra.dz-int{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:71;height:auto;overflow:hidden auto;overscroll-behavior:contain;background:#070508;animation:none;scrollbar-color:#6d1219 #0b080a}
+.dz-dobra.dz-int.dz-fora{display:block;height:auto;overflow:hidden;visibility:hidden;pointer-events:none}
+.dz-int>.dz-dobra-cab{top:0;padding:10px clamp(16px,3vw,48px);background:rgba(12,7,9,.94);z-index:60}
+.dz-int .dz-fecha i{font-style:normal;margin-left:6px}
+html.com-int{overflow:hidden}
+html.com-int .trilho,html.com-int .atd-fixa,html.com-int .dz-seta,html.com-int .topo{visibility:hidden}
+.dz-int .env{width:min(1500px,calc(100% - clamp(32px,8vw,160px)));margin-inline:auto}
+.int-portas{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:79;pointer-events:none;visibility:hidden}
+.int-portas i{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(90deg,#060405,#1b1114 30%,#0d090b 62%,#24161a);transition:transform .42s cubic-bezier(.6,0,.3,1)}
+.int-portas i::before{content:"";position:absolute;top:5%;right:9%;bottom:5%;left:9%;inset:5% 9%;border:1px solid rgba(200,60,66,.35);border-radius:50% 50% 0 0/22% 22% 0 0;box-shadow:inset 0 0 0 9px #0a0708,inset 0 0 0 10px rgba(200,60,66,.2),inset 0 0 90px #000}
+.int-portas i:first-child{left:0;transform:translateX(-101%);border-right:2px solid #7c1a20;box-shadow:8px 0 50px rgba(220,30,40,.5)}
+.int-portas i:last-child{right:0;transform:translateX(101%) ;border-left:2px solid #7c1a20;box-shadow:-8px 0 50px rgba(220,30,40,.5)}
+.int-portas.fecha,.int-portas.abre{visibility:visible}
+.int-portas.fecha{pointer-events:auto}
+.int-portas.fecha i{transform:none}
+.int-portas.abre i{transition-duration:.72s}
+
+/* imagem cheia com pontos em cima: a moldura cobre o quadro sem soltar os pontos da foto */
+.sl,.pe{position:relative;width:100%;height:100%;min-height:0;overflow:hidden;background:#060507}
+.sl,.lj-jogo{container-type:size}
+.sl-cena,.lj-arara{position:absolute;left:50%;top:50%;width:max(100cqw,177.8cqh);aspect-ratio:16/9;translate:-50% -50%}
+.sl-foto,.lj-arara>img{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.sl-foto{filter:brightness(.82)}
+.sl-luz{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;pointer-events:none;background:radial-gradient(circle 22vmax at var(--mx,50%) var(--my,50%),rgba(255,214,160,.2),transparent 70%);mix-blend-mode:screen}
+.sl-po{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,3,5,.72),transparent 26%,transparent 72%,rgba(4,3,5,.8))}
+.sl-pts button,.lj-arara button{position:absolute;padding:0;border:0;background:none;cursor:var(--cur-at,pointer);color:#fff}
+.sl-pts button::before,.lj-arara button::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;border-radius:46%;background:radial-gradient(ellipse,rgba(255,226,180,.36),rgba(255,120,90,.12) 46%,transparent 70%);opacity:0;transition:opacity .25s;mix-blend-mode:screen}
+.sl-pts button:is(:hover,:focus-visible)::before,.lj-arara button:is(:hover,:focus-visible,.on)::before{opacity:1}
+.sl-pts button::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-7px;border-radius:50%;background:#ff3340;box-shadow:0 0 0 4px rgba(255,60,70,.25),0 0 18px #ff2b36;animation:sl-bate 2.6s ease-in-out infinite}
+@keyframes sl-bate{50%{box-shadow:0 0 0 11px rgba(255,60,70,0),0 0 18px #ff2b36}}
+.sl-pts span,.lj-arara button span{position:absolute;left:50%;bottom:100%;translate:-50% 8px;padding:7px 12px;background:rgba(8,5,7,.94);border:1px solid #a6242c;font:600 14px/1.15 var(--titulo);letter-spacing:.03em;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none;z-index:2}
+.sl-pts button:is(:hover,:focus-visible) span,.lj-arara button:is(:hover,:focus-visible) span{opacity:1;translate:-50% -6px}
+.sl-cab{position:absolute;z-index:3;left:50%;top:clamp(74px,11vh,120px);translate:-50% 0;width:min(760px,calc(100% - 40px));text-align:center;pointer-events:none;text-shadow:0 2px 16px #000}
+.sl-cab h2{margin:4px 0}.sl-cab p{margin:0;color:#ddd6c9}
+.holo .sl-cab{opacity:0}
+.sl-holo{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:5;display:grid;grid-template-columns:1.1fr .9fr;gap:3vw;align-items:center;padding:clamp(70px,10vh,110px) clamp(60px,12vw,220px) clamp(60px,9vh,100px);background:radial-gradient(ellipse at 34% 60%,rgba(10,60,74,.62),rgba(3,6,9,.93) 62%);animation:sh-vem .45s}
+.sl-holo[hidden]{display:none}
+@keyframes sh-vem{from{opacity:0}}
+.sh-palco{position:relative;height:100%;min-height:0}
+.sh-palco canvas{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;z-index:1;cursor:grab;touch-action:pan-y}
+.sh-feixe{position:absolute;left:50%;bottom:7%;width:min(58%,420px);height:84%;translate:-50% 0;background:linear-gradient(0deg,rgba(90,235,255,.34),rgba(90,235,255,.04) 80%,transparent);clip-path:polygon(28% 100%,72% 100%,100% 0,0 0)}
+.sh-base{position:absolute;left:50%;bottom:3%;width:min(46%,330px);aspect-ratio:5/1;translate:-50% 0;border-radius:50%;border:2px solid #7ff0ff;background:radial-gradient(ellipse,rgba(130,245,255,.55),rgba(20,90,110,.25) 60%,transparent);box-shadow:0 0 34px rgba(90,235,255,.7)}
+.carrega::after{content:"Montando o holograma";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;display:grid;place-items:center;color:#a8f4ff;font:500 14px/1 var(--mono)}
+.sh-txt h3{margin:6px 0 12px;font:600 clamp(26px,2.8vw,46px)/1.05 var(--titulo)}
+.sh-txt .mono{color:#8fe9f8;margin:0}
+.sh-fala{max-height:42vh;overflow:auto;scrollbar-width:thin;padding-right:10px}
+.sh-fala p{margin:0 0 14px;font-size:clamp(15px,1.1vw,19px);line-height:1.55;color:#b9b3a8;transition:color .3s}
+.sh-fala p.on{color:#fff}
+.sh-fala small{display:block;margin-bottom:2px;font:500 12px/1.2 var(--mono);color:#62b9c8}.sh-fala .jogo small{color:#ff8a8f}
+.sh-prog{height:3px;margin:12px 0 16px;background:rgba(140,230,245,.2)}.sh-prog i{display:block;height:100%;width:0;background:#8ff2ff}
+.sh-ctl{display:flex;gap:10px}
+.sl-holo>.m-x{position:absolute;right:clamp(60px,8vw,130px);top:clamp(70px,10vh,110px);z-index:3}
+
+/* personagens */
+.pe{--c:#b91c1c}
+.pe-fundo{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;overflow:hidden}
+.pe-fundo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:blur(34px) brightness(.34) saturate(1.2);scale:1.15}
+.pe-fundo::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:radial-gradient(ellipse at 42% 46%,transparent,rgba(5,4,6,.86) 74%),linear-gradient(0deg,#060507,transparent 30%)}
+.pe>#elenco{display:none}
+.pe-cab{position:absolute;z-index:4;left:0;right:0;top:clamp(70px,9.6vh,108px);display:flex;flex-wrap:wrap;justify-content:center;align-items:end;gap:6px 34px;pointer-events:none}
+.pe-cab .rot{display:none}.pe-cab h2{margin:0}
+.pe-abas,.lj-modos{display:flex;pointer-events:auto;border:1px solid rgba(220,210,196,.28);background:rgba(8,6,8,.72)}
+.pe-abas button,.lj-modos button{padding:9px 18px;border:0;background:none;color:#cfc8bc;font:600 15px/1 var(--titulo);letter-spacing:.03em;cursor:var(--cur-at,pointer)}
+.pe-abas button[aria-pressed=true],.lj-modos button[aria-pressed=true]{background:#a3151e;color:#fff}
+.pe-palco{position:absolute;top:clamp(128px,18vh,190px);right:clamp(80px,8vw,190px);bottom:clamp(118px,17vh,170px);left:clamp(80px,8vw,190px);inset:clamp(128px,18vh,190px) clamp(80px,8vw,190px) clamp(118px,17vh,170px);display:grid;grid-template-columns:.62fr 1.1fr .62fr 1.35fr;gap:clamp(12px,1.6vw,34px);align-items:center}
+.pe-palco>*{min-width:0;min-height:0}
+.pe-f,.pe-l{height:100%;margin:0;padding:0;border:0;background:none}
+.pe-f{position:relative;z-index:2;animation:pe-vem .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes pe-vem{from{opacity:0;transform:scale(.93)}}
+.pe-f img,.pe-l img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:3px}
+.pe-f img{box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 70%,#fff 10%),0 20px 80px color-mix(in srgb,var(--c) 45%,transparent)}
+.pe-l{height:76%;cursor:var(--cur-at,pointer);opacity:.5;filter:saturate(.35) brightness(.7);transition:.3s}
+.pe-l.e{-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000)}
+.pe-l.d{-webkit-mask-image:linear-gradient(270deg,transparent,#000);mask-image:linear-gradient(270deg,transparent,#000)}
+.pe-l:is(:hover,:focus-visible){opacity:.95;filter:none}
+.pe-txt{animation:pe-tx .5s}
+@keyframes pe-tx{from{opacity:0;translate:24px 0}}
+.pe-txt .mono{margin:0;color:color-mix(in srgb,var(--c) 45%,#fff)}
+.pe-txt h3{margin:6px 0 2px;font:600 clamp(30px,3.1vw,56px)/1 var(--titulo)}
+.pe-txt h4{margin:0 0 14px;font:500 clamp(15px,1.15vw,20px)/1.3 var(--titulo);color:#d8d0c3}
+.pe-txt blockquote{margin:0 0 14px;padding:0;border:0;font:italic 400 clamp(17px,1.4vw,24px)/1.35 var(--corpo,Georgia);color:#fff}
+.pe-txt p{margin:0 0 12px;line-height:1.5;color:#c9c2b6;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.pe-txt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 16px;font-size:15px}.pe-txt dt{color:#9c958a}.pe-txt dd{margin:0;color:#fff}
+.pe-bt{display:flex;flex-wrap:wrap;gap:10px}
+.pe-fila{position:absolute;z-index:4;left:0;right:0;bottom:clamp(48px,6.4vh,70px);display:flex;justify-content:center;gap:10px}
+.pe-fila button{width:clamp(54px,4.6vw,78px);padding:0;border:0;background:none;color:#bdb6aa;font:500 12px/1.2 var(--titulo);cursor:var(--cur-at,pointer)}
+.pe-fila img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 12%;filter:grayscale(.8) brightness(.7);margin-bottom:4px;transition:.2s}
+.pe-fila button:is(:hover,:focus-visible,[aria-pressed=true]) img{filter:none;box-shadow:0 0 0 2px var(--c),0 0 18px var(--c)}
+.pe-fila button[aria-pressed=true]{color:#fff}
+
+/* ranking com a sala do trono atras */
+.pt-fundo{position:absolute;top:0;right:0;bottom:0;left:0;inset:0}.pt-fundo img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.pt-fundo::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:linear-gradient(90deg,rgba(5,4,6,.8),rgba(5,4,6,.35) 50%,rgba(5,4,6,.8))}
+.dz-on #dz-s-patente>section{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;overflow:auto;background:none;padding-block:clamp(84px,12vh,124px) 64px;scrollbar-width:thin}
+
+/* mapa de Praga: a projecao continua na mesa da catedral; as camadas abrem no lado do texto */
+.pg-info{display:none}
+.dz-on .pg-explora .pg-info{display:block;position:absolute;z-index:14;left:clamp(74px,6vw,130px);top:clamp(84px,11.5vh,120px);bottom:clamp(90px,12.5vh,128px);width:clamp(300px,25vw,430px);overflow:auto;background:rgba(9,7,9,.9);border-width:16px;scrollbar-width:thin;animation:pe-tx .4s}
+.pg-info>*{display:none!important}
+[data-camada="cidade"] .pg-info>.pg-lug,[data-camada="subsolo"] .pg-info>:has(#sub-jogo),[data-camada="torres"] .pg-info>.telhados,[data-camada="torres"] .pg-info>:has(.telhados){display:block!important}
+[data-camada="subsolo"] .pg-info .telhados,[data-camada="torres"] .pg-info #subsolo{display:none!important}
+.pg-info .env{width:auto!important;margin:0!important;padding:0!important}
+.pg-info>* :is(section,div,ul,figure){position:static!important;display:block!important;width:auto!important;max-width:100%!important;height:auto!important;min-height:0!important;margin-inline:0!important;padding-inline:0!important;columns:auto!important}
+.pg-info #subsolo,.pg-info .telhados{padding-block:0!important;margin-block:0!important;border:0!important}
+.pg-info :is(h2,h3){margin:0 0 10px!important;font-size:26px!important;line-height:1.1!important}.pg-info h2::after{display:none!important}
+.pg-info :is(li,p){font-size:15px!important;line-height:1.5!important}
+.pg-info img{width:100%;height:auto}
+.pg-info .locais{opacity:1!important;pointer-events:auto!important;visibility:visible!important;margin:12px 0 0!important;list-style:none;translate:none!important;transform:none!important}
+.pg-info .locais li{display:block;margin:0}
+.pg-info .locais button{display:block;width:100%;padding:11px 4px;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:none;color:#eee6d9;font:500 17px/1.2 var(--titulo);letter-spacing:.02em;text-align:left;text-transform:none;cursor:var(--cur-at,pointer)}
+.pg-info .locais button:is(:hover,:focus-visible,[aria-pressed=true]){color:#ff737a;background:rgba(255,50,60,.1)}
+.dz-on #dz-s-praga.pg-explora :is(.pg-tempo,#pg-tempo){display:none}
+
+/* triade: imagens no lugar dos vetores */
+.sg-foto{overflow:hidden}
+.sg-im{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover;transition:scale .6s}
+.tri-box:hover .sg-im{scale:1.05}
+.sg #tri-inq-img.sg-foto{display:block!important;position:relative;padding:0!important}
+.sg #tri-abrir.sg-foto :is(.sg-ecg,.sg-frasco,.tri-veias,.tri-coracao){display:none}
+.sg #tri-abrir.sg-foto .sg-im{object-position:50% 40%}
+.sg-vid{position:absolute;top:auto;right:4%;bottom:5%;left:4%;inset:auto 4% 5%;display:flex;justify-content:space-between;gap:8px;z-index:2}
+.sg-vid>span{display:grid;justify-items:center;flex:1}
+.sg-vid img{height:clamp(64px,11vh,118px);width:100%;object-fit:contain;mix-blend-mode:screen}
+.sg-vid em{font:600 13px/1.2 var(--titulo);font-style:normal;color:#f2e9dc;text-shadow:0 1px 5px #000}
+.sg .tri-cel.sg-foto>*:not(.sg-im){display:none}
+.sg .tri-cel.sg-foto{background:#000}
+
+/* dossie */
+.ds-foto{position:relative;height:calc(100vh - 54px);height:calc(100dvh - 54px);min-height:460px;overflow:hidden;background:#05070a}
+.ds-foto>img{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:brightness(.5) saturate(.7)}
+.ds-foto::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;pointer-events:none;background:radial-gradient(ellipse 15% 56% at var(--gx,24%) 56%,rgba(255,235,210,.26),transparent 72%);mix-blend-mode:color-dodge;transition:background .3s}
+.ds-foto>header{position:absolute;left:0;right:0;top:26px;text-align:center;z-index:2;text-shadow:0 2px 14px #000}.ds-foto header p{margin:0;color:#ff8a8f}.ds-foto header h2{margin:4px 0}
+.ds-pts{position:absolute;top:18%;right:0;bottom:4%;left:0;inset:18% 0 4%;z-index:2}
+.ds-pts button{position:absolute;top:0;bottom:0;width:15%;translate:-50% 0;border:0;background:none;color:#fff;cursor:var(--cur-at,pointer)}
+.ds-pts i{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;border:1px solid transparent;transition:.25s}
+.ds-pts button:is([aria-pressed=true],:focus-visible) i{border-color:rgba(255,70,80,.65);box-shadow:inset 0 0 60px rgba(255,40,50,.16)}
+.ds-pts span{position:absolute;left:50%;top:-12px;translate:-50% -100%;font:600 clamp(14px,1.2vw,20px)/1 var(--titulo);letter-spacing:.04em;text-shadow:0 1px 8px #000;opacity:.75}
+.ds-pts [aria-pressed=true] span{color:#ff6a72;opacity:1}
+.ds-ficha{position:absolute!important;z-index:3;right:2.5%;bottom:5%;width:min(340px,26vw);background:rgba(9,7,9,.92)}
+.ds-ficha h3{margin:4px 0 8px;font:600 30px/1 var(--titulo)}.ds-ficha p{margin:0 0 10px;line-height:1.5}.ds-ficha .mono{color:#a59d91;margin:0}
+.ds-ficha ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}.ds-ficha li{display:flex;align-items:center;gap:12px;font-size:14px}.ds-ficha li img{width:92px;height:38px;object-fit:contain;filter:invert(1) brightness(1.4)}
+.vem{animation:pe-tx .4s}
+
+/* mural e mapa tatico */
+#int-mural{display:flex;flex-direction:column}
+.im-cx{position:relative}
+#int-mural .im-cx{flex:1;min-height:0}
+#int-mural .dt{display:flex!important;flex-direction:column;position:absolute;top:18px;right:clamp(18px,3vw,54px);bottom:22px;left:clamp(18px,3vw,54px);inset:18px clamp(18px,3vw,54px) 22px;padding:14px;background:#17100b;box-shadow:0 0 0 10px #120b07,0 0 0 11px rgba(236,230,218,.14),0 40px 110px rgba(0,0,0,.9);overflow:visible}
+.lg-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding:26px clamp(18px,4vw,70px) 60px}
+.lg-c{display:flex;flex-direction:column;gap:5px;padding:0 0 14px;border:0;border-bottom:1px solid #4a1a1e;background:none;color:var(--osso);text-align:left;cursor:var(--cur-at,pointer)}
+.lg-c img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:saturate(.55) brightness(.85);transition:.3s}
+.lg-c:is(:hover,:focus-visible) img{filter:none;box-shadow:0 0 0 2px #d3222c}
+.lg-c b{margin-top:6px;font:600 20px/1.1 var(--titulo)}.lg-c span{line-height:1.45;color:#cfc8bc}.lg-c em{font-size:14px;line-height:1.4;color:#ff9da1;font-style:normal}.lg-c small{margin-top:auto;font-size:11px;color:#8d867b}
+
+/* passe: a trilha inteira */
+.tp{display:flex;flex-direction:column;gap:6px;min-width:0;width:100%}
+.tp header{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.tp header p{margin:0;font-size:12px;color:#d5cdbf}.tp header p i{display:inline-block;width:10px;height:10px;margin:0 4px 0 12px}.tp .p{background:#b9c0c9}.tp .o{background:#d8ad45}
+.tp header button{min-width:38px;height:32px;padding:0 9px;border:1px solid rgba(220,210,196,.3);background:rgba(9,7,9,.75);color:#fff;font:600 15px/1 var(--titulo);cursor:var(--cur-at,pointer)}
+.tp header button:hover{border-color:#ff5a62}
+.tp-saltos{display:flex;gap:4px}
+.tp-fila{display:flex;gap:6px;margin:0;padding:2px 0 8px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;cursor:grab;user-select:none;scrollbar-width:none}
+.tp-fila::-webkit-scrollbar{display:none}
+.tp-fila li{flex:0 0 clamp(104px,8.2vw,150px);display:grid;grid-template-rows:1fr auto 1fr;gap:4px}
+.tp-p,.tp-o{display:flex;flex-direction:column;gap:4px;min-height:clamp(84px,13.5vh,136px)}
+.tp-it{flex:1;display:grid;place-content:center;justify-items:center;gap:3px;padding:6px 4px;text-align:center;border:1px solid #59606a;background:linear-gradient(180deg,rgba(44,48,56,.92),rgba(16,17,21,.94))}
+.tp-o .tp-it{border-color:#8b6b22;background:linear-gradient(180deg,rgba(74,54,14,.94),rgba(22,16,7,.95));color:#ffe6a8}
+.tp-it svg{width:clamp(20px,2.4vh,28px);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.tp-it b{font:600 clamp(12px,.86vw,15px)/1.1 var(--titulo);overflow-wrap:anywhere}.tp-it small{font-size:11px;opacity:.75}
+.tp-it+.tp-it svg,.tp-it:not(:only-child) svg{width:15px}
+.tp-it.r-raro{box-shadow:inset 0 -3px #3f7fe0}.tp-it.r-epico{box-shadow:inset 0 -3px #a04be0}.tp-it.r-lendario{box-shadow:inset 0 -3px #ff9d2e}.tp-it.r-incomum{box-shadow:inset 0 -3px #3fae62}
+.tp-fila strong{display:grid;place-items:center;font:700 17px/1.5 var(--titulo);border-top:2px solid #a3151e;position:relative}
+.tp-fila strong::before{content:"";position:absolute;top:-6px;width:9px;height:9px;background:#e0303a;rotate:45deg}
+.tp-fila strong em{font:500 11px/1.1 var(--corpo,inherit);font-style:normal;color:#ffd36a}
+.tp-barra{width:100%;accent-color:#d3222c}
+
+/* radio: letreiro das bandas */
+.rd-chama{display:grid;justify-items:start;gap:4px;padding:16px 22px;border:1px solid #c5252f;background:linear-gradient(120deg,rgba(70,6,11,.94),rgba(14,7,9,.9));color:#fff;text-align:left;cursor:var(--cur-at,pointer);box-shadow:0 0 34px rgba(255,30,42,.35);transition:.2s}
+.rd-chama small{font:500 13px/1 var(--titulo);color:#ffb3b6}.rd-chama b{font:600 clamp(20px,1.7vw,30px)/1.05 var(--titulo)}
+.rd-chama span{margin-top:6px;padding:9px 16px;background:#e0232e;font:600 15px/1 var(--titulo)}
+.rd-chama:is(:hover,:focus-visible){box-shadow:0 0 54px rgba(255,30,42,.7);translate:0 -2px}
+.dz-on .rd-chama{position:absolute;z-index:12;left:50%;bottom:clamp(54px,7.6vh,80px);translate:-50% 0;grid-template-columns:auto auto;align-items:center;column-gap:24px;white-space:nowrap}
+.dz-on .rd-chama span{grid-column:2;grid-row:1/3;margin:0}
+.dz-on .rd-chama:is(:hover,:focus-visible){translate:-50% -2px}
+
+/* envio de banda: formulario a' esquerda, ganhos a' direita */
+#m-banda.mb .m-form{width:min(1240px,calc(100vw - 40px));max-width:none;display:grid;grid-template-columns:minmax(300px,.8fr) 1.2fr;gap:0 40px;align-items:start;max-height:92vh;overflow:auto}
+#m-banda.mb .m-form>:not(form):not(.mb-lado):not(.m-x){grid-column:1}
+#m-banda.mb .m-form>form{grid-column:1}
+.mb-lado{grid-column:2;grid-row:1/9;min-width:0}
+.mb-lado .env{width:auto;margin:0}
+.mb-lado>*{margin-block:0 22px}
+
+/* carta com o trio */
+.tg-grade.dois{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)!important}
+#m-convite .cv-trio{margin:22px 0 0;padding:20px 0 0;border:0;border-top:1px solid rgba(90,52,28,.45);background:none;box-shadow:none;color:inherit;text-align:left;filter:none}
+#m-convite .cv-trio::before,#m-convite .cv-trio::after{display:none}
+#m-convite .cv-trio :is(h3,p,b,small,label,li,span,em){color:inherit}
+#m-convite .cv-trio h3{margin:0 0 4px;font:600 26px/1.1 var(--titulo)}
+#m-convite .cv-trio #sq-vagas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0;padding:0;list-style:none}
+#m-convite .cv-trio #sq-vagas li{display:grid;justify-items:center;gap:6px;min-width:0;padding:14px 8px;border:1px dashed rgba(90,52,28,.6);background:rgba(120,70,30,.08);text-align:center;border-radius:0}
+#m-convite .cv-trio input{width:100%;padding:9px 4px;border:0;border-bottom:1px solid currentColor;background:none;color:inherit;font:inherit}
+
+/* loja unica */
+.lj-modos{position:absolute;z-index:8;left:50%;top:clamp(66px,9.2vh,100px);translate:-50% 0}
+.lj-jogo,.lj-gestos{display:none}
+.bl-loja-real:not([data-modo="casa"])>:not(.lj-modos):not(.lj-jogo):not(.lj-gestos){display:none!important}
+[data-modo="jogo"]>.lj-jogo{display:block;position:absolute;top:0;right:0;bottom:0;left:0;inset:0;overflow:hidden}
+[data-modo="gestos"]>.lj-gestos{display:block;position:absolute;top:0;right:0;bottom:0;left:0;inset:0;overflow:auto;padding:clamp(120px,17vh,170px) clamp(80px,9vw,200px) 80px;background:radial-gradient(ellipse at 50% 0,#2a0d10,#070508 64%);scrollbar-width:thin}
+.lj-jogo>header,.lj-gestos>header{text-align:center}.lj-jogo header h2,.lj-gestos header h2{margin:0}.lj-jogo header p,.lj-gestos header p{margin:4px 0 0;color:#ddd6c9}
+.lj-jogo>header{position:absolute;z-index:3;left:0;right:0;top:clamp(112px,15.6vh,158px);pointer-events:none;text-shadow:0 2px 14px #000}
+.lj-arara>img{filter:brightness(.8);transition:filter .3s}.com-ficha .lj-arara>img{filter:brightness(.4) blur(2px)}
+.lj-arara button::before{border-radius:20%}
+.lj-jogo .lj-tira{position:absolute;z-index:3;left:50%;bottom:clamp(46px,6vh,66px);translate:-50% 0;display:flex;gap:6px;max-width:calc(100% - 150px);overflow:auto;scrollbar-width:none}
+.lj-jogo .lj-tira button{flex:0 0 clamp(46px,4vw,66px);height:clamp(58px,8.6vh,84px);padding:4px;border:1px solid #3c3d44;background:rgba(10,9,12,.82);cursor:var(--cur-at,pointer)}
+.lj-jogo .lj-tira button:is(:hover,:focus-visible,.on){border-color:#ff4c55;background:#2a0d11}
+.lj-jogo .lj-tira img{width:100%;height:100%;object-fit:contain}
+.lj-ficha{position:absolute!important;z-index:6;left:50%;top:50%;translate:-50% -50%;display:grid;grid-template-columns:1fr 1fr;gap:26px;width:min(820px,78%);height:min(560px,64%);background:rgba(12,10,13,.97)}
+.lj-ficha[hidden]{display:none}
+.lf-im{min-height:0;background:radial-gradient(ellipse at 50% 40%,#3a3038,#0d0b0e 72%)}.lf-im img{width:100%;height:100%;object-fit:contain}
+.lf-tx{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}.lf-tx p{margin:0}
+.lf-logo{width:auto;max-width:170px;height:38px;object-fit:contain;object-position:0 50%}
+.lf-tx h3{margin:0;font:600 clamp(24px,2.4vw,38px)/1.02 var(--titulo)}.lf-r{color:#ff9da1}.lf-p{font-size:18px}.lf-p b{font:600 34px/1 var(--titulo);color:#ffd36a}
+.lf-n{display:flex;gap:8px}.lj-ficha .m-x{z-index:4}
+.lj-gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,44%),1fr));gap:18px;margin-top:26px}
+.lj-gg article{text-align:center}.lj-gg video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#0c0809;border-bottom:2px solid #a3151e}.lj-gg h3{margin:8px 0 2px;font:600 18px/1.1 var(--titulo)}.lj-gg p{margin:0;font-size:14px;color:#cfc8bc}
+.lj-sp{display:flex;flex-wrap:wrap;justify-content:center;gap:26px;margin:34px 0 0;padding:0;list-style:none}.lj-sp img{height:92px;max-width:190px;object-fit:contain}
+
+/* celular fixo */
+.atd-bt.atd-fixa{display:none!important}
+.cel{position:fixed;z-index:78;right:clamp(16px,2.4vw,44px);bottom:0;width:276px;translate:0 calc(100% - 46px);transition:translate .5s cubic-bezier(.2,.9,.25,1);filter:drop-shadow(0 -6px 30px rgba(0,0,0,.7))}
+.cel.sobe{translate:0 0}
+html:has(.modal:not([hidden])) .cel,html.com-int .cel,html.menu-aberto .cel,html:has(.lj-ficha:not([hidden])) .cel{visibility:hidden}
+.cel-alca{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;width:100%;height:46px;padding:8px 14px 0;border:3px solid #35363c;border-bottom:0;border-radius:30px 30px 0 0;background:linear-gradient(180deg,#1d1d22,#0a0a0d);color:#fff;font:600 15px/1 var(--titulo);cursor:var(--cur-at,pointer)}
+.cel-alca>i{position:absolute;top:6px;left:50%;width:58px;height:5px;margin-left:-29px;border-radius:9px;background:#44464e}
+.cel-alca:hover{border-color:#b3262f}
+.cel-rostos{display:flex}.cel-rostos img{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:2px solid #0a0a0d}.cel-rostos img+img{margin-left:-9px}
+.cel-tela{height:min(430px,64vh);padding:10px 14px 18px;border:3px solid #35363c;border-block:0;background:radial-gradient(ellipse at 50% 0,#3a0b11,#0b080b 60%);overflow:auto}
+.cel-barra{display:flex;justify-content:space-between;margin:0 0 12px;font:600 12px/1 var(--mono);color:#cfc8bc}
+.cel h3{margin:0 0 8px;font:600 24px/1 var(--titulo)}
+.cel-lista button{display:flex;gap:12px;align-items:center;width:100%;padding:12px 0;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:none;color:#fff;text-align:left;cursor:var(--cur-at,pointer)}
+.cel-lista button:is(:hover,:focus-visible){background:rgba(255,60,70,.16)}
+.cel-lista img{flex:none;width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 15%}
+.cel-lista b{display:block;font:600 18px/1.1 var(--titulo)}.cel-lista small{display:block;color:#ff9da1}.cel-lista em{display:block;font-style:normal;font-size:13px;line-height:1.3;color:#cfc8bc}
+.cel-lista p{margin:14px 0 0;font-size:13px;color:#a59d91}
+.cel-liga{display:grid;justify-items:center;gap:10px;padding-top:34px;text-align:center}.cel-liga[hidden]{display:none}
+.cel-liga img{width:118px;height:118px;border-radius:50%;object-fit:cover;object-position:50% 15%;box-shadow:0 0 0 0 rgba(255,60,70,.6);animation:cel-toca 1.2s infinite}
+@keyframes cel-toca{to{box-shadow:0 0 0 30px rgba(255,60,70,0)}}
+.cel-liga b{font:600 26px/1 var(--titulo)}.cel-liga p{margin:0}.cel-liga button{margin-top:14px;padding:12px 26px;border:0;border-radius:30px;background:#d3222c;color:#fff;font:600 15px/1 var(--titulo);cursor:var(--cur-at,pointer)}
+
+/* botao de sangue: a tira de 20 quadros renderizada escorre na borda de baixo */
+.bs{position:relative!important;overflow:visible!important;isolation:isolate;border:1px solid #5d060d!important;background:linear-gradient(180deg,#c9141f,#8d0a12 55%,#6b050c)!important;color:#fff!important;box-shadow:inset 0 2px 3px rgba(255,190,190,.4),inset 0 -8px 16px rgba(50,0,4,.6),0 8px 22px rgba(0,0,0,.5)!important;clip-path:none!important;border-radius:3px!important;text-shadow:0 1px 3px rgba(40,0,3,.8)}
+.bs canvas{display:none!important}
+.bs-g{position:absolute;z-index:-1;left:0;right:0;top:calc(100% - 9px);aspect-ratio:456/138;max-height:none;background:url(img/cenas/sangue_gota.webp) 0 0/100% 2000%;pointer-events:none;animation:bs-corre 5.2s steps(1) infinite}
+.bs:hover{filter:brightness(1.14)}
+@media (prefers-reduced-motion:reduce){.bs-g,.sl-pts button::after,.cel-liga img{animation:none}.cel,.int-portas i{transition:none}}
+
+/* rodape parado, com lanterna */
+.fr-cena{cursor:default}
+.fr-plano{transform:none!important}
+.fr-plano>img:first-child{filter:brightness(.5)}
+.fr-plano>.fr-aceso{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;opacity:0;transition:opacity .3s;filter:brightness(1.5);-webkit-mask-image:radial-gradient(circle 240px at var(--mx,50%) var(--my,50%),#000,transparent);mask-image:radial-gradient(circle 240px at var(--mx,50%) var(--my,50%),#000,transparent)}
+.fr-cena.luz .fr-aceso{opacity:1}
+
+/* telas estreitas e sem slider */
+html:not(.dz-on) :is(.sl,.pe){height:auto}
+html:not(.dz-on) .sl,html:not(.dz-on) .lj-jogo{container-type:inline-size}
+html:not(.dz-on) .sl-cena{position:relative;left:0;top:0;translate:none;width:100%;overflow:visible}
+html:not(.dz-on) .sl-cab{position:relative;left:0;top:0;translate:none;margin:0 auto;padding:34px 0 16px}
+html:not(.dz-on) .sl{display:flex;flex-direction:column}html:not(.dz-on) .sl-cab{order:-1}
+html:not(.dz-on) .sl-holo{position:fixed;z-index:76;display:block;overflow:auto;padding:64px 22px 90px;background:#04090c}
+html:not(.dz-on) .sl-holo .sh-palco{height:46vh}html:not(.dz-on) .sl-holo>.m-x{position:fixed;right:14px;top:14px}html:not(.dz-on) .sh-fala{max-height:none}
+html:not(.dz-on) :is(.pe-cab,.pe-palco,.pe-fila){position:relative;top:auto;right:auto;bottom:auto;left:auto;inset:auto}
+html:not(.dz-on) .pe{padding:34px 18px}
+html:not(.dz-on) .pe-palco{display:flex;flex-wrap:wrap;margin:18px 0}
+html:not(.dz-on) .pe-f{order:1;flex:1 1 100%;height:min(120vw,620px)}html:not(.dz-on) .pe-l{order:2;flex:1;height:74px}html:not(.dz-on) .pe-txt{order:3;flex:1 1 100%}
+html:not(.dz-on) .pe-fila{flex-wrap:wrap}
+html:not(.dz-on) #dz-s-patente{position:relative;overflow:hidden}html:not(.dz-on) #dz-s-patente>section{position:relative;background:none}
+html:not(.dz-on) .lj-modos{position:relative;left:0;top:0;translate:none;margin:18px 14px;justify-content:center}html:not(.dz-on) .lj-modos button{flex:1;padding:12px 6px}
+html:not(.dz-on) [data-modo="jogo"]>.lj-jogo,html:not(.dz-on) [data-modo="gestos"]>.lj-gestos{position:relative;top:auto;right:auto;bottom:auto;left:auto;inset:auto;padding:0 14px 40px}
+html:not(.dz-on) .lj-jogo{overflow:visible!important}html:not(.dz-on) .lj-jogo>header,html:not(.dz-on) .lj-jogo .lj-tira{position:relative;top:auto;right:auto;bottom:auto;left:auto;inset:auto;left:0;translate:none;max-width:none;flex-wrap:wrap;justify-content:center;margin:12px 0}
+html:not(.dz-on) .lj-arara{position:relative;left:0;top:0;translate:none;width:100%}
+html:not(.dz-on) .lj-ficha{position:fixed!important;z-index:77;width:calc(100% - 20px);height:auto;max-height:86vh;overflow:auto;grid-template-columns:1fr}html:not(.dz-on) .lf-im{height:38vh}
+html:not(.dz-on) .rd-chama{width:calc(100% - 36px);margin:0 18px 26px}
+@media (max-width:899px){
+  .ds-foto{height:auto;min-height:0}.ds-foto>img{position:relative;height:auto;aspect-ratio:4/3;object-position:50% 40%}.ds-foto>header{position:relative;top:0;padding:20px 14px 44px}.ds-foto{display:flex;flex-direction:column}.ds-foto>header{order:-1}
+  .ds-pts{top:auto;right:0;bottom:auto;left:0;inset:auto 0 auto;top:130px;height:calc(100vw*.66)}.ds-pts button{width:20%}.ds-foto::after{display:none}.ds-pts span{font-size:12px}.ds-foto>img{filter:brightness(.8)}
+  .ds-ficha{position:relative!important;right:0;bottom:0;width:100%}
+  #m-banda.mb .m-form{display:block}.mb-lado{margin-top:26px}
+  .tg-grade.dois{grid-template-columns:minmax(0,1fr)!important}
+  #m-convite .cv-trio #sq-vagas{grid-template-columns:1fr}
+  .cel{width:238px;right:10px}.sl-pts span{font-size:12px}
+  #int-mural .dt{top:10px;right:10px;bottom:10px;left:10px;inset:10px}
+  .pg-explora[data-camada] .pg-info,html:not(.dz-on) .pg-info{display:block;position:relative;top:auto;right:auto;bottom:auto;left:auto;inset:auto;width:auto;margin:16px}
+}
+html.tela-carro .cel-alca,html.tela-tv .cel-alca{height:60px;font-size:20px}html.tela-carro .cel,html.tela-tv .cel{width:340px;translate:0 calc(100% - 60px)}html:is(.tela-carro,.tela-tv) .cel.sobe{translate:0 0}
+@keyframes bs-corre{0.0%{background-position:0 0.000%}3.4%{background-position:0 5.263%}6.8%{background-position:0 10.526%}10.2%{background-position:0 15.789%}13.6%{background-position:0 21.053%}17.0%{background-position:0 26.316%}20.4%{background-position:0 31.579%}23.8%{background-position:0 36.842%}27.2%{background-position:0 42.105%}30.6%{background-position:0 47.368%}34.0%{background-position:0 52.632%}37.4%{background-position:0 57.895%}40.8%{background-position:0 63.158%}44.2%{background-position:0 68.421%}47.6%{background-position:0 73.684%}51.0%{background-position:0 78.947%}54.4%{background-position:0 84.211%}57.8%{background-position:0 89.474%}61.2%{background-position:0 94.737%}64.6%{background-position:0 100.000%}81.0%{background-position:0 94.737%}82.0%{background-position:0 89.474%}83.0%{background-position:0 84.211%}84.0%{background-position:0 78.947%}85.0%{background-position:0 73.684%}86.0%{background-position:0 68.421%}87.0%{background-position:0 63.158%}88.0%{background-position:0 57.895%}89.0%{background-position:0 52.632%}90.0%{background-position:0 47.368%}91.0%{background-position:0 42.105%}92.0%{background-position:0 36.842%}93.0%{background-position:0 31.579%}94.0%{background-position:0 26.316%}95.0%{background-position:0 21.053%}96.0%{background-position:0 15.789%}97.0%{background-position:0 10.526%}98.0%{background-position:0 5.263%}99.0%{background-position:0 0.000%}}
+
+/* divisor ornamental: fora de onde ele cruzava texto ou figura */
+:is(.sl-cab,.pe-cab,.lj-jogo,.lj-gestos,.ds-foto,.mb-lado) h2.tit::after{display:none}
+.sl-cab h2{font-size:clamp(34px,4.2vw,72px)}.sl-cab .rot{display:block;text-align:center}.sl-cab .rot::after{display:none}
+.pe-cab{align-items:center}.pe-cab h2{font-size:clamp(30px,3vw,54px)}
+.pe-palco{grid-template-columns:.5fr 1.25fr .5fr 1.35fr}
+.pe-f figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;background:linear-gradient(0deg,rgba(5,4,6,.92),transparent)}
+.pe-f figcaption button{flex:1;padding:22px 4px 12px;border:0;border-bottom:3px solid transparent;background:none;color:#cfc8bc;font:600 14px/1 var(--titulo);cursor:var(--cur-at,pointer)}
+.pe-f figcaption button:is(:hover,:focus-visible){color:#fff}.pe-f figcaption button[aria-pressed=true]{color:#fff;border-color:var(--c)}
+.pe-fila button span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dz-pontos button.on,.dz-base .dz-pontos span{max-width:none}
+/* passe: a trilha mora no proprio slide */
+.ps-trilha.com-tp{display:block;width:min(1180px,100%)!important;max-width:none!important;margin:10px auto 0!important;text-align:center}
+.ps-trilha.com-tp>:not(.tp):not(.pt-vip):not(.pt-comprar){display:none!important}
+.dz-on #dz-s-passe .ps-topo .dz-moldura{display:none}
+.dz-on #dz-s-passe .ps-trilha{translate:none!important;margin-top:8px!important}
+.dz-on #dz-s-passe .tp-p,.dz-on #dz-s-passe .tp-o{min-height:clamp(82px,13.6vh,150px)}
+/* triade: a tecla ja' esta' no texto de cima */
+.sg #tri-abrir.sg-foto>kbd{display:none}
+/* dossie */
+.ds-foto>header h2{font-size:clamp(30px,3.4vw,58px)}.ds-foto::after{mix-blend-mode:screen;background:radial-gradient(ellipse 13% 50% at var(--gx,24%) 58%,rgba(255,226,196,.3),transparent 74%)}
+/* banda: ganhos em coluna curta */
+.mb-lado :is(section,#bandas,#banda-mais){padding:0!important;background:none}
+.mb-lado h2{font-size:clamp(24px,2vw,34px)!important;line-height:1.1}
+.mb-lado .bd-grade{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px}
+.mb-lado .bd-grade>:nth-child(3){grid-column:1/-1}
+.mb-lado svg.veia,.mb-lado .veias,.mb-lado .fio-veia{display:none}
+/* radio: chamada no lado livre da rua */
+.dz-on .rd-chama{left:clamp(76px,6vw,130px);bottom:clamp(96px,13vh,140px);translate:0;grid-template-columns:auto;white-space:normal;width:min(330px,26vw)}
+.dz-on .rd-chama span{grid-column:auto;grid-row:auto;margin-top:8px}.dz-on .rd-chama:is(:hover,:focus-visible){translate:0 -2px}
+/* loja: a chave fica acima do quadro e a tira acima do controlador */
+.dz-on .bl-loja-real>.lj-grade{padding-top:clamp(40px,5.4vh,60px)}
+.lj-modos{top:clamp(60px,7.6vh,86px)}
+.lj-jogo>header{top:clamp(100px,13vh,140px)}.lj-jogo header h2{font-size:clamp(28px,3vw,52px)}.lj-jogo header p{display:inline-block;padding:3px 12px;background:rgba(8,6,8,.7)}
+.dz-on .lj-jogo .lj-tira{bottom:clamp(74px,9.6vh,98px)}
+.lf-im{position:relative;display:grid;place-items:center;overflow:hidden}
+.lf-im>i{height:100%;max-width:100%;background-image:url(img/cenas/arara.webp);background-repeat:no-repeat}
+.lf-im>figure{position:absolute;right:8px;bottom:8px;width:88px;margin:0;padding:6px;background:rgba(8,6,9,.86);border:1px solid #55565e;text-align:center}.lf-im>figure img{height:84px}.lf-im>figure figcaption{font-size:11px;line-height:1.2;color:#cfc8bc}
+.lj-gg{grid-template-columns:repeat(auto-fill,minmax(min(168px,44%),1fr))}
+/* runas do menu sempre acima; celular nao cobre o rodape */
+.fim.fr{padding-bottom:56px}
+
+/* 19/12, segunda passada pelas fotos */
+#bl-sala .sl-cab h2.tit{font-size:clamp(32px,3.6vw,64px)!important;margin:2px 0 6px!important}#bl-sala .sl-cab p{position:relative}
+#bl-elenco .pe-cab h2.tit{font-size:clamp(28px,2.7vw,48px)!important}
+.pe-palco{top:clamp(138px,18.6vh,196px);bottom:clamp(150px,21vh,200px)}
+.pe-fila{bottom:clamp(72px,9.8vh,98px)}
+.pe-fila button{width:clamp(50px,4vw,70px)}
+.dz-base .dz-pontos button{letter-spacing:.12em;gap:6px}.dz-base .dz-pontos button[aria-selected="true"] span,.dz-base .dz-pontos button:hover span{max-width:none}.dz-base .dz-pontos i{width:16px}.dz-base .dz-pontos button[aria-selected="true"] i{width:28px}
+/* varios itens no mesmo degrau: linhas curtas, sem esticar a trilha inteira */
+.tp-fila li{grid-template-rows:auto auto auto}
+.dz-on #dz-s-passe :is(.tp-p,.tp-o),.tp-p,.tp-o{height:clamp(84px,13.4vh,150px);min-height:0}
+.tp-it{min-height:0;overflow:hidden}
+.tp-it:not(:only-child){padding:2px 4px;gap:0}.tp-it:not(:only-child) :is(svg,small){display:none}.tp-it:not(:only-child) b{font-size:12px}
+.com-ficha>header{opacity:0}
+.dz-on .rd-chama{bottom:clamp(190px,27vh,290px)}
+.lj-modos{top:clamp(64px,8.6vh,96px)}
+#ds-foto>header h2.tit{font-size:clamp(28px,3vw,52px)!important}.ds-pts{top:20%;right:0;bottom:4%;left:0;inset:20% 0 4%}
+
+.dz-on #dz-s-praga.pg-explora .pg-info #locais.locais{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+.pg-info .telhados figcaption{position:static!important;padding:6px 0 14px;font-size:12px!important;line-height:1.4!important;text-shadow:none}
+.pg-info .telhados figure{aspect-ratio:auto!important;background:none!important}.pg-info .telhados img{height:auto!important;aspect-ratio:16/9;object-fit:cover}
+#m-convite .tg-passar.cv-trio{display:block!important;position:static!important;translate:none!important;width:auto!important;padding:20px 0 0!important;background:none!important;font-size:15px!important}
+.tp-cx,.tp{padding-inline:clamp(0px,2vw,34px)}
+/* trio na carta: uma linha por aliado, tinta escura no pergaminho */
+#m-convite .cv-trio #sq-vagas{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+#m-convite .cv-trio #sq-vagas li{display:grid!important;grid-template-columns:28px minmax(0,1fr) auto!important;align-items:center;justify-items:stretch!important;gap:0 12px!important;min-height:0!important;padding:10px 0!important;border:0!important;border-bottom:1px solid rgba(90,52,28,.35)!important;background:none!important;box-shadow:none!important;text-align:left!important;color:#2b130c!important;opacity:1!important}
+#m-convite .cv-trio #sq-vagas li>b{grid-row:1;font:600 24px/1 var(--titulo)!important;color:#7a1015!important}
+#m-convite .cv-trio #sq-vagas li>:is(span,label){grid-column:2;grid-row:1;margin:0!important;width:100%}
+#m-convite .cv-trio #sq-vagas small{grid-column:2/-1;margin:2px 0 0!important;font:400 13px/1.3 var(--corpo,inherit)!important;letter-spacing:0!important;text-transform:none!important;color:#5a3a2c!important}
+#m-convite .cv-trio :is(a,#sq-cod){color:#8a0f18!important}
+#m-convite .cv-trio input{font-size:17px!important;color:#2b130c!important;border-color:rgba(90,52,28,.7)!important}#m-convite .cv-trio input::placeholder{color:#6d5040;opacity:1}
+#m-convite .cv-trio .sq-enviar{grid-column:3;grid-row:1;width:auto!important;min-height:42px!important;padding:0 18px!important;border:0!important;background:#8a0f18!important;color:#fff!important;font:600 15px/1 var(--titulo)!important;letter-spacing:.02em!important;opacity:1!important}
+#m-convite .cv-trio .tg-redes{opacity:1;flex-wrap:wrap}#m-convite .cv-trio .tg-redes img{filter:brightness(0) sepia(1) saturate(4) hue-rotate(-30deg);opacity:.85}#m-convite .cv-trio .tg-redes svg{color:#4a1a12}#m-convite .cv-trio .tg-redes::before{color:#5a3a2c;font-size:12px;letter-spacing:.02em;text-transform:none}
+/* patente: nome inteiro no degrau, placar longe da seta */
+#dz-s-patente .rk-degraus li b{font-size:clamp(10px,.82vw,16px)!important;letter-spacing:0!important}
+.dz-on #dz-s-patente .rk-bloco{max-width:calc(100% - clamp(90px,10vw,200px));margin-inline:auto}
+/* envio da banda: o botao principal se destaca */
+#fb-enviar{background:#b5121c!important;border-color:#e03a40!important;color:#fff!important;font:600 18px/1 var(--titulo)!important;letter-spacing:.02em!important;text-transform:none!important}#fb-enviar:is(:hover,:focus-visible){background:#d81f2a!important}
+.dz-on #dz-s-armas h2.tit{margin-top:clamp(8px,1.6vh,18px)!important}
+
+/* telas menores que 1400 e toque: o celular fechado fica so' com o nome, sem cobrir o controlador */
+@media (max-width:1400px){.cel:not(.sobe){width:150px}.cel:not(.sobe) .cel-rostos{display:none}html:is(.tela-carro,.tela-tv) .cel:not(.sobe){width:172px}html:is(.tela-carro,.tela-tv) .cel:not(.sobe) .cel-alca{font-size:17px}}
+@media (max-height:800px){.dz-on .rd-chama{bottom:clamp(84px,12vh,100px);width:min(250px,22vw)}}
+@media (min-width:1600px){.dz-on :is(#patente,#passe)>.env{max-width:1640px!important}.dz-on #dz-s-patente .rk-bloco{max-width:none;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr)}#dz-s-patente .rk-degraus li b{font-size:15px!important}.ps-trilha.com-tp{width:min(1480px,100%)!important}}
+/* sem palco (celular e tablet): o painel da cidade mostra as tres camadas em sequencia */
+html:not(.dz-on) .pg-info>*{display:block!important;margin-bottom:26px!important}
+@media (max-width:560px){#tp-cta{white-space:nowrap;font-size:10.5px!important;letter-spacing:.02em!important;padding-inline:12px!important}.tp-radio{white-space:nowrap}.cel:not(.sobe){width:136px}.cel:not(.sobe) .cel-alca{height:42px;font-size:14px}}
+
+html:not(.dz-on) .lj-jogo{container-type:normal}
+html:not(.dz-on) [data-modo="jogo"]>.lj-jogo{display:flex;flex-direction:column}
+html:not(.dz-on) .lj-ficha:not([hidden]){position:relative!important;z-index:5;order:-1;left:0!important;top:0!important;translate:none!important;transform:none!important;width:100%!important;max-height:none!important;margin:60px 0 18px}
+html:not(.dz-on):has(.lj-ficha:not([hidden])) .cel{visibility:visible}
+@media (max-width:560px){.tp>header{flex-wrap:wrap;gap:10px}.tp>header>*{flex:0 1 auto}.tp>header p,.tp-leg{order:3;flex:1 1 100%!important;text-align:left}}
+@media (max-height:800px){.lr-retrato{max-height:15vh;overflow:hidden}.lr-retrato img{object-fit:cover;object-position:50% 12%}}
+
 </style>
 </head>
 <body>
@@ -5822,16 +6217,16 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
      o mesmo menu vira gaveta, aberta pelo botão do topo. Os links são âncoras normais: sem JS continuam levando à seção. -->
 <nav class="trilho" id="trilho" aria-label="Seções">
   <ul class="tr-lista">
-    <li class="tr-item" data-grupo="praga"><button type="button" class="tr-bt" aria-controls="tr-sub-praga" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M12 44 L36 20 L24 6 L12 20 L36 44"/></svg><img class="tr-r3d" src="img/runas/praga.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Praga</span></button><div class="tr-drop" id="tr-sub-praga" hidden><p class="tr-cab">A cidade em cima da mesa</p><ul class="tr-sub" aria-label="A cidade em cima da mesa"><li><a href="#cinematica" style="--i:0">O jogo e a cinemática</a></li><li><a href="#abertura" style="--i:1">O mapa de Praga</a></li><li><a href="#sala" style="--i:2">Maquete e sala de operações</a></li><li><a href="#subsolo" style="--i:3">O subsolo</a></li><li><a href="#elenco" style="--i:4">Personagens dos contos</a></li></ul></div></li>
-    <li class="tr-item" data-grupo="sangue"><button type="button" class="tr-bt" aria-controls="tr-sub-sangue" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M24 4 V44 M24 25 L10 8 M24 25 L38 8"/></svg><img class="tr-r3d" src="img/runas/sangue.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Sangue</span></button><div class="tr-drop" id="tr-sub-sangue" hidden><p class="tr-cab">O sangue e o inimigo</p><ul class="tr-sub" aria-label="O sangue e o inimigo"><li><a href="#noite" style="--i:0">Como é uma noite, em cinco passos</a></li><li><a href="#bl-triade" style="--i:1">Ressonância, Inquisição e celular</a></li><li><a href="#sentidos" style="--i:2">Sentidos aguçados (tecla X)</a></li></ul></div></li>
-    <li class="tr-item" data-grupo="regras"><button type="button" class="tr-bt" aria-controls="tr-sub-regras" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M24 6 V44 M10 21 L24 6 L38 21"/></svg><img class="tr-r3d" src="img/runas/regras.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Regras</span></button><div class="tr-drop" id="tr-sub-regras" hidden><p class="tr-cab">Como se joga</p><ul class="tr-sub" aria-label="Como se joga"><li><a href="#leis" style="--i:0">O pacto e a caçada</a></li><li><a href="#inquisicao" style="--i:1">A Inquisição</a></li><li><a href="#vampiro" style="--i:2">A ideia do vampiro</a></li><li><a href="#cria" style="--i:3">Ficha: a Cria da Aurora</a></li><li><a href="#combate" style="--i:4">Modelo de combate</a></li></ul></div></li>
-    <li class="tr-item" data-grupo="clas"><button type="button" class="tr-bt" aria-controls="tr-sub-clas" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M14 11 H35 V35 H13 V19 M8 24 L13 19 L18 24"/></svg><img class="tr-r3d" src="img/runas/clas.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Clãs</span></button><div class="tr-drop" id="tr-sub-clas" hidden><p class="tr-cab">Oito sob a nave</p><ul class="tr-sub" aria-label="Oito sob a nave"><li><a href="#clas" style="--i:0">Os clãs no bar</a></li><li><a href="#bar-foto" style="--i:1">Os oito rostos no bar</a></li></ul></div></li>
+    <li class="tr-item" data-grupo="praga"><button type="button" class="tr-bt" aria-controls="tr-sub-praga" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M12 44 L36 20 L24 6 L12 20 L36 44"/></svg><img class="tr-r3d" src="img/runas/praga.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Praga</span></button><div class="tr-drop" id="tr-sub-praga" hidden><p class="tr-cab">A cidade</p><ul class="tr-sub" aria-label="A cidade"><li><a href="#cinematica" style="--i:0">O jogo e a cinemática</a></li><li><a href="#abertura" style="--i:1">O mapa de Praga</a></li><li><a href="#sala" style="--i:2">Explorar o mapa e os lugares</a></li><li><a href="#subsolo" style="--i:3">O subsolo</a></li><li><a href="#dz-s-sala" style="--i:4">Sala de operações</a></li><li><a href="#dz-s-elenco" style="--i:5">Os personagens</a></li></ul></div></li>
+    <li class="tr-item" data-grupo="sangue"><button type="button" class="tr-bt" aria-controls="tr-sub-sangue" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M24 4 V44 M24 25 L10 8 M24 25 L38 8"/></svg><img class="tr-r3d" src="img/runas/sangue.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Sangue</span></button><div class="tr-drop" id="tr-sub-sangue" hidden><p class="tr-cab">O sangue e o inimigo</p><ul class="tr-sub" aria-label="O sangue e o inimigo"><li><a href="#noite" style="--i:0">Como é uma noite, em cinco passos</a></li><li><a href="#bl-triade" style="--i:1">O sangue e o inimigo</a></li><li><a href="#sentidos" style="--i:2">Ressonância (tecla X)</a></li></ul></div></li>
+    <li class="tr-item" data-grupo="regras"><button type="button" class="tr-bt" aria-controls="tr-sub-regras" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M24 6 V44 M10 21 L24 6 L38 21"/></svg><img class="tr-r3d" src="img/runas/regras.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Regras</span></button><div class="tr-drop" id="tr-sub-regras" hidden><p class="tr-cab">Como se joga</p><ul class="tr-sub" aria-label="Como se joga"><li><a href="#leis" style="--i:0">O pacto e a caçada</a></li><li><a href="#inquisicao" style="--i:1">Dossiê da Inquisição</a></li><li><a href="#vampiro" style="--i:2">A ideia do vampiro</a></li><li><a href="#cria" style="--i:3">Ficha: a Cria da Aurora</a></li><li><a href="#combate" style="--i:4">Modelo de combate</a></li></ul></div></li>
+    <li class="tr-item" data-grupo="clas"><button type="button" class="tr-bt" aria-controls="tr-sub-clas" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M14 11 H35 V35 H13 V19 M8 24 L13 19 L18 24"/></svg><img class="tr-r3d" src="img/runas/clas.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Clãs</span></button><div class="tr-drop" id="tr-sub-clas" hidden><p class="tr-cab">Oito sob a nave</p><ul class="tr-sub" aria-label="Oito sob a nave"><li><a href="#clas" style="--i:0">Os clãs</a></li><li><a href="#bar-foto" style="--i:1">Os oito rostos no bar</a></li></ul></div></li>
     <li class="tr-item" data-grupo="campanha"><button type="button" class="tr-bt" aria-controls="tr-sub-campanha" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M16 44 V4 L32 14 L16 24 L33 44"/></svg><img class="tr-r3d" src="img/runas/campanha.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Campanha</span></button><div class="tr-drop" id="tr-sub-campanha" hidden><p class="tr-cab">Quatro atos da noite</p><ul class="tr-sub" aria-label="Quatro atos da noite"><li><a href="#bl-campanha" style="--i:0">A campanha</a></li></ul></div></li>
     <li class="tr-item" data-grupo="armas"><button type="button" class="tr-bt" aria-controls="tr-sub-armas" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M24 4 V44 M24 11 L36 18 L12 30 L24 37"/></svg><img class="tr-r3d" src="img/runas/armas.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Armas</span></button><div class="tr-drop" id="tr-sub-armas" hidden><p class="tr-cab">Ferro para marcar</p><ul class="tr-sub" aria-label="Ferro para marcar"><li><a href="#armas" style="--i:0">As armas</a></li><li><a href="#custom" style="--i:1">Customizar a arma</a></li></ul></div></li>
-    <li class="tr-item" data-grupo="radio"><button type="button" class="tr-bt" aria-controls="tr-sub-radio" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M16 4 V44 M16 7 L33 19 M16 19 L33 31"/></svg><img class="tr-r3d" src="img/runas/radio.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Rádio</span></button><div class="tr-drop" id="tr-sub-radio" hidden><p class="tr-cab">A trilha e a banda</p><ul class="tr-sub" aria-label="A trilha e a banda"><li><a href="#carro" style="--i:0">ERDOP no rádio</a></li><li><a href="#banda-fim" style="--i:1">A ERDOP dentro do jogo</a></li><li><a href="#bandas" style="--i:2">Sua banda e sua arte no jogo</a></li></ul></div></li>
-    <li class="tr-item" data-grupo="passe"><button type="button" class="tr-bt" aria-controls="tr-sub-passe" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M24 4 V44 M13 21 L24 11 L35 21 M13 34 L24 24 L35 34"/></svg><img class="tr-r3d" src="img/runas/passe.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Passe</span></button><div class="tr-drop" id="tr-sub-passe" hidden><p class="tr-cab">Progressão</p><ul class="tr-sub" aria-label="Progressão"><li><a href="#passe" style="--i:0">O passe de batalha</a></li><li><a href="#patente" style="--i:1">Patente e ranking</a></li></ul></div></li>
-    <li class="tr-item" data-grupo="loja"><button type="button" class="tr-bt" aria-controls="tr-sub-loja" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M16 4 V44 M16 24 L33 11 M16 35 L33 22"/></svg><img class="tr-r3d" src="img/runas/loja.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Loja</span></button><div class="tr-drop" id="tr-sub-loja" hidden><p class="tr-cab">No jogo e na sua porta</p><ul class="tr-sub" aria-label="No jogo e na sua porta"><li><a href="#loja-real" style="--i:0">Produtos reais</a></li><li><a href="#loja" style="--i:1">Cosméticos do jogo: as quatro casas</a></li></ul></div></li>
-    <li class="tr-item" data-grupo="avanco"><button type="button" class="tr-bt" aria-controls="tr-sub-avanco" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M10 9 V39 L38 9 V39 L10 9"/></svg><img class="tr-r3d" src="img/runas/avanco.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Trégua</span></button><div class="tr-drop" id="tr-sub-avanco" hidden><p class="tr-cab">Bastidores e Trégua</p><ul class="tr-sub" aria-label="Bastidores e Trégua"><li><a href="#bl-tregua" style="--i:0">Bastidores e Trégua</a></li><li><a href="#avanco" style="--i:1">O que já roda, área por área</a></li><li><a href="#term" style="--i:2">Histórico completo do log</a></li></ul></div></li>
+    <li class="tr-item" data-grupo="radio"><button type="button" class="tr-bt" aria-controls="tr-sub-radio" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M16 4 V44 M16 7 L33 19 M16 19 L33 31"/></svg><img class="tr-r3d" src="img/runas/radio.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Rádio</span></button><div class="tr-drop" id="tr-sub-radio" hidden><p class="tr-cab">A trilha e a banda</p><ul class="tr-sub" aria-label="A trilha e a banda"><li><a href="#carro" style="--i:0">Rádio NOC 66,6 FM</a></li><li><a href="#bandas" style="--i:1">Envie a sua música</a></li></ul></div></li>
+    <li class="tr-item" data-grupo="passe"><button type="button" class="tr-bt" aria-controls="tr-sub-passe" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M24 4 V44 M13 21 L24 11 L35 21 M13 34 L24 24 L35 34"/></svg><img class="tr-r3d" src="img/runas/passe.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Passe</span></button><div class="tr-drop" id="tr-sub-passe" hidden><p class="tr-cab">Progressão</p><ul class="tr-sub" aria-label="Progressão"><li><a href="#passe" style="--i:0">O passe de batalha</a></li><li><a href="#ps-trilha" style="--i:1">Os 100 degraus</a></li><li><a href="#patente" style="--i:2">Patente e ranking</a></li></ul></div></li>
+    <li class="tr-item" data-grupo="loja"><button type="button" class="tr-bt" aria-controls="tr-sub-loja" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M16 4 V44 M16 24 L33 11 M16 35 L33 22"/></svg><img class="tr-r3d" src="img/runas/loja.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Loja</span></button><div class="tr-drop" id="tr-sub-loja" hidden><p class="tr-cab">Na sua casa e no jogo</p><ul class="tr-sub" aria-label="Na sua casa e no jogo"><li><a href="#loja-real" style="--i:0">Produtos reais</a></li><li><a href="#loja" style="--i:1">Roupas do jogo</a></li><li><a href="#beco-gestos" style="--i:2">Gestos e sprays</a></li></ul></div></li>
+    <li class="tr-item" data-grupo="avanco"><button type="button" class="tr-bt" aria-controls="tr-sub-avanco" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M10 9 V39 L38 9 V39 L10 9"/></svg><img class="tr-r3d" src="img/runas/avanco.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Trégua</span></button><div class="tr-drop" id="tr-sub-avanco" hidden><p class="tr-cab">Bastidores e convite</p><ul class="tr-sub" aria-label="Bastidores e convite"><li><a href="#bl-tregua" style="--i:0">O log e o convite</a></li><li><a href="#avanco" style="--i:1">O que já roda, área por área</a></li><li><a href="#term" style="--i:2">Histórico completo do log</a></li></ul></div></li>
     <li class="tr-item" data-grupo="convite"><button type="button" class="tr-bt" data-alvo="#lista"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M10 6 L38 42 M38 6 L10 42"/></svg><img class="tr-r3d" src="img/runas/convite.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Convite</span></button></li>
   </ul>
 </nav>
@@ -5841,7 +6236,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 <main>
 
 <!-- 06/12 · SLIDER DE ABERTURA (tarjas vermelhas do mapa de semantica): cinco slides laterais. Cada slide e a secao que ja existia. -->
-<div class="dz" id="dz" aria-roledescription="carrossel" aria-label="BESTIAL: a cinemática, Praga, armas, rádio, passe e loja">
+<div class="dz" id="dz" aria-roledescription="carrossel" aria-label="BESTIAL: dois carrosséis: a cidade (cinemática, Praga, sala de operações, personagens) e o jogador (armas, rádio, passe, ranking, loja)">
 <div class="dz-palco" id="dz-palco">
 <div class="dz-slide" id="dz-s-praga" data-dz="praga" data-rot="Praga" data-tz="alfinete">
 <section class="abertura" id="abertura" aria-label="Abertura">
@@ -5928,7 +6323,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 </section>
 
 <div class="pg-ctrl" id="pg-ctrl">
-  <button type="button" class="botao fio p pg-explorar" id="pg-explorar">Explorar a sala de operações <i aria-hidden="true">&#8594;</i></button>
+  <button type="button" class="botao fio p pg-explorar" id="pg-explorar">Explorar o mapa <i aria-hidden="true">&#8594;</i></button>
   <button type="button" class="pg-voltar" id="pg-voltar" aria-label="Voltar à abertura" title="Voltar à abertura" hidden>&#8630;</button>
   <div class="pg-orbita" id="pg-orbita" role="group" aria-label="Controles orbitais da maquete">
     <button type="button" data-tecla="ArrowLeft" aria-label="Girar a maquete para a esquerda">&#8630;</button>
@@ -5940,6 +6335,49 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
   </div>
   <label class="dz-tempo" id="pg-tempo"><span class="mono">construção</span><input type="range" min="0" max="1000" value="0" aria-label="Construção da maquete: do relevo à cidade"></label>
 </div>
+
+<aside class="pg-info rc-aco" id="cidade-mais" aria-label="Camadas do mapa: subsolo e torres">
+  <div class="env">
+    <div class="subsolo" id="subsolo">
+      <div>
+        <p class="rot">Debaixo da mesa</p>
+        <h3 class="tit p">O que há no <em>subsolo</em></h3>
+        <p class="nota" style="margin-top:14px" id="sub-nota"></p>
+      </div>
+      <div><h4>No jogo</h4><ul id="sub-jogo"></ul></div>
+      <div><h4>Na Praga real</h4><ul id="sub-real"></ul></div>
+    </div>
+
+    <div class="telhados">
+      <figure><img src="img/cine_torres.jpg" alt="As torres da fachada da catedral, janelas acesas contra o céu negro" loading="lazy"><figcaption class="mono">Torres da fachada oeste · 82 m</figcaption></figure>
+      <figure><img src="img/cine_pinaculo.jpg" alt="O pináculo da torre diante da lua cheia" loading="lazy" style="object-position:50% 40%"><figcaption class="mono">Torre sul · 96,6 m</figcaption></figure>
+      <figure><img src="img/cine_poste.jpg" alt="Lampião de rua aceso contra uma parede de reboco" loading="lazy"><figcaption class="mono">Malá Strana</figcaption></figure>
+      <figure><img src="img/cine_rosacea.jpg" alt="A rosácea iluminada por dentro" loading="lazy"><figcaption class="mono">A rosácea</figcaption></figure>
+    </div>
+  </div>
+</aside>
+</div>
+<div class="dz-slide" id="dz-s-sala" data-dz="sala" data-rot="Sala de operações" data-tz="alfinete">
+<section class="sl" id="bl-sala" aria-label="Sala de operações, dentro da catedral">
+  <div class="sl-cena" id="sl-cena">
+    <img class="sl-foto" src="img/cenas/sala_ops.webp" alt="Sala de operações dentro da catedral de São Vito: mural de investigação, quatro estátuas, maquete de Praga, celular, jornal e monitores" loading="lazy">
+    <i class="sl-luz" aria-hidden="true"></i><i class="sl-po" aria-hidden="true"></i>
+    <div class="sl-pts" id="sl-pts"></div>
+  </div>
+  <header class="sl-cab"><p class="rot">Dentro da catedral</p><h2 class="tit m">Sala de <em>operações</em></h2><p>Toque nos pontos vermelhos: cada estátua conta a própria lenda.</p></header>
+  <div class="sl-holo" id="sl-holo" role="dialog" aria-label="Estátua em holograma, com a história narrada" hidden></div>
+</section>
+
+</div>
+<div class="dz-slide" id="dz-s-elenco" data-dz="elenco" data-rot="Personagens" data-tz="nave">
+<section class="pe" id="bl-elenco" aria-label="Personagens jogáveis e da cidade">
+  <div class="pe-fundo" aria-hidden="true"><img id="pe-fundo" alt="" loading="lazy"></div>
+  <header class="pe-cab"><p class="rot">Quem caça com você</p><h2 class="tit m">Os <em>personagens</em></h2>
+    <div class="pe-abas" role="group" aria-label="Grupo de personagens"><button type="button" data-g="j" aria-pressed="true">Jogáveis</button><button type="button" data-g="n" aria-pressed="false">Moradores de Praga</button></div></header>
+  <div class="pe-palco" id="pe-palco" aria-live="polite"></div>
+  <div class="pe-fila" id="pe-fila" role="group" aria-label="Escolher personagem"></div>
+    <ul class="elenco" id="elenco"></ul>
+</section>
 
 </div>
 <div class="dz-slide" id="dz-s-armas" data-dz="armas" data-rot="Armas" data-tz="lamina">
@@ -6081,10 +6519,9 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
     <h3>Sua banda na próxima temporada</h3>
     <p id="rd-banda-txt"></p>
     <div class="rd-acoes"><button type="button" class="botao p" id="rd-banda-abrir" aria-haspopup="dialog">Inscrever a sua banda</button>
-      <button type="button" class="botao fio p" data-dz-abre="dobra-banda" data-dz-alvo="bandas">O que a banda ganha</button></div>
+      <button type="button" class="botao fio p" data-banda>O que a banda ganha</button></div>
   </article>
 </div>
-<label class="dz-tempo rd-tempo" id="rd-tempo"><span class="mono">o carro sai</span><input type="range" min="0" max="1000" value="0" aria-label="Cena da rua: o carro sai da vaga, sobe a rua e a câmera vira para o muro"></label>
 
 </div>
 <div class="dz-slide" id="dz-s-passe" data-dz="passe" data-rot="Passe" data-tz="lacre">
@@ -6147,6 +6584,33 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 </section>
 
 </div>
+<div class="dz-slide" id="dz-s-patente" data-dz="patente" data-rot="Ranking" data-tz="lamina">
+<div class="dz-fundo pt-fundo" aria-hidden="true"><img src="img/cenas/trono.webp" alt="" loading="lazy"></div>
+<section class="sec rk-flx rk-sec" id="patente" aria-label="Patente e ranking: a disputa mundial (simulação)">
+  <!-- simplificado (pedido do dono): um bloco só, escada de patentes + top 5; o placar inteiro abre em gaveta (#m-rk) -->
+  <div class="env">
+    <p class="rot">08 · Patente e ranking</p>
+    <h2 class="tit m">A disputa <em>mundial</em></h2>
+    <div class="rk-bloco">
+      <div class="rk-escada">
+        <p class="rk-h" id="rk-escada-h">Patente: do nível 1 até ANCIÃO</p>
+        <ol class="rk-degraus" id="rk-escada"></ol>
+      </div>
+      <div class="rk-top5">
+        <p class="rk-h">Top 5 mundial <span class="selo-prop">simulação</span></p>
+        <ol id="rk-top5"></ol>
+        <div class="rk-busca" role="search" aria-label="Pesquisar jogador no ranking (simulação)">
+          <label for="rk-q">Pesquisar jogador</label>
+          <div class="rk-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="rk-q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="apelido, ex.: VeiaAberta" aria-describedby="rk-achados"></div>
+          <ol class="rk-achados" id="rk-achados" aria-live="polite"></ol>
+        </div>
+      </div>
+    </div>
+    <button class="botao fio p rk-tudo" type="button" id="rk-tudo" aria-haspopup="dialog">Ver o placar inteiro</button>
+  </div>
+</section>
+
+</div>
 <div class="dz-slide" id="dz-s-loja" data-dz="loja" data-rot="Loja" data-tz="vitrine">
 <div class="dz-fundo" aria-hidden="true"><img src="img/cine_torres.jpg" alt="" loading="lazy"></div>
 <section class="sec dz-bloco bl-loja-real" id="loja-real" aria-label="Loja: produtos reais da ERDOP, pedido e conta" data-v="vitrine">
@@ -6187,31 +6651,6 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 </div>
 <!-- 19/12 · A CORTINA (UX): entre Praga e as armas, o jogador entende como se joga, quem ele e' e a historia. Sobe por cima do palco preso. -->
 <div class="dz-cortina" id="dz-cortina">
-<div class="dz-dobra dz-fora" id="dobra-cidade" data-volta="dz-s-praga" role="region" aria-label="Debaixo da mesa · subsolo, personagens e torres">
-<div class="dz-dobra-cab"><p class="mono">Debaixo da mesa · subsolo, personagens e torres</p><button type="button" class="botao fio p dz-fecha" data-dz-fecha="dobra-cidade">&#8593; Recolher</button></div>
-<section class="sec cidade cidade-mais" id="cidade-mais">
-  <div class="env">
-    <div class="subsolo" id="subsolo">
-      <div>
-        <p class="rot">Debaixo da mesa</p>
-        <h3 class="tit p">O que há no <em>subsolo</em></h3>
-        <p class="nota" style="margin-top:14px" id="sub-nota"></p>
-      </div>
-      <div><h4>No jogo</h4><ul id="sub-jogo"></ul></div>
-      <div><h4>Na Praga real</h4><ul id="sub-real"></ul></div>
-    </div>
-    <ul class="elenco" id="elenco"></ul>
-
-    <div class="telhados">
-      <figure><img src="img/cine_torres.jpg" alt="As torres da fachada da catedral, janelas acesas contra o céu negro" loading="lazy"><figcaption class="mono">Torres da fachada oeste · 82 m</figcaption></figure>
-      <figure><img src="img/cine_pinaculo.jpg" alt="O pináculo da torre diante da lua cheia" loading="lazy" style="object-position:50% 40%"><figcaption class="mono">Torre sul · 96,6 m</figcaption></figure>
-      <figure><img src="img/cine_poste.jpg" alt="Lampião de rua aceso contra uma parede de reboco" loading="lazy"><figcaption class="mono">Malá Strana</figcaption></figure>
-      <figure><img src="img/cine_rosacea.jpg" alt="A rosácea iluminada por dentro" loading="lazy"><figcaption class="mono">A rosácea</figcaption></figure>
-    </div>
-  </div>
-</section>
-</div>
-
 <div class="tz" data-tz="sonar">
   <div class="tz-pe"><p class="mono">Fim de · Praga</p><a class="botao fio p" href="#lista">Entrar na lista de espera</a></div>
   <div class="tz-arte" aria-hidden="true"><svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice"><g class="tz-ondas"><circle cx="800" cy="350" r="40" style="--k:0"/><circle cx="800" cy="350" r="40" style="--k:1"/><circle cx="800" cy="350" r="40" style="--k:2"/><circle cx="800" cy="350" r="40" style="--k:3"/></g><g class="tz-alvos"><g style="--k:0" transform="translate(360 300)"><circle r="9" cy="-26"/><path d="M-12 0q12-10 24 0v34h-24z"/></g><g style="--k:1" transform="translate(520 470)"><circle r="9" cy="-26"/><path d="M-12 0q12-10 24 0v34h-24z"/></g><g style="--k:2" transform="translate(1110 260)"><circle r="9" cy="-26"/><path d="M-12 0q12-10 24 0v34h-24z"/></g><g style="--k:3" transform="translate(1270 440)"><circle r="9" cy="-26"/><path d="M-12 0q12-10 24 0v34h-24z"/></g><g style="--k:4" transform="translate(950 520)"><circle r="9" cy="-26"/><path d="M-12 0q12-10 24 0v34h-24z"/></g><g style="--k:5" transform="translate(640 220)"><circle r="9" cy="-26"/><path d="M-12 0q12-10 24 0v34h-24z"/></g></g><g class="tz-veias"><path pathLength="1" d="M800 350C700 300 640 240 520 230S330 160 220 90"/><path pathLength="1" d="M800 350C900 290 980 260 1080 250S1280 180 1400 110"/><path pathLength="1" d="M800 350C720 420 640 470 520 500S320 580 180 640"/><path pathLength="1" d="M800 350C890 420 990 450 1100 480S1300 560 1440 630"/><path pathLength="1" d="M800 350C780 260 790 170 760 60"/><path pathLength="1" d="M800 350C820 450 800 560 830 690"/></g></svg></div>
@@ -6250,11 +6689,11 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
       </article>
       <article class="vidro tri tri-fone tri-box" data-tri="fone">
         <h3>Sala de operações</h3>
-        <button type="button" class="tri-cel" id="tri-fone" aria-controls="dobra-sala" aria-label="Abrir a sala de operações: o celular narra as lendas">
+        <button type="button" class="tri-cel" id="tri-fone" aria-label="Entrar na sala de operações">
           <span class="fone-ilha" aria-hidden="true"></span>
           <span class="tri-cel-tela"><b id="tri-fone-hora">03:33</b><small>Praga · noite sem fim</small><span class="tri-notif"><b>Mensagens · agora</b><span id="tri-fone-msg">Pergunte ao Krysa</span></span><i>toque para destravar</i></span>
         </button>
-        <p class="tri-txt">Investigação e curiosidades: o celular narra as lendas das esculturas e o Krysa responde o que você perguntar.</p>
+        <p class="tri-txt">O mural da investigação, o mapa dos contratos e as estátuas que contam a própria lenda.</p>
       </article>
     </div>
   </div>
@@ -6310,36 +6749,16 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 </section>
 </div>
 
-<div class="dz-dobra dz-fora" id="dobra-sala" data-volta="bl-triade" role="region" aria-label="Sala de operações · investigação e lendas">
-<div class="dz-dobra-cab"><p class="mono">Sala de operações · investigação e lendas</p><button type="button" class="botao fio p dz-fecha" data-dz-fecha="dobra-sala">&#8593; Recolher</button></div>
-<section class="sec dz-bloco bl-sala" id="bl-sala" aria-label="Sala de operações: investigação e curiosidades">
-  <div class="env so-grade">
-    <div class="so-fone">
-      <div class="so-cel" id="so-cel">
-        <span class="fone-ilha" aria-hidden="true"></span>
-        <div class="so-tela" id="so-tela" aria-live="polite">
-          <p class="mono so-cab"><b id="so-hora">03:33</b><span>Krysa · arquivo de lendas</span></p>
-          <h3 id="so-nome">Escolha uma escultura</h3>
-          <p class="mono so-tag" id="so-tag"></p>
-          <p class="so-leg" id="so-leg">O Krysa conta o que é verdade na pedra e o que ela virou no jogo.</p>
-          <div class="so-prog" aria-hidden="true"><i id="so-barra"></i></div>
-          <div class="so-ctl"><button type="button" class="so-play" id="so-play" aria-label="Tocar ou pausar a narração" disabled><i></i></button>
-            <button type="button" class="botao fio p" id="so-krysa" aria-haspopup="dialog">Pergunte ao Krysa</button></div>
-        </div>
-      </div>
-    </div>
-    <div class="so-lado">
-      <h2 class="dz-tit"><b>Sala de operações</b> <i>—</i> o que é real</h2>
-      <p class="txt">Investigação e curiosidades: as esculturas de Praga que entraram no jogo e a lenda de cada uma, narrada em cada cartaz.</p>
-      <ul class="so-pecas" id="so-pecas"></ul>
-      <div class="so-acoes"><a class="botao p" href="#sala">Explorar a sala de operações</a><a class="botao fio p" href="#subsolo">Debaixo da mesa</a></div>
-    </div>
-  </div>
-</section>
-</div>
-
 <!-- referencias 7 e 8: o box da Inquisicao desdobra as regras; e o painel que nasce aberto -->
-<div class="dz-dobra dz-fora tri-painel" id="dobra-inq" data-volta="bl-triade" role="region" aria-label="A Inquisição · as regras e o inimigo">
+<div class="dz-dobra dz-fora" id="dobra-inq" data-volta="bl-triade" role="region" aria-label="Dossiê da Inquisição · as regras e o inimigo">
+<div class="dz-dobra-cab"><p class="mono">Dossiê da Inquisição · as regras e o inimigo</p><button type="button" class="botao fio p dz-fecha" data-dz-fecha="dobra-inq">&#8593; Recolher</button></div>
+<section class="ds-foto" id="ds-foto" aria-label="Os quatro guardas da Inquisição: toque em um para ver a ficha">
+  <img src="img/cenas/inquisicao.webp" alt="Quatro guardas da Inquisição numa rua de Praga sob chuva" loading="lazy">
+  <header><p class="mono">Arquivo da corte · confidencial</p><h2 class="tit m">Conheça quem <em>caça você</em></h2></header>
+  <div class="ds-pts" id="ds-pts"></div>
+  <aside class="rc-aco ds-ficha" id="ds-ficha" aria-live="polite"></aside>
+</section>
+
 <section class="sec dz-bloco bl-regras" id="bl-regras" aria-label="As regras do jogo e o inimigo">
 <div class="env bl-regras-grade">
 <div class="bl-regras-esq">
@@ -6377,7 +6796,8 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 </div>
 </div>
 </section>
-<div class="dz-dobra dz-fora" id="dobra-jogo" data-volta="bl-regras" role="region" aria-label="A ideia do vampiro · ficha do personagem">
+</div>
+<div class="dz-dobra dz-fora" id="dobra-jogo" data-volta="bl-triade" role="region" aria-label="A ideia do vampiro · ficha do personagem">
 <div class="dz-dobra-cab"><p class="mono">A ideia do vampiro · ficha do personagem</p><button type="button" class="botao fio p dz-fecha" data-dz-fecha="dobra-jogo">&#8593; Recolher</button></div>
 <section class="vamp" id="vampiro">
   <div class="flx rev-flx" id="revoada" style="--telas:3" aria-label="A ideia do vampiro">
@@ -6408,7 +6828,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 </section>
 </div>
 
-<div class="dz-dobra dz-fora" id="dobra-combate" data-volta="bl-regras" role="region" aria-label="Modelo de combate">
+<div class="dz-dobra dz-fora" id="dobra-combate" data-volta="bl-triade" role="region" aria-label="Modelo de combate">
 <div class="dz-dobra-cab"><p class="mono">Modelo de combate</p><button type="button" class="botao fio p dz-fecha" data-dz-fecha="dobra-combate">&#8593; Recolher</button></div>
 <section class="sec dz-bloco bl-combate" id="combate" aria-label="Modelo de combate">
   <div class="env">
@@ -6420,7 +6840,6 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 </section>
 </div>
 
-</div>
 
 <div class="tz" data-tz="nave">
   <div class="tz-arte" aria-hidden="true"><svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice"><g class="tz-arcos"><path pathLength="1" style="--k:0" d="M230 700V330Q230 120 380 40Q530 120 530 330V700"/><path pathLength="1" style="--k:1" d="M610 700V290Q610 80 800 10Q990 80 990 290V700"/><path pathLength="1" style="--k:2" d="M1070 700V330Q1070 120 1220 40Q1370 120 1370 330V700"/></g><g class="tz-velas"><g style="--k:0" transform="translate(260 560)"><rect x="-5" y="0" width="10" height="70"/><ellipse cy="-14" rx="6" ry="14"/></g><g style="--k:1" transform="translate(400 560)"><rect x="-5" y="0" width="10" height="70"/><ellipse cy="-14" rx="6" ry="14"/></g><g style="--k:2" transform="translate(540 560)"><rect x="-5" y="0" width="10" height="70"/><ellipse cy="-14" rx="6" ry="14"/></g><g style="--k:3" transform="translate(680 560)"><rect x="-5" y="0" width="10" height="70"/><ellipse cy="-14" rx="6" ry="14"/></g><g style="--k:4" transform="translate(920 560)"><rect x="-5" y="0" width="10" height="70"/><ellipse cy="-14" rx="6" ry="14"/></g><g style="--k:5" transform="translate(1060 560)"><rect x="-5" y="0" width="10" height="70"/><ellipse cy="-14" rx="6" ry="14"/></g><g style="--k:6" transform="translate(1200 560)"><rect x="-5" y="0" width="10" height="70"/><ellipse cy="-14" rx="6" ry="14"/></g><g style="--k:7" transform="translate(1340 560)"><rect x="-5" y="0" width="10" height="70"/><ellipse cy="-14" rx="6" ry="14"/></g></g></svg></div>
@@ -6482,33 +6901,6 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 <section class="sec ps-inteiro" id="passe-inteiro" aria-label="O passe inteiro"><div class="env" id="ps-int-env"></div></section>
 </div>
 
-<div class="dz-dobra dz-fora" id="dobra-patente" data-volta="dz-s-passe" role="region" aria-label="Patente e ranking">
-<div class="dz-dobra-cab"><p class="mono">Patente e ranking</p><button type="button" class="botao fio p dz-fecha" data-dz-fecha="dobra-patente">&#8593; Recolher</button></div>
-<section class="sec rk-flx rk-sec" id="patente" aria-label="Patente e ranking: a disputa mundial (simulação)">
-  <!-- simplificado (pedido do dono): um bloco só, escada de patentes + top 5; o placar inteiro abre em gaveta (#m-rk) -->
-  <div class="env">
-    <p class="rot">07 · Patente e ranking</p>
-    <h2 class="tit m">A disputa <em>mundial</em></h2>
-    <div class="rk-bloco">
-      <div class="rk-escada">
-        <p class="rk-h" id="rk-escada-h">Patente: do nível 1 até ANCIÃO</p>
-        <ol class="rk-degraus" id="rk-escada"></ol>
-      </div>
-      <div class="rk-top5">
-        <p class="rk-h">Top 5 mundial <span class="selo-prop">simulação</span></p>
-        <ol id="rk-top5"></ol>
-        <div class="rk-busca" role="search" aria-label="Pesquisar jogador no ranking (simulação)">
-          <label for="rk-q">Pesquisar jogador</label>
-          <div class="rk-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="rk-q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="apelido, ex.: VeiaAberta" aria-describedby="rk-achados"></div>
-          <ol class="rk-achados" id="rk-achados" aria-live="polite"></ol>
-        </div>
-      </div>
-    </div>
-    <button class="botao fio p rk-tudo" type="button" id="rk-tudo" aria-haspopup="dialog">Ver o placar inteiro</button>
-  </div>
-</section>
-</div>
-
 <div class="dz-dobra dz-fora" id="dobra-banda" data-volta="dz-s-radio" role="region" aria-label="A ERDOP dentro do jogo">
 <div class="dz-dobra-cab"><p class="mono">A ERDOP dentro do jogo</p><button type="button" class="botao fio p dz-fecha" data-dz-fecha="dobra-banda">&#8593; Recolher</button></div>
 <section class="banda banda-mais" id="banda-mais">
@@ -6541,7 +6933,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
         <h3>Para artistas</h3>
         <p>Grafites, cartazes, tatuagens e maquiagens entram no jogo como arte de parede e como opções do personagem.</p>
         <ul class="bd-tipos"><li>Grafite e pichação</li><li>Cartaz e outdoor</li><li>Tatuagem</li><li>Maquiagem</li></ul>
-        <p class="nota" id="bd-artista-nota">Inscrição de artistas: usa por enquanto o mesmo formulário das bandas (pendente do dono: serviço e termos próprios).</p>
+        <p class="nota" id="bd-artista-nota">Artistas usam o mesmo formulário das bandas.</p>
         <button type="button" class="botao fio p" id="bd-artista-abrir" aria-haspopup="dialog">Quero mandar a minha arte</button>
       </article>
       <article class="vidro bd-crm" id="bd-crm" aria-label="Área da banda (prévia)">
@@ -6564,7 +6956,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
   <div class="env">
     <div class="lj-cab">
       <div>
-        <p class="rot">08 · A loja</p>
+        <p class="rot">09 · A loja</p>
         <h2 class="tit m">No jogo. E na sua <em>porta</em>.</h2>
       </div>
       <p class="txt" data-t="loja.texto"></p>
@@ -6586,6 +6978,14 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 </div>
 
 <!-- as artes das travessias dos slides: continuam na pagina (o menu e o slider tocam a mesma arte), fora do fluxo -->
+<div class="dz-dobra dz-fora" id="int-mural" data-volta="dz-s-sala" role="region" aria-label="Mural da investigação">
+<div class="dz-dobra-cab"><p class="mono">Mural da investigação</p><button type="button" class="botao fio p dz-fecha" data-dz-fecha="int-mural">&#8593; Recolher</button></div>
+<div class="im-cx"></div></div>
+
+<div class="dz-dobra dz-fora" id="int-lugares" data-volta="dz-s-sala" role="region" aria-label="Mapa tático · os doze lugares da caçada">
+<div class="dz-dobra-cab"><p class="mono">Mapa tático · os doze lugares da caçada</p><button type="button" class="botao fio p dz-fecha" data-dz-fecha="int-lugares">&#8593; Recolher</button></div>
+<div class="im-cx lg-grade"></div></div>
+
 <div class="dz-tz-fonte" aria-hidden="true">
 <div class="tz" data-tz="alfinete">
   <div class="tz-pe"><p class="mono">Fim de · Como se joga</p><a class="botao fio p" href="#lista">Entrar na lista de espera</a></div>
@@ -6641,9 +7041,9 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
         <p class="mono">Trégua de São Vito</p>
         <a class="botao pulsa" href="#lista">Romper o lacre</a>
       </article>
-      <article class="vidro tg-passar">
-        <h3>Formar trio <small>o primeiro squad</small></h3>
-        <p>Ninguém caça sozinho: passe o convite adiante a <b>+2 amigos</b>. Com <b>3 cadastros</b> o trio vira o seu primeiro squad na aba Social do jogo.</p>
+      <article class="tg-passar">
+        <h3>O convite vale por três</h3>
+        <p>Ninguém caça sozinho. Escreva os nomes de dois aliados: com três cadastros, o trio vira o seu primeiro squad no jogo.</p>
         <ol class="sq-vagas" id="sq-vagas" aria-label="Vagas do squad"></ol>
         <p class="sq-cod">Código do squad <b id="sq-cod"></b></p>
         <div class="tg-redes" id="tg-redes" role="group" aria-label="Onde compartilhar"></div>
@@ -6660,7 +7060,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
   <div class="cripta-foto" id="cripta-foto" aria-hidden="true" hidden></div>
   <canvas class="cripta-cv" id="cripta-cv" aria-hidden="true"></canvas>
   <div class="env">
-    <p class="rot">09 · O avanço do projeto</p>
+    <p class="rot">10 · O avanço do projeto</p>
     <h2 class="tit">O que já <em>roda</em></h2>
     <div class="cripta-palco" id="cripta-palco">
       <div class="cp-cena" id="cp-cena"><ul class="cripta-telas" id="cripta-telas" aria-label="Partes do projeto nas telas da cripta"></ul></div>
@@ -6873,7 +7273,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 <div class="modal" id="m-rk" role="dialog" aria-modal="true" aria-labelledby="mr-tit" hidden>
   <div class="m-caixa m-gaveta m-rk">
     <button class="m-x" type="button" aria-label="Fechar">&#215;</button>
-    <p class="rot">07 · Patente e ranking</p>
+    <p class="rot">08 · Patente e ranking</p>
     <h3 class="mg-tit" id="mr-tit">O placar inteiro</h3>
     <p class="rk-selo"><span class="selo-prop">simulação</span><span>o ranking abre com o jogo</span></p>
     <ol class="rk-passos" id="rk-passos" hidden></ol>
@@ -6937,7 +7337,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
       <label for="fb-email">E-mail de contato<input id="fb-email" name="email" type="email" autocomplete="email" maxlength="120" required></label>
       <label class="check" for="fb-ok"><input id="fb-ok" name="aceite" type="checkbox" required><span>Aceito ser procurado pela equipe do BESTIAL neste e-mail sobre as próximas temporadas.</span></label>
       <p class="erro" id="fb-erro" role="alert"></p>
-      <button class="botao fio" type="submit" id="fb-enviar">Inscrever a banda</button>
+      <button class="botao fio" type="submit" id="fb-enviar">Enviar a minha música</button>
       <p class="estado" id="fb-estado" role="status"></p>
     </form>
   </div>
@@ -7192,7 +7592,7 @@ function palco3D(canvas,quadro,op){
   var r; try{r=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:!!(op&&op.alfa),powerPreference:'high-performance'})}catch(e){return null}
   r.setPixelRatio(window.__leve?1:Math.min(window.devicePixelRatio||1,1.75));
   var visivel=false,rodando=false,ant=0,P={r:r,w:1,h:1,sujo:true};
-  function medir(){var b=canvas.getBoundingClientRect();if(!b.width||!b.height)return;P.w=b.width;P.h=b.height;r.setSize(b.width,b.height,false);if(P.aoMedir)P.aoMedir();P.sujo=true}
+  function medir(){var b=canvas.getBoundingClientRect();if(!b.width||!b.height)return;P.w=canvas.offsetWidth||b.width;P.h=canvas.offsetHeight||b.height;r.setSize(P.w,P.h,false);if(P.aoMedir)P.aoMedir();P.sujo=true}
   function laco(t){
     if(!visivel||document.hidden){rodando=false;return}
     var dt=Math.min(.05,(t-ant)/1000||0);ant=t; quadro(dt,t/1000,P);
@@ -7200,7 +7600,7 @@ function palco3D(canvas,quadro,op){
     requestAnimationFrame(laco);
   }
   P.acordar=function(){P.sujo=true;if(!rodando&&visivel){rodando=true;ant=performance.now();requestAnimationFrame(laco)}};
-  new IntersectionObserver(function(es){visivel=es[0].isIntersecting;P.acordar()},{rootMargin:'120px'}).observe(canvas);
+  new IntersectionObserver(function(es){visivel=es[es.length-1].isIntersecting;P.acordar()},{rootMargin:'120px'}).observe(canvas);
   window.addEventListener('resize',function(){medir();P.acordar()});
   document.addEventListener('visibilitychange',P.acordar);
   if(CALMO) window.addEventListener('scroll',P.acordar,{passive:true});
@@ -8224,7 +8624,7 @@ function abrirRessonancia(D,S){
   }
   if(fig)fig.aoFim(ancora);
   var tw=null,prox={p:0};
-  if(TEM_GSAP){tw=gsap.to(prox,{p:1,ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.6},onUpdate:function(){cenaFn(prox.p)}});cenaFn(prox.p)}
+  if(TEM_GSAP&&sec.id!=='sentidos'){tw=gsap.to(prox,{p:1,ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.6},onUpdate:function(){cenaFn(prox.p)}});cenaFn(prox.p)}
   else fluxo(sec,cenaFn);
   function irPara(pp){var y;if(tw&&tw.scrollTrigger){var st=tw.scrollTrigger;y=st.start+(st.end-st.start)*pp}else{var t=sec.getBoundingClientRect().top+window.scrollY;y=t+(sec.offsetHeight-window.innerHeight)*pp}
     window.scrollTo({top:y,behavior:'smooth'})}
@@ -10835,7 +11235,7 @@ var DZ=(function(){
   var at=0,tr=0,curso=0;
   var P={praga:0,ceu:0,carro:0};  /* avanços tocados pelo slide: a construção da maquete, a descida do céu, a câmera do carro */
   var anims={},ocioAte=0,auto=true,rolagem=null,explora=false,pronto=false,radioTopo=false;
-  var MAIS={praga:['dobra-cidade','subsolo','Debaixo da mesa'],passe:['dobra-patente','patente','Patente e ranking'],loja:['dobra-loja','loja','Cosméticos do jogo'],radio:['dobra-banda','banda-fim','A ERDOP no jogo']};
+  var MAIS={}; /* 19/12 (home em dois sliders): nao ha' mais sub aba embaixo de slide; tudo tem slide proprio ou abre por dentro (RC.interior) */
   function agora(){return performance.now()}
   function vh(){return window.innerHeight}
   function topoDz(){return dz.getBoundingClientRect().top+window.scrollY}
@@ -10862,7 +11262,7 @@ var DZ=(function(){
       if(k<1)requestAnimationFrame(passo);else{delete anims[nome];if(fim)fim()}})(t0);
   }
   function pintarTempos(){
-    var a=$('#pg-tempo input'),b=$('#rd-tempo input');
+    var a=$('#pg-tempo input'),b=null;
     if(a&&document.activeElement!==a)a.value=Math.round(clamp(P.praga/.72,0,1)*1000);
     if(b&&document.activeElement!==b)b.value=Math.round(P.carro*1000);
     var c3=$('.cr-3d');if(c3){var pl=P.carro>=.995;if(pl!==c3.classList.contains('cr-plano'))c3.classList.toggle('cr-plano',pl)}
@@ -10899,7 +11299,8 @@ var DZ=(function(){
         if(veu.getAttribute('data-tz')!==tema||!veu.firstChild){var f=$('.tz[data-tz="'+tema+'"] .tz-arte');veu.innerHTML=f?f.outerHTML.replace(/ id="[^"]*"/g,''):'';veu.setAttribute('data-tz',tema)}
         veu.hidden=false;veu.style.opacity=(Math.sin(Math.PI*t)*.9).toFixed(3);veu.style.setProperty('--p',t.toFixed(3))}
       else if(!veu.hidden){veu.hidden=true}}
-    $$('#dz-pontos button').forEach(function(b,i){var s=i===(t>=.5?k+1:k);b.setAttribute('aria-selected',s?'true':'false');b.tabIndex=s?0:-1});
+    var fk=t>=.5?k+1:k,dk=fk<MC?0:1;raiz.setAttribute('data-deck',dk);
+    $$('#dz-pontos button').forEach(function(b,i){b.hidden=(i<MC?0:1)!==dk;var s=i===fk;b.setAttribute('aria-selected',s?'true':'false');b.tabIndex=s?0:-1});
     var foco=t>=.5?k+1:k,nome=slides[foco].getAttribute('data-dz'),m=MAIS[nome],bt=$('#dz-mais');
     if(bt)bt.hidden=true; /* pedido de 12/12 (A4): o atalho de conteudo mora dentro do slide (.dz-atalho) */
     dz.setAttribute('data-at',nome);
@@ -10921,7 +11322,7 @@ var DZ=(function(){
   var orb={g:0,t:0,ts:0,z:0,zs:0};
   function revelarAbertura(){var sp=$('#dz-s-praga');if(sp&&sp.classList.contains('pg-espera')){sp.classList.remove('pg-espera');sp.classList.add('pg-pronta');
       console.info('[abertura] textos revelados com a maquete em '+P.praga.toFixed(2)+' (0.72 = cidade pronta)')}}
-  function salaVer(){var o=DZ.sala;if(!o)return;var tudo=!ON||explora;o.g.visible=tudo;
+  function salaVer(){var o=DZ.sala;if(!o)return;var tudo=!ON; /* 19/12: explorar o mapa continua em projecao; a sala de modelos simples deu lugar ao slide da sala de operacoes */o.g.visible=tudo;
     /* referencia 1: no heroi a maquete flutua num fundo infinito, sem mesa: papeis, jornal e celular so voltam ao explorar a sala */
     if(o.m)o.m.children.forEach(function(c){if(/^(papeis|jornal|celular)$/.test(c.name)){if(c.userData.dzV===undefined)c.userData.dzV=c.visible;c.visible=tudo?c.userData.dzV:false}});
     if(typeof RC!=='undefined')RC.holo(!tudo);
@@ -10930,7 +11331,7 @@ var DZ=(function(){
     /* pedido de 12/12 (B9): fechar a sala a partir do quadro ou do subsolo devolvia a maquete afundada na tela (a camera ficava na vista do filho).
        Ao fechar, a sala volta primeiro para a vista da maquete; ao abrir de novo, comeca sempre por ela. */
     (function(){var g=$('#mesa-geral'),sp=$('#dz-s-praga .sala-palco'),v=sp&&sp.getAttribute('data-vista');if(g&&v&&v!=='mesa'){g.click();console.info('[sala] '+(sim?'abrindo':'fechando')+' com a vista em "'+v+'": voltou para a maquete antes')}})();
-    explora=sim;salaVer();raiz.classList.toggle('dz-sala',!!sim);if(sim)salaCtl();var s=$('#dz-s-praga');s.classList.toggle('pg-explora',sim);$('#pg-voltar').hidden=!sim;$('#pg-explorar').hidden=sim;
+    explora=sim;salaVer();raiz.classList.toggle('dz-sala',!!sim);if(sim)salaCtl();if(salaCtl.camada)salaCtl.camada('cidade');var s=$('#dz-s-praga');s.classList.toggle('pg-explora',sim);$('#pg-voltar').hidden=!sim;$('#pg-explorar').hidden=sim;
     tocar('praga',sim?1:.72,sim?1500:1100);tocar('ceu',sim?1:0,sim?1500:1100);ocioAte=agora()+(sim?600000:9000);
   }
 
@@ -10938,36 +11339,20 @@ var DZ=(function(){
      (tudo o que antes pedia clique na cena) e ganha o botao de fechar, que devolve ao pai (a maquete). Sair do slide 1 tambem fecha a sala. */
   function salaCtl(){
     if(salaCtl.ok)return;var bs=$('.dz-base');if(!bs){console.warn('[sala] controlador da sala NAO montado: falta .dz-base');return}salaCtl.ok=true;
-    var OP=[['mesa-geral','Maquete'],['mesa-quadro','Quadro'],['mesa-sub','Subsolo'],['mesa-jornal','Jornal'],['mesa-krysa','Krysa']],g=document.createElement('div');
-    g.className='dz-sala-ops';g.setAttribute('role','group');g.setAttribute('aria-label','Sala de operações');
-    g.innerHTML='<button type="button" class="ds-fechar" data-ds="fechar" aria-label="Fechar a sala e voltar à maquete"><i aria-hidden="true">&#8630;</i><span>Voltar à maquete</span></button><b class="mono">Sala de operações</b>'+
-      OP.filter(function(o){var b=document.getElementById(o[0]);return b&&!b.hidden}).map(function(o){return '<button type="button" data-ds="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>'}).join('')+
-      '<button type="button" class="ds-mais" data-dz-abre="dobra-cidade" data-dz-alvo="subsolo">Debaixo da mesa <i aria-hidden="true">&#8595;</i></button>';
+    var OP=[['cidade','Lugares'],['subsolo','Subsolo'],['torres','Torres']],g=document.createElement('div'),inf=$('#cidade-mais');
+    g.className='dz-sala-ops';g.setAttribute('role','group');g.setAttribute('aria-label','Camadas do mapa de Praga');
+    g.innerHTML='<button type="button" class="ds-fechar" data-ds="fechar" aria-label="Fechar o mapa e voltar à abertura"><i aria-hidden="true">&#8630;</i><span>Voltar</span></button><b class="mono">Mapa de Praga</b>'+
+      OP.map(function(o,i){return '<button type="button" data-ds="'+o[0]+'" aria-pressed="'+(i?'false':'true')+'">'+o[1]+'</button>'}).join('');
     bs.appendChild(g);
-    function espelho(){$$('[data-ds]',g).forEach(function(b){var o=document.getElementById(b.getAttribute('data-ds'));if(o)b.setAttribute('aria-pressed',o.getAttribute('aria-pressed')==='true'?'true':'false')})}
-    g.addEventListener('click',function(e){var b=e.target.closest('[data-ds]');if(!b)return;var k=b.getAttribute('data-ds');
-      if(k==='fechar'){explorar(false);return}var o=document.getElementById(k);if(o)o.click();setTimeout(espelho,60)});
-    var mc=$('#mesa-ctrl');if(mc&&window.MutationObserver)new MutationObserver(espelho).observe(mc,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
-    window.addEventListener('keydown',function(e){if(e.key==='Escape'&&explora&&!$('.modal:not([hidden])')&&!$('.dt-zoom')){explorar(false)}});
-    espelho();console.info('[sala] controlador da sala montado com '+$$('[data-ds]',g).length+' botoes (fechar + vistas); as abas soltas na cena saem')}
+    function camada(k){$('#dz-s-praga').setAttribute('data-camada',k);if(inf)inf.scrollTop=0;$$('[data-ds]',g).forEach(function(b){if(b.getAttribute('data-ds')!=='fechar')b.setAttribute('aria-pressed',b.getAttribute('data-ds')===k?'true':'false')});
+      orb.t=k==='subsolo'?-.28:k==='torres'?-.12:0;orb.z=k==='cidade'?0:.3;if(DZ.sala)DZ.sala.acordar();console.info('[mapa] camada '+k)}
+    salaCtl.camada=camada;
+    g.addEventListener('click',function(e){var b=e.target.closest('[data-ds]');if(!b)return;var k=b.getAttribute('data-ds');if(k==='fechar')explorar(false);else camada(k)});
+    window.addEventListener('keydown',function(e){if(e.key==='Escape'&&explora&&!$('.modal:not([hidden])')&&!$('.dt-zoom,.dz-int:not(.dz-fora)')){explorar(false)}});
+    console.info('[mapa] controlador do mapa montado com '+$$('[data-ds]',g).length+' botoes')}
 
   /* ---------- referencia 7: os tres boxes sao uma sanfona. Um expande e mostra o seu painel; os outros recolhem e seguem clicaveis ---------- */
-  var TRI={res:'dobra-sentidos',inq:'dobra-inq',fone:'dobra-sala'},TRIK={'dobra-sentidos':'res','dobra-inq':'inq','dobra-sala':'fone'},salaSom=null;
-  function tri(k){var g=$('.tri-grade');if(!g||!TRI[k])return;g.setAttribute('data-ab',k);
-    Object.keys(TRI).forEach(function(q){var d=document.getElementById(TRI[q]),on=q===k,c=$('.tri-box[data-tri="'+q+'"]');
-      if(d){d.classList.toggle('dz-fora',!on);d.classList.toggle('aberta',on)}
-      if(c){c.classList.toggle('tri-on',on);c.setAttribute('aria-expanded',on?'true':'false')}});
-    if(k!=='fone'&&salaSom)salaSom.pause();
-    console.info('[triade] painel "'+k+'" aberto pelo box de cima');
-    refrescar()}
-  /* 12/12 noite: os paineis sao um recolher do box de cima. Nascem fechados; o box abre o seu e, clicado de novo, recolhe */
-  function triFechar(porque){var g=$('.tri-grade');if(!g)return;var era=g.getAttribute('data-ab');g.setAttribute('data-ab','');
-    Object.keys(TRI).forEach(function(q){var d=document.getElementById(TRI[q]),c=$('.tri-box[data-tri="'+q+'"]');
-      if(d){d.classList.add('dz-fora');d.classList.remove('aberta')}
-      if(c){c.classList.remove('tri-on');c.setAttribute('aria-expanded','false')}});
-    if(salaSom)salaSom.pause();
-    console.info('[triade] paineis recolhidos ('+porque+(era?'; estava aberto "'+era+'"':'')+'); visiveis agora: '+$$('.tri-painel:not(.dz-fora),#dobra-sentidos:not(.dz-fora),#dobra-sala:not(.dz-fora)').length);
-    refrescar()}
+  var salaSom=null;
   /* ---------- catedral em wireframe na transicao dos clas (12/12 noite) ---------- */
   setTimeout(function(){var g=document.querySelector('.tz[data-tz="nave"] .tz-arcos');if(!g){console.warn('[catedral] NAO desenhada: falta .tz[data-tz="nave"] .tz-arcos');return}
     var P=[],T=[];function p(d,k,c){P.push('<path pathLength="1" style="--k:'+k+'"'+(c?' class="'+c+'"':'')+' d="'+d+'"/>')}
@@ -11078,33 +11463,27 @@ var DZ=(function(){
     console.info('[convite] um so\' convite: secao antiga '+(l&&l.offsetHeight===0?'fora da pagina':'AINDA VISIVEL ('+(l?l.offsetHeight:'?')+' px)')+', transicao do envelope '+(z&&z.offsetHeight===0?'fora da pagina':'AINDA VISIVEL')+', Formar trio '+(trio&&trio.offsetHeight>0?'visivel':'escondido ate\' romper o lacre'))},0);
   /* ---------- cascatas ---------- */
   function refrescar(){try{if(window.ScrollTrigger)ScrollTrigger.refresh()}catch(e){}window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('scroll'))}
+  /* 19/12: cada cascata virou um INTERIOR (recria_home.js, RC.interior): as portas fecham, abrem, e o conteudo aparece por cima da pagina, que fica onde estava */
   function abrirDobra(id,alvoId,sem){
+    if(id==='dobra-loja'){RC.lojaModo('jogo');irSlide(slides.indexOf($('#dz-s-loja')),true);return $('#loja-real')}
+    if(id==='dobra-banda'){RC.bandaAbrir();return $('#m-banda')}
     var d=document.getElementById(id);if(!d)return null;
-    var pai=d.parentElement&&d.parentElement.closest('.dz-dobra');if(pai&&pai.classList.contains('dz-fora'))abrirDobra(pai.id,null,true);
-    if(TRIK[id]&&d.classList.contains('dz-fora'))tri(TRIK[id]);
-    if(d.classList.contains('dz-fora')){d.classList.remove('dz-fora');d.classList.add('aberta');refrescar();
-      $$('[data-dz-abre="'+id+'"],[aria-controls="'+id+'"]').forEach(function(b){b.setAttribute('aria-expanded','true')})}
-    var alvo=(alvoId&&document.getElementById(alvoId))||d;
-    if(!sem)navegar(alvo);
-    return alvo;
+    RC.interior(d,(alvoId&&document.getElementById(alvoId))||null,sem);
+    return d;
   }
-  function fecharDobra(id,volta){
-    var d=document.getElementById(id);if(!d||d.classList.contains('dz-fora'))return;
-    var v=document.getElementById(volta||d.getAttribute('data-volta'));
-    d.classList.add('dz-fora');d.classList.remove('aberta');
-    $$('[data-dz-abre="'+id+'"],[aria-controls="'+id+'"]').forEach(function(b){b.setAttribute('aria-expanded','false')});
-    if(id==='dobra-sentidos'||id==='dobra-sala')triFechar('painel fechado');
-    refrescar();
-    if(v){var k=slides.indexOf(v);if(ON&&k>=0)window.scrollTo(0,inicio(k));else v.scrollIntoView({block:'start'});
-      v.classList.add('dz-voltou');setTimeout(function(){v.classList.remove('dz-voltou')},1800)}
-  }
+  function fecharDobra(id){var d=document.getElementById(id);if(d&&!d.classList.contains('dz-fora'))RC.interiorFechar(d)}
   /* o menu e as âncoras passam por aqui antes de pular: abre a cascata ou troca o slide. Devolve true se já rolou. */
   function ir(alvo){
     if(!alvo)return false;
-    var d=alvo.closest('.dz-dobra.dz-fora');while(d){abrirDobra(d.id,null,true);d=alvo.closest('.dz-dobra.dz-fora')}
+    if(alvo.id==='loja'||alvo.closest('#dobra-loja')){abrirDobra('dobra-loja');return true}
+    if(alvo.id==='beco-gestos'){RC.lojaModo('gestos');irSlide(slides.indexOf($('#dz-s-loja')),true);return true}
+    if(/^(bandas|banda-mais|banda-fim|dobra-banda)$/.test(alvo.id)||alvo.closest('#m-banda')){RC.bandaAbrir();return true}
+    var d=alvo.closest('.dz-dobra');if(d){if(d.classList.contains('dz-fora'))abrirDobra(d.id,alvo.id,true);else RC.interiorIr(d,alvo);return true}
+    if(RC.interiorTodos)RC.interiorTodos();
     var s=alvo.closest('.dz-slide');
     if(s&&ON){var k=slides.indexOf(s);rolagem=null;window.scrollTo(0,inicio(k));
-      if(alvo.id==='sala'&&!explora)explorar(true);
+      if((alvo.id==='sala'||alvo.closest('#cidade-mais'))&&!explora)explorar(true);
+      if(alvo.closest('#cidade-mais')&&salaCtl.camada)salaCtl.camada(alvo.closest('.telhados')?'torres':'subsolo');
       if(alvo.closest('.ps-gaveta')&&DZX.passeGaveta)DZX.passeGaveta(true);
       if(alvo.id==='custom'||alvo.id==='abertura'||alvo.id==='cinematica'){if(explora&&s.id!=='dz-s-praga')explorar(false)}
       return true}
@@ -11117,11 +11496,9 @@ var DZ=(function(){
     var sec=$('#sentidos');if(!sec)return;
     pulsoX();abrirDobra('dobra-sentidos','sentidos');
     if(!PRESO||CALMO)return;
-    setTimeout(function(){
-      var topo=sec.getBoundingClientRect().top+window.scrollY,fim=topo+sec.offsetHeight-vh(),t0=agora(),D=30000;resTocando=t0;
-      (function passo(t){if(resTocando!==t0)return;var k=clamp((t-t0)/D,0,1);window.scrollTo(0,topo+(fim-topo)*k);
-        if(k<1)requestAnimationFrame(passo);else{resTocando=null;setTimeout(function(){fecharDobra('dobra-sentidos','bl-triade');
-          $$('.tri-inq,.tri-fone').forEach(function(c){c.classList.add('tri-vez');setTimeout(function(){c.classList.remove('tri-vez')},2600)})},900)}})(t0);
+    setTimeout(function(){var d=$('#dobra-sentidos');if(!d||d.classList.contains('dz-fora'))return;
+      var topo=sec.offsetTop,fim=topo+sec.offsetHeight-vh(),t0=agora(),D=30000;resTocando=t0;
+      (function passo(t){if(resTocando!==t0||d.classList.contains('dz-fora'))return;var k=clamp((t-t0)/D,0,1);d.scrollTop=topo+(fim-topo)*k;if(k<1)requestAnimationFrame(passo);else resTocando=null})(t0);
     },1500);
   }
   function pulsoX(){raiz.classList.remove('x-pulso');void raiz.offsetWidth;raiz.classList.add('x-pulso');clearTimeout(pulsoX.t);pulsoX.t=setTimeout(function(){raiz.classList.remove('x-pulso')},1400)}
@@ -11167,9 +11544,10 @@ var DZ=(function(){
       /* a previa: muda e em laco, esmaecida atras do texto, so' enquanto o slide da cinematica esta' na tela */
       function previa(){if(assistindo||CALMO||(navigator.connection&&navigator.connection.saveData))return;fonte();v.muted=true;v.loop=true;
         var p=v.play();if(p&&p.then)p.then(function(){console.info('[cinematica] previa muda tocando esmaecida (opacidade '+getComputedStyle(v).opacity+')')},function(er){console.warn('[cinematica] previa NAO tocou: '+(er&&er.name))})}
-      function assistir(){fonte();assistindo=true;v.loop=false;v.muted=false;v.currentTime=0;
-        var p=v.play();estado(); /* a previa ja' tocava: sem evento play novo, entao acende aqui */
-        if(p&&p.then)p.then(estado,function(er){assistindo=false;estado();console.warn('[cinematica] o play NAO comecou: '+(er&&er.name))})}
+      /* 19/12: a cinematica abre num modal com X, Esc e clique fora; a previa muda do fundo para enquanto isso */
+      function assistir(){var m=$('#m-cine'),f=$('#filme');v.pause();DZ.segurar(600000);
+        Modal.abrir(m,$('.nf-assistir',hero),{aoAbrir:function(){if(!f.getAttribute('src'))f.src='media/cinematica.mp4';f.currentTime=0;var p=f.play();if(p&&p.catch)p.catch(function(er){console.warn('[cinematica] o play NAO comecou: '+er.name)});console.info('[cinematica] aberta no modal')},
+          aoFechar:function(){f.pause();previa();DZ.segurar(9000);console.info('[cinematica] modal fechado em '+f.currentTime.toFixed(1)+' s')}})}
       DZX.cinePrevia=previa;
       $('.nf-assistir',hero).addEventListener('click',assistir);
       $('.nf-info',hero).addEventListener('click',function(){irSlide(slides.indexOf(s)+1)});
@@ -11243,13 +11621,13 @@ var DZ=(function(){
        na esquerda e os seguintes na direita. Parar o mouse numa lombada abre aquela pagina (clique abre na hora). */
     (function(){var L=22,ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X'],cx=document.createElement('div');cx.className='dz-pgs';cx.setAttribute('role','group');cx.setAttribute('aria-label','Páginas do site, recolhidas nas laterais');
       cx.innerHTML=slides.map(function(s,i){var rot=s.getAttribute('data-rot')||'',h=$('h1,h2',s),t=h?h.textContent.replace(/\s+/g,' ').trim():'';
-        return '<button type="button" class="dz-pg" data-k="'+i+'" aria-label="Abrir a página '+(i+1)+' de '+N+': '+esc(rot)+'"><i>'+ROM[i]+'</i><b>'+esc(rot)+'</b>'+
-          '<span class="dz-pg-mais" aria-hidden="true"><u class="dz-pg-img"></u><small>Página '+(i+1)+' de '+N+'</small><strong>'+esc(rot)+'</strong>'+(t&&t.toLowerCase()!==rot.toLowerCase()?'<em>'+esc(t.slice(0,90))+'</em>':'')+'</span></button>'}).join('');
+        return '<button type="button" class="dz-pg" data-k="'+i+'" aria-label="Abrir a página '+(i<MC?i+1:i-MC+1)+' de '+(i<MC?MC:N-MC)+': '+esc(rot)+'"><i>'+ROM[i<MC?i:i-MC]+'</i><b>'+esc(rot)+'</b>'+
+          '<span class="dz-pg-mais" aria-hidden="true"><u class="dz-pg-img"></u><small>'+(i<MC?'A cidade':'O jogador')+' · '+(i<MC?i+1:i-MC+1)+' de '+(i<MC?MC:N-MC)+'</small><strong>'+esc(rot)+'</strong>'+(t&&t.toLowerCase()!==rot.toLowerCase()?'<em>'+esc(t.slice(0,90))+'</em>':'')+'</span></button>'}).join('');
       document.body.appendChild(cx);
       var bs=$$('.dz-pg',cx),espera=0,trava=0,avisou=false;
-      pintar.paginas=function(foco){var e=0,d=0;
-        bs.forEach(function(b,i){var esq=i<foco,at2=i===foco;b.hidden=at2;b.classList.toggle('e',esq);b.classList.toggle('d',!esq&&!at2);
-          b.style.left=esq?'calc(var(--pg-base,56px) + '+(i*L)+'px)':'';b.style.right=!esq&&!at2?((N-1-i)*L)+'px':'';if(esq)e++;else if(!at2)d++});
+      pintar.paginas=function(foco){var e=0,d=0,A=foco<MC?0:MC,Z=foco<MC?MC:N;
+        bs.forEach(function(b,i){var esq=i<foco,at2=i===foco;if(i<A||i>=Z){b.hidden=true;return}b.hidden=at2;b.classList.toggle('e',esq);b.classList.toggle('d',!esq&&!at2);
+          b.style.left=esq?'calc(var(--pg-base,56px) + '+((i-A)*L)+'px)':'';b.style.right=!esq&&!at2?((Z-1-i)*L)+'px':'';if(esq)e++;else if(!at2)d++});
         raiz.style.setProperty('--pg-e',(e*L)+'px');raiz.style.setProperty('--pg-d',(d*L)+'px');
         if(!avisou){avisou=true;console.info('[paginas] revista montada: '+N+' paginas, '+e+' recolhidas na esquerda e '+d+' na direita, lombada de '+L+' px')}};
       function abrir(b,como){var k=+b.getAttribute('data-k');clearTimeout(espera);trava=agora()+1400;gesto();irSlide(k,true);b.blur();
@@ -11272,7 +11650,7 @@ var DZ=(function(){
       cx.addEventListener('mouseout',function(e){var b=e.target.closest('.dz-pg');if(b&&b===cx._arm&&!b.contains(e.relatedTarget))desarmar()});
       /* a imagem da pagina so' e' pedida quando a lombada abre pela primeira vez: fixa para quatro paginas, tirada do proprio slide nas outras */
       /* 12/12 noite: closes verticais gerados no Gemini (originais em Site/referencias/gemini_12-12_lombadas) */
-      var FOTO={praga:'img/lombadas/praga.webp',passe:'img/lombadas/passe.webp',armas:'img/lombadas/armas.webp',loja:'img/lombadas/loja.webp',radio:'img/lombadas/radio.webp',cine:'img/lombadas/cine.webp'},postas=0;
+      var FOTO={praga:'img/lombadas/praga.webp',passe:'img/lombadas/passe.webp',armas:'img/lombadas/armas.webp',loja:'img/lombadas/loja.webp',radio:'img/lombadas/radio.webp',cine:'img/lombadas/cine.webp',sala:'img/lombadas/sala.webp',elenco:'img/lombadas/elenco.webp',patente:'img/lombadas/patente.webp'},postas=0;
       function foto(b){if(b._foto)return;b._foto=1;var s=slides[+b.getAttribute('data-k')],nome=s.getAttribute('data-dz'),src=FOTO[nome];
         if(!src){var im=$$('img',s).filter(function(i){return i.naturalWidth>=120&&i.naturalHeight>=120}).sort(function(a,b){return Math.abs(a.naturalWidth/a.naturalHeight-1)-Math.abs(b.naturalWidth/b.naturalHeight-1)})[0];src=im&&(im.currentSrc||im.src)}
         var u=$('.dz-pg-img',b);if(!src){u.hidden=true;console.warn('[paginas] lombada "'+nome+'" SEM imagem: nenhuma imagem carregada no slide');return}
@@ -11372,7 +11750,6 @@ var DZ=(function(){
     document.addEventListener('keydown',function(e){
       if((e.key==='x'||e.key==='X')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!emCampo(e)){pulsoX();
         var d=$('#dobra-sentidos');if(d&&d.classList.contains('dz-fora')&&!$('.modal:not([hidden])'))abrirRes()}
-      if(e.key==='Escape'&&!$('.modal:not([hidden])')){var ab=$$('.dz-dobra.aberta').filter(function(d){var r=d.getBoundingClientRect();return r.top<vh()*.6&&r.bottom>vh()*.4})[0];if(ab)fecharDobra(ab.id)}
     });
     var tA=$('#tri-abrir');if(tA)tA.addEventListener('click',function(e){e.stopPropagation();abrirRes()});
     /* pedido de 11/12 (F5): com o coracao no meio da tela e a Ressonancia ainda fechada, o site escurece e so' o coracao fica aceso pedindo o X.
@@ -11389,10 +11766,8 @@ var DZ=(function(){
       document.addEventListener('pointerdown',function(){if(raiz.classList.contains('x-chama'))xFim()},true);}
     $$('.tri-box').forEach(function(c){c.setAttribute('tabindex','0');c.setAttribute('role','button');
       function vai(e){if(e.target.closest('a'))return;var k=c.getAttribute('data-tri');if(k==='res'){abrirRes();return}
-        var g=$('.tri-grade');if(g&&g.getAttribute('data-ab')===k){triFechar('box clicado de novo');return}
-        tri(k);var d=document.getElementById(TRI[k]);if(d)setTimeout(function(){navegar(k==='inq'?$('#bl-regras'):d)},60)}
+        if(k==='inq')abrirDobra('dobra-inq');else irSlide(slides.indexOf($('#dz-s-sala')),true)}
       c.addEventListener('click',vai);c.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();vai(e)}})});
-    triFechar('estado inicial');
 
     /* slide 1 · Praga */
     var ex=$('#pg-explorar');if(ex){ex.addEventListener('click',function(){explorar(true)});$('#pg-voltar').addEventListener('click',function(){explorar(false)});
@@ -11438,7 +11813,7 @@ var DZ=(function(){
         '<label class="rb-campo"><b>1</b><input id="rb-link" type="url" inputmode="url" maxlength="300" placeholder="Link da faixa" aria-label="Link da faixa"></label>'+
         '<label class="rb-campo"><b>2</b><input id="rb-nome" type="text" maxlength="80" placeholder="Nome da banda &amp; gênero" aria-label="Nome da banda e gênero"></label>'+
         '<button type="submit" class="rb-enviar" id="rd-banda-abrir" aria-haspopup="dialog">Enviar para curadoria</button></form>'+
-        '<button type="button" class="rb-ganha mono" data-dz-abre="dobra-banda" data-dz-alvo="bandas">O que a banda ganha ›</button>'+
+        '<button type="button" class="rb-ganha mono" data-banda>O que a banda ganha ›</button>'+
         '<p class="rd-banda-txt" id="rd-banda-txt" hidden>'+esc(CB.texto||'')+'</p>';
       /* preenche ANTES do clique que abre o modal (o ouvinte do modal e' registrado logo abaixo, depois deste) */
       $('#rd-banda-abrir').addEventListener('click',function(){var l=$('#rb-link').value.trim(),n=$('#rb-nome').value.trim();
@@ -11448,9 +11823,9 @@ var DZ=(function(){
       /* barra da faixa: o tempo da musica que esta' tocando (DZ.radioAudio, exposto pelas estacoes) */
       setInterval(function(){var au=DZ.radioAudio,i=$('#rd-prog');if(!i||!au)return;var d=au.duration;i.style.width=(d&&isFinite(d)?Math.min(100,au.currentTime/d*100):0).toFixed(1)+'%'},500);
       console.info('[banda] slide 10 no layout do dono: trilha '+$$('#rd-faixas li').length+' faixas, carrossel de destaque, envio em 2 campos')})();
-    ['#rd-banda-abrir','#bd-banda-abrir'].forEach(function(s){var b=$(s);if(b)b.addEventListener('click',function(){Modal.abrir('#m-banda',this)})});
+    ['#rd-banda-abrir','#bd-banda-abrir'].forEach(function(s){var b=$(s);if(b)b.addEventListener('click',function(){RC.bandaAbrir(this)})});
     var art=$('#bd-artista-abrir');if(art)art.addEventListener('click',function(){var h=$('#fb-titulo'),v=h.textContent;h.textContent='Sua arte na próxima temporada';
-      Modal.abrir('#m-banda',this,{aoFechar:function(){h.textContent=v}})});
+      RC.bandaAbrir(this,function(){h.textContent=v})});
     var tr=$('.rd-tracos');if(tr){var s='';for(var i=0;i<=24;i++){var a=Math.PI*(1-i/24),r1=i%4?82:76;s+='<path d="M'+(110+Math.cos(a)*r1).toFixed(1)+' '+(110-Math.sin(a)*r1).toFixed(1)+'L'+(110+Math.cos(a)*90).toFixed(1)+' '+(110-Math.sin(a)*90).toFixed(1)+'"/>'}tr.innerHTML=s}
     var on=$('.rd-onda');if(on){var h='';for(var q=0;q<48;q++)h+='<i style="--k:'+q+'"></i>';on.innerHTML=h}
     function ligado(){return mudo&&mudo.getAttribute('aria-pressed')==='false'}
@@ -11533,7 +11908,6 @@ var DZ=(function(){
             li.firstChild.setAttribute('aria-pressed',no&&e===at.id?'true':'false');
             if(s){s.setAttribute('aria-pressed',e===fav.id?'true':'false');s.setAttribute('aria-label',e===fav.id?'Estação favorita':'Tornar favorita')}})}};
       pintaRadio();console.info('[radio] '+E.length+' estacoes, '+E.filter(toca).length+' no ar, '+Object.keys(F).filter(function(f){return F[f].liberada}).length+' de '+Object.keys(F).length+' musicas liberadas, '+PR.length+' propagandas entre elas; favorita: '+fav.nome)}
-    var rt=$('#rd-tempo input');if(rt)rt.addEventListener('input',function(){delete anims.carro;P.carro=(+rt.value)/1000;pintarTempos();medirFluxos();ocioAte=agora()+12000});
 
     /* slide 2 · passe: a trilha única (prateada vira dourada) com o degrau em que o VIP se paga. Números de projeto.json. */
     var PA=D.passe||{},VR=((PA.rodada4||{}).vip_roteiro||{}).passos||[],VN={};VR.forEach(function(p){for(var k in (p.numeros||{}))VN[k]=p.numeros[k]});
@@ -11547,11 +11921,11 @@ var DZ=(function(){
       /* pedido de 11/12 (B3): "ver o passe inteiro" nao abre mais modal: revela a cascata #dobra-passe, com as trilhas num slider so' dos itens */
       (function(){var v=$('#vip'),e2=$('#ps-int-env'),bt=$('#ps-tudo');if(!v||!e2||!bt)return;e2.appendChild(v);
         /* o slider so' dos itens: um cartao por recompensa das duas trilhas (passe.trilhas_detalhe), prata e ouro, com setas e arrasto */
-        var TDx=PA.trilhas_detalhe||{},its=[];[['prateada','p'],['dourada','o']].forEach(function(q){var t=TDx[q[0]]||{};(t.da||[]).forEach(function(x){its.push([q[1],t.nome||q[0],x])})});
+        var TDx=PA.trilhas_detalhe||{},its=[];[['prateada','p'],['dourada','o']].forEach(function(q){var t=TDx[q[0]]||{};(t.da||t.da_a_mais||[]).forEach(function(x){its.push([q[1],t.nome||q[0],x])})});
         if(its.length){var bx=document.createElement('div');bx.className='ps-itens';
           bx.innerHTML='<div class="ps-int-nav"><button type="button" data-d="-1" aria-label="Itens anteriores">&#8592;</button><span class="mono">'+its.length+' itens das duas trilhas · arraste ou use as setas</span><button type="button" data-d="1" aria-label="Próximos itens">&#8594;</button></div>'+
             '<ul class="ps-it-fila" tabindex="0" aria-label="Itens do passe">'+its.map(function(x,k){var m=String(x[2]).split(':'),ti=m.length>1?m.shift():'',tx=m.join(':').trim();return '<li class="'+x[0]+'"><small>'+esc(x[1])+' · '+dois(k+1)+'</small>'+(ti?'<b>'+esc(ti)+'</b>':'')+'<span>'+esc(tx)+'</span></li>'}).join('')+'</ul>';
-          v.insertBefore(bx,v.firstChild);var fl=$('.ps-it-fila',bx);
+          v.insertBefore(bx,v.firstChild);RC.trilha(bx,$('#ps-trilha'));var fl=$('.ps-it-fila',bx);
           bx.addEventListener('click',function(ev){var q=ev.target.closest('.ps-int-nav button');if(q)fl.scrollBy({left:+q.getAttribute('data-d')*fl.clientWidth*.8,behavior:CALMO?'auto':'smooth'})});
           var ax=null,as=0;fl.addEventListener('pointerdown',function(ev){if(ev.pointerType==='mouse'){ax=ev.clientX;as=fl.scrollLeft}});
           window.addEventListener('pointermove',function(ev){if(ax!=null)fl.scrollLeft=as-(ev.clientX-ax)});window.addEventListener('pointerup',function(){ax=null})}
@@ -11708,7 +12082,7 @@ var DZ=(function(){
     salaOps();
     /* pedido de 12/12 (B7): o quadro vira painel de detetive. Polaroid na proporcao real (moldura 88 x 107, foto quadrada), alfinete, fio vermelho
        entre as pecas da mesma categoria; clicar numa foto a traz para a frente da tela, com o fundo borrado. A ficha completa segue no mesmo dialogo. */
-    (function(){var sp=$('#dz-s-praga .sala-palco'),PR=(MO||{}).props||[];if(!sp||!PR.length){console.warn('[quadro] painel de detetive NAO montado: '+(sp?'dados/moda.json sem props':'falta a sala'));return}
+    (function(){var sp=$('#int-mural .im-cx'),PR=(MO||{}).props||[];if(!sp||!PR.length){console.warn('[quadro] painel de detetive NAO montado: '+(sp?'dados/moda.json sem props':'falta a sala'));return}
       var cats=[];PR.forEach(function(p){if(cats.indexOf(p.categoria)<0)cats.push(p.categoria)});
       function mini(p){return String(p.imagem||'').replace(/\.png$/,'.webp')}
       var dt=document.createElement('div');dt.className='dt';dt.setAttribute('aria-label','Painel de detetive: os objetos de cena');
@@ -12471,7 +12845,7 @@ RC.mais.push(['log e convite',function(D,S){
     tela.innerHTML='<ol>'+L.map(function(l,i){var d=l.data.split('-');return '<li style="--i:'+Math.min(i,12)+'"'+(i?'':' class="nova"')+'><time datetime="'+l.data+'">'+d[2]+'.'+d[1]+'</time> <b>log '+esc(l.area)+':</b> '+esc(l.texto)+'</li>'}).join('')+'</ol>';tela.scrollTop=0;tela.tabIndex=0;tela.setAttribute('role','log');tela.setAttribute('aria-label','Últimas atualizações do jogo, da mais nova para a mais antiga');
     naTela(log,function(v){if(v)log.classList.add('liga')});
     console.info('[log] '+L.length+' linhas; a primeira e\' de '+L[0].data+': '+L[0].texto)});
-  var soc=RC.el('div','lg-soc rc-aco','<p>Compartilhe o convite</p>');if(rd)soc.appendChild(rd);var est=$('#tg-estado');if(est)soc.appendChild(est);cv.appendChild(soc);
+
   var bt=$('a.botao',cv);if(bt)bt.textContent='Romper o lacre e entrar na trégua'}]);
 
 /* ---- 17 · janela da atendente ---- */
@@ -12485,14 +12859,11 @@ RC.mais.push(['atendente',function(D,S){
 /* ---- 4 · rodape ---- */
 RC.mais.push(['rodape',function(D,S){
   var f=$('footer.fim'),env=f&&$('.env',f);if(!env)throw new Error('sem footer.fim');f.classList.add('fr');
-  var c=RC.el('div','fr-cena','<div class="fr-plano"><img src="img/cenas/rodape.webp" alt="Pátio gótico: a estátua de um cavaleiro e um cão de olhos vermelhos" loading="lazy" draggable="false"><button type="button" class="fr-cao" aria-label="O cão de guarda"></button><span class="fr-rato"><img src="img/rodape/rato.png" alt="" loading="lazy"></span><div class="fr-nev">'+RC.nuv('nev',58)+RC.nuv('nev',90,1)+'</div></div>'+
-    '<div class="fr-ctl"><span>[ cena interativa ]</span><svg viewBox="0 0 120 44" aria-hidden="true"><ellipse cx="60" cy="26" rx="54" ry="13"/><ellipse cx="60" cy="18" rx="13" ry="16"/><path d="M76 34l8 4-8 5"/></svg><div><button type="button" data-z="-1" aria-label="Afastar a cena">&#8722;</button><button type="button" data-z="1" aria-label="Aproximar a cena">+</button></div></div>');
-  f.insertBefore(c,f.firstChild);c.appendChild($('#topo-volta'));
-  var pl=$('.fr-plano',c),z=1,x=0,y=0,p=null;function por(){var mx=(z-1)*50+1.6;x=clamp(x,-mx,mx);y=clamp(y,-(z-1)*50,(z-1)*50);pl.style.transform='translate('+x.toFixed(2)+'%,'+y.toFixed(2)+'%) scale('+(z*1.032).toFixed(3)+')'}por();
-  $('.fr-ctl',c).addEventListener('click',function(e){var b=e.target.closest('[data-z]');if(b){z=clamp(z*(b.getAttribute('data-z')>0?1.3:1/1.3),1,2.6);por()}});
-  c.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;p=[e.clientX,e.clientY]});window.addEventListener('pointerup',function(){p=null});
-  c.addEventListener('pointermove',function(e){if(p){x+=(e.clientX-p[0])/c.clientWidth*100;y+=z>1?(e.clientY-p[1])/c.clientHeight*100:0;p=[e.clientX,e.clientY];por()}else if(!CALMO&&z===1&&e.pointerType==='mouse'){x=-(e.clientX/innerWidth-.5)*3;por()}});
-  var cao=$('.fr-cao',c);cao.addEventListener('click',function(){c.classList.remove('rosna');void c.offsetWidth;c.classList.add('rosna')});
+  /* 19/12: o patio fica PARADO; quem mexe e' a luz da lanterna que segue o mouse. O cao rosna quando a luz chega nele e o rato passa correndo */
+  var c=RC.el('div','fr-cena','<div class="fr-plano"><img src="img/cenas/rodape.webp" alt="Pátio gótico: a estátua de um cavaleiro e um cão de olhos vermelhos" loading="lazy" draggable="false"><img class="fr-aceso" src="img/cenas/rodape.webp" alt="" loading="lazy" draggable="false"><button type="button" class="fr-cao" aria-label="O cão de guarda"></button><span class="fr-rato"><img src="img/rodape/rato.png" alt="" loading="lazy"></span></div>');
+  f.insertBefore(c,f.firstChild);var tv=$('#topo-volta');if(tv)c.appendChild(tv);
+  var cao=$('.fr-cao',c);function rosna(){if(c.classList.contains('rosna'))return;c.classList.add('rosna');setTimeout(function(){c.classList.remove('rosna')},1500)}cao.addEventListener('click',rosna);cao.addEventListener('pointerenter',rosna);
+  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left).toFixed(0)+'px');c.style.setProperty('--my',(e.clientY-r.top).toFixed(0)+'px');c.classList.add('luz')});c.addEventListener('pointerleave',function(){c.classList.remove('luz')});
   /* os textos que ja' existiam, agora em quatro paineis */
   var P=$$('p',env),g=RC.el('div','fr-grade');function painel(t,nos){var a=RC.el('section','rc-aco fr-p','<h3>'+t+'</h3>');nos.forEach(function(n){if(typeof n==='string')a.insertAdjacentHTML('beforeend',n);else if(n)a.appendChild(n)});g.appendChild(a)}
   painel('Sobre o jogo · BESTIAL',[$('img',env),P[0]]);painel('Créditos e dados 3D',[P[1],P[2]]);
@@ -12500,6 +12871,202 @@ RC.mais.push(['rodape',function(D,S){
   painel('Universo e parceiros',['<div class="fr-selos"><a href="https://erdop.com.br" target="_blank" rel="noopener"><img src="img/erdop.png" alt="ERDOP"></a><span><img src="img/logo.png" alt="BESTIAL"></span></div><p>A trilha do jogo é da ERDOP. Marcas e nomes de moda da página são da ficção de BESTIAL.</p>']);
   env.replaceWith(g);naTela(c,function(v){c.classList.toggle('viva',v)});
   console.info('[recria] rodape: '+g.children.length+' paineis, creditos com '+($('#creditos')||{textContent:''}).textContent.length+' letras')}]);
+
+/* ---------- 19/12 · HOME EM DOIS SLIDERS, sem sub abas ----------
+   Pedido do dono: "nao ter outras sub abas", "quando for necessario insira uma transicao animada revelando o interior".
+   1) RC.interior: o que era cascata embaixo do slide abre POR CIMA da pagina, atras de duas portas, e fecha no X, no Esc ou no Voltar.
+   2) slides novos: sala de operacoes, personagens e ranking. 3) passe com os 100 degraus. 4) envio de banda num lugar so'.
+   5) trio dentro da carta. 6) loja unica (na sua casa, no jogo, gestos). 7) celular fixo: Krysa e Kripta. ---------- */
+RC.pilha=[];
+RC.portas=function(meio){var p=$('#int-portas');if(!p){p=RC.el('div','int-portas','<i></i><i></i>');p.id='int-portas';p.setAttribute('aria-hidden','true');document.body.appendChild(p)}
+  if(CALMO){meio();return}
+  clearTimeout(p._b);p.className='int-portas fecha';setTimeout(function(){meio();p.className='int-portas abre';p._b=setTimeout(function(){p.className='int-portas'},760)},430)};
+RC.acorda=function(){window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('scroll'))};
+RC.interiorAtual=function(){return RC.pilha[RC.pilha.length-1]||null};
+RC.interiorIr=function(d,alvo){if(!alvo||alvo===d)return;var cab=$('.dz-dobra-cab',d),h=cab?cab.offsetHeight:0;
+  d.scrollTop+=alvo.getBoundingClientRect().top-d.getBoundingClientRect().top-(alvo.id==='sentidos'?0:h+14)};
+RC.interior=function(d,alvo,sem){
+  if(d.parentNode!==document.body)document.body.appendChild(d);
+  if(!d.classList.contains('dz-fora')){RC.interiorIr(d,alvo);return}
+  var de=document.activeElement;
+  function mostra(){d.classList.remove('dz-fora');d.classList.add('aberta');d._de=de;RC.pilha=RC.pilha.filter(function(x){return x!==d}).concat([d]);d.style.zIndex=70+Math.min(8,RC.pilha.length);
+    document.documentElement.classList.add('com-int');DZ.segurar(6e5);d.scrollTop=0;RC.acorda();RC.interiorIr(d,alvo);
+    $$('[data-dz-abre="'+d.id+'"],[aria-controls="'+d.id+'"]').forEach(function(b){b.setAttribute('aria-expanded','true')});
+    var x=$('.dz-fecha',d);if(x)x.focus({preventScroll:true});setTimeout(RC.acorda,320);
+    console.info('[interior] "'+d.id+'" aberto, '+d.scrollHeight+' px de conteudo'+(alvo?', em #'+alvo.id:''))}
+  if(sem)mostra();else RC.portas(mostra)};
+RC.interiorFechar=function(d,ja){d=d||RC.interiorAtual();if(!d)return;
+  function some(){d.classList.add('dz-fora');d.classList.remove('aberta');RC.pilha=RC.pilha.filter(function(x){return x!==d});$$('audio,video',d).forEach(function(v){v.pause()});
+    $$('[data-dz-abre="'+d.id+'"],[aria-controls="'+d.id+'"]').forEach(function(b){b.setAttribute('aria-expanded','false')});
+    if(!RC.pilha.length){document.documentElement.classList.remove('com-int');DZ.segurar(9000)}RC.acorda();
+    if(!ja&&d._de&&d._de.focus)try{d._de.focus({preventScroll:true})}catch(e){}console.info('[interior] "'+d.id+'" fechado')}
+  if(ja)some();else RC.portas(some)};
+RC.interiorTodos=function(){RC.pilha.slice().forEach(function(d){RC.interiorFechar(d,true)})};
+
+/* ---- passe: todos os degraus, prata em cima e ouro embaixo (dados/passe_degraus.json, lido do codigo do jogo) ---- */
+RC.trilha=function(antes,casa){
+  json('dados/passe_degraus.json').then(function(J){var G=J.degraus||[],IC={
+      moedas:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M9 12h6M12 9v6',tokens:'M12 3l7 5v8l-7 5-7-5V8zM12 8v8','título':'M5 5h14v10H5zM8 19h8M9 9h6','ícone':'M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8M4 20c1-5 15-5 16 0',estandarte:'M6 3v18M6 4h12l-3 4 3 4H6',
+      mochila:'M7 8h10v12H7zM9 8V5h6v3M7 13h10',gesto:'M8 12V6M11 11V4M14 11V5M17 12V8M8 12c-3 0-2 8 4 8 4 0 5-3 5-8',traje:'M8 4l-5 4 3 3v9h12v-9l3-3-5-4c-1 2-7 2-8 0',cabelo:'M6 18c-2-12 14-18 13-4-1 2-1 4 0 6M9 20c0-6 2-8 5-9',
+      'máscara':'M4 8c5-3 11-3 16 0 0 7-4 10-8 10S4 15 4 8M8 11h3M13 11h3',tatuagem:'M12 3v18M7 8c5 0 5 4 5 4s0-4 5-4M7 16c5 0 5-4 5-4s0 4 5 4','coleção':'M12 3l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z'};
+    function ic(t){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(IC[t]||IC['ícone'])+'"/></svg>'}
+    function item(x){return '<div class="tp-it r-'+x[2]+'">'+ic(x[0])+'<b>'+(/^(moedas|tokens)$/.test(x[0])?Number(String(x[1]).replace(/\D/g,'')).toLocaleString('pt-BR'):esc(x[1]))+'</b><small>'+esc(x[0])+'</small></div>'}
+    var bx=RC.el('section','tp','<header><div class="tp-saltos" role="group" aria-label="Pular para o degrau">'+[1,25,53,75,100].map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>'}).join('')+'</div>'+
+      '<p class="mono"><i class="p"></i>prateada, grátis <i class="o"></i>dourada, VIP</p><div><button type="button" data-d="-1" aria-label="Degraus anteriores">&#8249;</button><button type="button" data-d="1" aria-label="Próximos degraus">&#8250;</button></div></header>'+
+      '<ol class="tp-fila" tabindex="0" aria-label="Os '+G.length+' degraus do passe: role para o lado">'+G.map(function(g){return '<li data-n="'+g.n+'"'+(g.n===53?' class="paga"':'')+'><div class="tp-p">'+g.prata.map(item).join('')+'</div><strong>'+g.n+(g.n===53?'<em>o VIP se paga aqui</em>':'')+'</strong><div class="tp-o">'+g.ouro.map(item).join('')+'</div></li>'}).join('')+'</ol>'+
+      '<input type="range" class="tp-barra" min="0" max="1000" value="0" aria-label="Percorrer os degraus">');
+    casa.insertBefore(bx,casa.firstChild);casa.classList.add('com-tp');antes.hidden=true;var tu=$('#ps-tudo');if(tu)tu.textContent='Comparar as duas trilhas';var f=$('.tp-fila',bx),r=$('.tp-barra',bx);
+    function ir(n){var li=$('li[data-n="'+n+'"]',f);if(li)f.scrollTo({left:li.offsetLeft-f.clientWidth/2+li.offsetWidth/2,behavior:CALMO?'auto':'smooth'})}RC.trilhaIr=ir;
+    bx.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.n)ir(+b.dataset.n);else f.scrollBy({left:+b.dataset.d*f.clientWidth*.85,behavior:CALMO?'auto':'smooth'})});
+    f.addEventListener('scroll',function(){r.value=f.scrollLeft/Math.max(1,f.scrollWidth-f.clientWidth)*1000},{passive:true});
+    r.addEventListener('input',function(){f.scrollLeft=r.value/1000*(f.scrollWidth-f.clientWidth)});
+    f.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){f.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+    var ax=null,as=0;f.addEventListener('pointerdown',function(e){e.stopPropagation();if(e.pointerType==='mouse'){ax=e.clientX;as=f.scrollLeft}});window.addEventListener('pointermove',function(e){if(ax!=null)f.scrollLeft=as-(e.clientX-ax)});window.addEventListener('pointerup',function(){ax=null});
+    console.info('[passe] trilha com '+$$('li',f).length+' degraus, '+$$('.tp-p .tp-it',f).length+' itens prateados e '+$$('.tp-o .tp-it',f).length+' dourados')},function(){console.error('[passe] dados/passe_degraus.json NAO carregou: fica a lista resumida')})};
+
+/* ---- envio de musica: o formulario e, ao lado, tudo o que a banda ganha (antes era uma sub aba) ---- */
+RC.bandaAbrir=function(bt,aoFechar){var m=$('#m-banda'),cx=$('.m-form',m);
+  if(!m.classList.contains('mb')){m.classList.add('mb');var l=RC.el('div','mb-lado');['#bandas','#banda-mais'].forEach(function(s){var n=$(s);if(n)l.appendChild(n);else console.error('[banda] falta '+s)});cx.appendChild(l);
+    $('#fb-titulo').textContent='Envie a sua música para tocar na NOC 66,6 FM';var a=$('#bd-banda-abrir');if(a)a.hidden=true;console.info('[banda] formulario e ganhos no mesmo modal')}
+  if(!m.hidden){cx.scrollTop=0;return}
+  RC.interiorTodos();DZ.segurar(6e5);Modal.abrir(m,bt||document.activeElement,{aoFechar:function(){if(aoFechar)aoFechar();DZ.segurar(9000)}})};
+
+RC.mais.push(['interiores',function(){var n=0,f=document.createDocumentFragment();
+  ['dobra-sentidos','dobra-inq','dobra-jogo','dobra-combate','dobra-avanco','int-mural','int-lugares'].forEach(function(id){var d=document.getElementById(id);if(!d){console.error('[interior] falta #'+id);return}
+    d.classList.add('dz-int','dz-fora');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');var b=$('.dz-fecha',d);if(b)b.innerHTML='Fechar <i aria-hidden="true">&#10005;</i>';
+    d.addEventListener('scroll',function(){window.dispatchEvent(new Event('scroll'))},{passive:true});f.appendChild(d);n++});
+  document.body.appendChild(f);
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-banda]');if(b){e.preventDefault();RC.bandaAbrir(b)}});
+  window.addEventListener('keydown',function(e){if(e.key==='Escape'&&RC.pilha.length&&!$('.modal:not([hidden])')&&!$('.dt-zoom')&&!$('.cel.sobe')){e.stopImmediatePropagation();RC.interiorFechar()}},true);
+  console.info('[interior] '+n+' interiores prontos; nenhuma cascata na pagina')}]);
+
+/* ---- o sangue e o inimigo: coracao, frascos, guardas e sala em imagem (os vetores sairam) ---- */
+RC.mais.push(['arte da triade',function(){var c=$('#tri-abrir'),f=$('#tri-fone'),i=$('#tri-inq-img');
+  if(c){c.classList.add('sg-foto');c.insertAdjacentHTML('afterbegin','<img class="sg-im" src="img/cenas/coracao.webp" alt="" loading="lazy"><span class="sg-vid">'+[['sanguinea','cura'],['colerica','força'],['fleumatica','arquétipo'],['melancolica','clã']].map(function(v){return '<span><img src="img/cenas/frasco_'+v[0]+'.webp" alt="" loading="lazy"><em>'+v[1]+'</em></span>'}).join('')+'</span>')}
+  if(i){i.classList.add('sg-foto');i.innerHTML='<img class="sg-im" src="img/cenas/inquisicao.webp" alt="" loading="lazy">'}
+  if(f){f.classList.add('sg-foto');f.insertAdjacentHTML('afterbegin','<img class="sg-im" src="img/cenas/sala_ops.webp" alt="" loading="lazy">')}}]);
+
+/* ---- dossie: a foto interativa dos quatro guardas ---- */
+RC.mais.push(['dossie',function(D,S){var Q=(S.inquisicao||{}).soldados||[],A=(S.inquisicao||{}).armas||[],p=$('#ds-pts'),f=$('#ds-ficha'),X=[24,42,61,77],at=-1;if(!p||!Q.length)throw new Error('sem soldados');
+  /* as armas de cada um, pelos indices de site.json > inquisicao.armas, na ordem do campo "armas" do soldado */
+  var US={'ASSALTO':[2,0,4],'CAÇADOR':[2,1,4],'CONTROLADOR':[3,0,4],'SUPORTE':[0,4]};
+  p.innerHTML=Q.map(function(s,i){return '<button type="button" style="left:'+X[i]+'%" data-i="'+i+'" aria-pressed="false"><i></i><span>'+esc(s.nome)+'</span></button>'}).join('');
+  function ver(i){if(i===at)return;at=i;var s=Q[i];$$('button',p).forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});$('#ds-foto').style.setProperty('--gx',X[i]+'%');
+    f.innerHTML='<p class="mono">Guarda '+(i+1)+' de '+Q.length+'</p><h3>'+esc(s.nome)+'</h3><p>'+esc(s.papel)+'</p><ul>'+(US[s.nome]||[]).map(function(k){var a=A[k];return a?'<li><img src="'+esc(a.img)+'" alt="" loading="lazy"><span>'+esc(a.nome)+'</span></li>':''}).join('')+'</ul>';f.classList.remove('vem');void f.offsetWidth;f.classList.add('vem')}
+  ['click','pointerover','focusin'].forEach(function(n){p.addEventListener(n,function(e){var b=e.target.closest('button');if(b)ver(+b.dataset.i)})});ver(0);
+  console.info('[dossie] foto com '+Q.length+' guardas clicaveis')}]);
+
+/* ---- sala de operacoes: a foto da sala dentro da catedral, com os objetos acesos pelo mouse ---- */
+RC.mais.push(['sala',function(D,S){var sl=$('#dz-s-sala'),c=$('#sl-cena'),pts=$('#sl-pts'),h=$('#sl-holo');if(!sl||!c)throw new Error('sem #sl-cena');
+  var P=[['mural','Mural da investigação',8,27,16,42],['nepomuk','São João Nepomuceno',31,41,8,32],['leao_vermelho','O Leão Vermelho',40.5,47,8.5,24],['judas_tadeu','São Judas Tadeu',51.5,40,7.5,30],['gargula','A gárgula de São Vito',60,43,9,29],
+    ['maquete','Maquete de Praga',42,66,17,12],['fone','Celular do Krysa',50,79.5,8,9],['jornal','O Arauto da Noite',59,78,10,9],['mapa','Mapa tático',77,30,14,30],['radio','Gravador da NOC',86,62,8,11]];
+  pts.innerHTML=P.map(function(p){return '<button type="button" data-p="'+p[0]+'" style="left:'+p[2]+'%;top:'+p[3]+'%;width:'+p[4]+'%;height:'+p[5]+'%"><span>'+p[1]+'</span></button>'}).join('');
+  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
+  var N=[],V=null,au=new Audio(),at=-1,GL={nepomuk:'estatua_nepomuk',leao_vermelho:'estatua_leao_vermelho',judas_tadeu:'estatua_judas_tadeu',gargula:'estatua_gargula'},pronto=json('dados/narracoes.json').then(function(J){N=(J.pecas||[]).filter(function(p){return GL[p.id]});console.info('[sala] '+N.length+' lendas narradas')});au.preload='none';DZ.lendaAudio=au;
+  function fechaHolo(){au.pause();h.hidden=true;sl.classList.remove('holo');at=-1;DZ.segurar(9000)}
+  function visor(cv){if(V)return V;if(!window.THREE)return null;var ce=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.05,50),g=new THREE.Group(),giro=0,px=null,tudo={};ce.add(g);cam.position.set(0,.12,4.4);cam.lookAt(0,0,0);
+    var mat=new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,depthWrite:true,uniforms:{t:{value:0},k:{value:0}},
+      vertexShader:'varying vec3 w;varying vec3 nn;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;nn=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}',
+      fragmentShader:'uniform float t;uniform float k;varying vec3 w;varying vec3 nn;void main(){vec3 v=normalize(cameraPosition-w);vec3 n=normalize(nn);if(dot(n,v)<0.)n=-n;float f=1.-dot(n,v);float l=max(0.,dot(n,normalize(vec3(.5,.7,.7))));float s=.82+.18*sin(w.y*150.-t*5.);float b=1.-smoothstep(0.,.05,abs(w.y-(mod(t*.45,2.6)-1.3)));float y=smoothstep(-1.1,-.6,w.y);if(w.y>-1.1+k*2.4)discard;vec3 c=mix(vec3(.02,.3,.42),vec3(.55,.97,1.),clamp(l*.75+pow(f,2.)*.7,0.,1.))*s+vec3(.5,1.,1.)*b*.8;gl_FragColor=vec4(c,(.55+.45*pow(f,1.4))*y);}'});
+    var Q=palco3D(cv,function(dt,t,Q){mat.uniforms.t.value=t;mat.uniforms.k.value=Math.min(1,mat.uniforms.k.value+dt*.55);if(px==null&&!CALMO)giro+=dt*.35;g.rotation.y=giro;Q.r.render(ce,cam);Q.sujo=true},{alfa:true});if(!Q)return null;Q.r.setClearColor(0,0);
+    Q.aoMedir=function(){cam.aspect=Q.w/Q.h;cam.updateProjectionMatrix()};
+    cv.addEventListener('pointerdown',function(e){e.stopPropagation();px=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',function(e){if(px==null)return;giro+=(e.clientX-px)*.012;px=e.clientX;Q.acordar()});['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){px=null})});
+    V={Q:Q,ver:function(id){mat.uniforms.k.value=0;Object.keys(tudo).forEach(function(q){tudo[q].visible=q===id});Q.medir();Q.acordar();if(tudo[id])return;cv.parentNode.classList.add('carrega');
+      lerGLB('modelos/'+GL[id]+'.glb',{perto:cv}).then(function(m){m=m.scene||m;m.updateMatrixWorld(true);var b=new THREE.Box3().setFromObject(m),o=b.getCenter(new THREE.Vector3()),t=b.getSize(new THREE.Vector3()),k=Math.min(1.85/t.y,1.75/Math.hypot(t.x,t.z)),a=new THREE.Group();
+        m.position.sub(o);a.scale.setScalar(k);a.add(m);m.traverse(function(x){if(x.isMesh)x.material=mat});tudo[id]=a;a.visible=!!N[at]&&N[at].id===id;g.add(a);mat.uniforms.k.value=0;cv.parentNode.classList.remove('carrega');Q.acordar();console.info('[sala] holograma de '+id+' no ar')}).catch(function(e){cv.parentNode.classList.remove('carrega');console.error('[sala] '+id+' NAO carregou: '+e.message)})}};return V}
+  function estatua(id){pronto.then(function(){var i=N.map(function(p){return p.id}).indexOf(id);if(i<0)return;at=i;var p=N[i];DZ.segurar(6e5);
+    if(!h.firstChild){h.innerHTML='<div class="sh-palco"><canvas aria-hidden="true"></canvas><i class="sh-feixe"></i><i class="sh-base"></i></div><div class="sh-txt"><p class="mono">Arquivo de lendas · história narrada</p><h3></h3><div class="sh-fala" aria-live="polite"></div><div class="sh-prog"><i></i></div><div class="sh-ctl"><button type="button" class="rc-bt" data-h="toca"></button><button type="button" class="rc-bt sec" data-h="-1" aria-label="Estátua anterior">&#8249;</button><button type="button" class="rc-bt sec" data-h="1" aria-label="Próxima estátua">&#8250;</button></div></div><button type="button" class="m-x" data-h="x" aria-label="Fechar o holograma">&#215;</button>';
+      h.addEventListener('click',function(e){var b=e.target.closest('[data-h]');if(!b)return;var k=b.dataset.h;if(k==='x')fechaHolo();else if(k==='toca'){if(au.paused)au.play();else au.pause()}else estatua(N[(at+ +k+N.length)%N.length].id)});
+      ['play','pause','ended'].forEach(function(n){au.addEventListener(n,function(){$('[data-h="toca"]',h).textContent=au.paused?'Ouvir a lenda':'Pausar a voz'})});
+      au.addEventListener('timeupdate',function(){var q=N[at];if(!q)return;$('.sh-prog i',h).style.width=(au.currentTime/(au.duration||q.duracao)*100)+'%';var k=-1;q.trechos.forEach(function(t,j){if(au.currentTime>=t.inicio-.2)k=j});var bx=$('.sh-fala',h);$$('p',bx).forEach(function(x,j){x.classList.toggle('on',j===k);if(j===k&&!x._v){x._v=1;bx.scrollTo({top:x.offsetTop-bx.offsetTop-20,behavior:'smooth'})}})})}
+    h.hidden=false;sl.classList.add('holo');$('h3',h).textContent=p.nome;$('.sh-fala',h).innerHTML=p.trechos.map(function(t){return '<p class="'+t.campo+'"><small>'+(t.campo==='jogo'?'no jogo':'na história')+'</small>'+esc(t.texto)+'</p>'}).join('');$('.sh-fala',h).scrollTop=0;
+    $('.sh-prog i',h).style.width=0;var v=visor($('canvas',h));if(v)v.ver(id);au.src=p.arquivo;$('[data-h="toca"]',h).textContent='Ouvir a lenda';au.play().catch(function(e){if(e.name!=='AbortError')console.warn('[sala] a voz espera um toque: '+e.name)});$('[data-h="toca"]',h).focus({preventScroll:true})})}
+  var AC={mural:function(){RC.interior($('#int-mural'))},maquete:function(){DZ.ir($('#sala'))},fone:function(){RC.celular(true)},jornal:function(){$('#mesa-jornal').click()},mapa:function(){RC.interior($('#int-lugares'))},radio:function(){$('#tp-radio').click()}};
+  pts.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();var k=b.dataset.p;console.info('[sala] '+k);if(GL[k])estatua(k);else AC[k]()});
+  window.addEventListener('keydown',function(e){if(e.key==='Escape'&&!h.hidden&&!$('.modal:not([hidden])')&&!RC.pilha.length)fechaHolo()});
+  setInterval(function(){if(!h.hidden&&document.documentElement.classList.contains('dz-on')&&!sl.classList.contains('on'))fechaHolo()},600);
+  /* no mapa, a lista de lugares mora no painel da esquerda */
+  var pl=$('#cidade-mais'),lo=$('#locais');if(pl&&lo){var lu=RC.el('div','pg-lug','<h2>Lugares com história</h2><p>Toque em um nome ou em um ponto do mapa.</p>');lu.appendChild(lo);pl.insertBefore(lu,pl.firstChild)}
+  /* os doze lugares do mapa, com foto real; o cartao abre a ficha do lugar que ja' existia */
+  var FO=((D.cidade||{}).sala_de_operacoes||{}).fotos_dos_alfinetes||{},cx=$('#int-lugares .im-cx'),BT=$$('#locais button'),ids=Object.keys(FO),NM={catedral:'Vito',campanario:'ampan',cripta:'ript',rua_dourada:'Dourada',fosso:'Fosso',jardim_real:'Jardim Real',praca_castelo:'Praça do Castelo',loreta:'Loreta',uvoz:'voz',nerudova:'Nerudova',mala_strana:'Malá Strana',ponte_carlos:'Ponte Carlos'};
+  var AL=(S.maquete||{}).alfinetes||{},LO=((D.cidade||{}).sala_de_investigacoes||{}).locais||[],n=0;
+  cx.innerHTML=ids.map(function(id){var a=AL[id]||{},l=(a.local?LO.filter(function(x){return x.nome.indexOf(a.local)===0})[0]:a)||{};var b=BT.filter(function(x){return x.textContent.indexOf(NM[id])>=0})[0];if(b)n++;
+    return '<button type="button" class="lg-c" data-i="'+BT.indexOf(b)+'"><img src="'+esc(FO[id].imagem)+'" alt="'+esc(FO[id].legenda)+'" loading="lazy"><b>'+esc(b?b.textContent:a.local||id)+'</b><span>'+esc(l.linha||'')+'</span><em>'+esc(l.pista||'')+'</em><small>'+esc(FO[id].credito||'')+'</small></button>'}).join('');
+  cx.addEventListener('click',function(e){var b=e.target.closest('.lg-c');if(!b)return;var t=BT[+b.dataset.i];if(t)t.click()});
+  console.info('[sala] '+P.length+' objetos na sala; mapa tatico com '+ids.length+' lugares, '+n+' com ficha')}]);
+
+/* ---- personagens: os oito jogaveis e os moradores, no mesmo palco ---- */
+RC.mais.push(['personagens',function(D){var pal=$('#pe-palco'),fi=$('#pe-fila'),CL=D.clas||{},MOR=((CL.tregua||{}).moradores||[]),CN=((D.cidade||{}).personagens_dos_contos||[]),g='j',at=0,fera=0;if(!pal||!MOR.length)throw new Error('sem moradores');
+  var L={j:MOR.map(function(m){var c=(CL.lista||[]).filter(function(x){return x.id===m.cla||x.nome===m.cla})[0]||{};return {n:m.nome,s:m.papel,c:c,f:m.fala,t:[].concat(m.historia||[])[0],r:m.rosto,im:['img/gemini/close_'+m.id+'.jpg','img/gemini/bestial_'+m.id+'.jpg',m.corpo||'img/cla_'+m.id+'_corpo.jpg']}}),
+    n:CN.map(function(p){var q=/'([^']+)'/.exec(p.papel);return {n:p.nome,s:p.papel.replace(/:?\s*'[^']+'/,''),c:{},f:q?q[1]:'',r:p.imagem,im:[p.imagem]}})};
+  function ver(i){var l=L[g];at=(i+l.length)%l.length;var p=l[at],ant=l[(at-1+l.length)%l.length],px=l[(at+1)%l.length];if(p.im.length<2)fera=0;
+    $('#pe-fundo').src=p.im[fera];$('#bl-elenco').style.setProperty('--c',p.c.cor||'#b91c1c');
+    pal.innerHTML='<button type="button" class="pe-l e" data-d="-1" aria-label="Anterior: '+esc(ant.n)+'"><img src="'+esc(ant.im[0])+'" alt=""></button><figure class="pe-f"><img src="'+esc(p.im[fera])+'" alt="'+esc(p.n)+'">'+(p.im.length>1?'<figcaption>'+['Humana','Bestial','Corpo inteiro'].map(function(x,k){return '<button type="button" data-f="'+k+'" aria-pressed="'+(k===fera)+'">'+x+'</button>'}).join('')+'</figcaption>':'')+'</figure><button type="button" class="pe-l d" data-d="1" aria-label="Próximo: '+esc(px.n)+'"><img src="'+esc(px.im[0])+'" alt=""></button>'+
+      '<div class="pe-txt"><p class="mono">'+(p.c.nome?'Clã '+esc(p.c.nome):g==='j'?'Jogável':'Morador de Praga')+'</p><h3>'+esc(p.n)+'</h3><h4>'+esc(p.s)+'</h4>'+(p.f?'<blockquote>'+esc(p.f)+'</blockquote>':'')+(p.t?'<p>'+esc(p.t)+'</p>':'')+
+      (p.c.poder_e?'<dl><dt>Poder</dt><dd>'+esc(p.c.poder_e.nome||p.c.poder_e)+'</dd>'+(typeof p.c.fuga_q==='string'||(p.c.fuga_q||{}).nome?'<dt>Fuga</dt><dd>'+esc(p.c.fuga_q.nome||p.c.fuga_q)+'</dd>':'')+'</dl>':'')+'<div class="pe-bt">'+(g==='j'?'<button type="button" class="rc-bt" data-x="ficha">Abrir a ficha</button>':'')+'</div></div>';
+    $$('button',fi).forEach(function(b,k){b.setAttribute('aria-pressed',k===at?'true':'false')})}
+  function grupo(k){g=k;fera=0;$$('.pe-abas button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===k?'true':'false')});
+    fi.innerHTML=L[g].map(function(p){return '<button type="button" aria-label="'+esc(p.n)+'" style="--c:'+(p.c.cor||'#b91c1c')+'"><img src="'+esc(p.r)+'" alt="" loading="lazy"><span>'+esc(p.n.replace(/^(Lorde|Madame|O|A|Radek) /,''))+'</span></button>'}).join('');ver(0)}
+  $('.pe-abas').addEventListener('click',function(e){var b=e.target.closest('button');if(b){DZ.segurar(60000);grupo(b.dataset.g)}});
+  fi.addEventListener('click',function(e){var b=e.target.closest('button');if(b){DZ.segurar(60000);fera=0;ver([].indexOf.call(fi.children,b))}});
+  pal.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;DZ.segurar(60000);if(b.dataset.d){fera=0;ver(at+ +b.dataset.d);return}if(b.dataset.f){fera=+b.dataset.f;ver(at);return}
+    var q=L.j[at],pt=$$('#bar-foto .pt').filter(function(x){var a=x.getAttribute('aria-label')||x.textContent;return a.indexOf(q.n)>=0||(q.c.nome&&a.indexOf(q.c.nome)>=0)})[0];if(pt)pt.click();else console.error('[personagens] ficha de '+q.n+' nao encontrada')});
+  grupo('j');console.info('[personagens] '+L.j.length+' jogaveis ('+L.j.filter(function(p){return p.im.length>1}).length+' com as duas formas, '+L.j.filter(function(p){return p.c.nome}).length+' com cla) e '+L.n.length+' moradores')}]);
+
+/* ---- radio: o carro fica na rua e a chamada para as bandas ganha lugar de letreiro ---- */
+RC.mais.push(['chamada das bandas',function(){var s=$('#dz-s-radio');if(!s)return;var b=RC.el('button','rd-chama','<small>Bandas e artistas</small><b>Sua música na NOC 66,6 FM</b><span>Enviar a minha música</span>');b.type='button';b.setAttribute('data-banda','');b.setAttribute('aria-haspopup','dialog');s.appendChild(b)}]);
+
+/* ---- convite: o trio mora dentro da carta ---- */
+RC.mais.push(['trio na carta',function(){var t=$('.tg-passar'),c=$('#convite'),f=$('#espera');if(!t||!c||!f)throw new Error('faltam pecas da carta');f.after(t);t.classList.add('cv-trio');var g=$('.tg-grade');if(g)g.classList.add('dois');
+  var b=$('#p-abrir');if(b)b.hidden=true;['#tg-redes','#tg-estado'].forEach(function(s){var r=$(s);if(r&&!t.contains(r))t.appendChild(r)});
+  t.addEventListener('click',function(ev){if(ev.target.closest('a[href="#lista"]')){ev.preventDefault();ev.stopPropagation();$('#f-apelido').focus()}},true);
+  console.info('[convite] trio dentro da carta: '+$$('#sq-vagas li').length+' vagas')}]);
+
+/* ---- loja unica: na sua casa, no jogo (a arara) e gestos ---- */
+RC.lojaModo=function(){};
+RC.mais.push(['loja unica',function(){var s=$('#loja-real');if(!s)return;
+  return json('dados/moda.json').then(function(M){var T=[];(M.marcas||[]).forEach(function(m){if(m.id!=='beco')(m.pecas||[]).forEach(function(p){if(p.imagem_webp){p.m=m;T.push(p)}})});
+    /* onde cada peca esta' na foto da arara (centro x, y, largura, altura em %) */
+    var A={'JAQUETA GÓTICA':[13,52,10,42],'TOP ROCKER':[24.5,50,9,38],'VESTIDO GÓTICO':[35,54,9,48],'VESTIDO VERMELHO':[44.5,54,9,48],'JAQUETA CAÇADORA':[55.5,52,10,42],'ARMADURA DO CAVALEIRO':[66.5,53,10,44],'TRAJE FURTIVO':[77.5,53,9.5,44],'CAPA DO CAVALEIRO':[88.5,54,10,48],'BOTAS SUSSURRO':[56.5,80,7.5,9],'BOTAS EXO':[66,80,7.5,9],'GARGANTILHA':[73.5,80,6.5,8]};
+    var md=RC.el('div','lj-modos',[['casa','Na sua casa'],['jogo','No jogo'],['gestos','Gestos e sprays']].map(function(m){return '<button type="button" data-m="'+m[0]+'" aria-pressed="'+(m[0]==='casa')+'">'+m[1]+'</button>'}).join(''));md.setAttribute('role','group');md.setAttribute('aria-label','O que ver na loja');s.insertBefore(md,s.firstChild);
+    var j=RC.el('div','lj-jogo','<div class="lj-arara"><img src="img/cenas/arara.webp" alt="Arara com as roupas do jogo no depósito da catedral" loading="lazy">'+T.map(function(p,i){var a=A[p.nome];return a?'<button type="button" data-i="'+i+'" style="left:'+(a[0]-a[2]/2)+'%;top:'+(a[1]-a[3]/2)+'%;width:'+a[2]+'%;height:'+a[3]+'%"><span>'+esc(p.nome)+'</span></button>':''}).join('')+'</div>'+
+      '<header><h2 class="tit m">A arara do <em>jogo</em></h2><p>Toque em uma peça para ver de perto.</p></header><div class="lj-tira" role="group" aria-label="Todas as peças do jogo">'+T.map(function(p,i){return '<button type="button" data-i="'+i+'" aria-label="'+esc(p.nome)+'"><img src="'+esc(p.imagem_webp)+'" alt="" loading="lazy"></button>'}).join('')+'</div><aside class="lj-ficha rc-aco" hidden aria-live="polite"></aside>');
+    var BC=M.beco||{},GE=(BC.gestos||[]).concat(BC.dancas||[]);
+    var q=RC.el('div','lj-gestos','<header><h2 class="tit m">Gestos e <em>sprays</em></h2><p>Provoque, dance e assine o muro. No jogo, segure T para abrir a roda de gestos.</p></header><div class="lj-gg">'+GE.map(function(x){return '<article><video muted loop playsinline preload="none" poster="'+esc(x.poster)+'" data-src="'+esc(x.video)+'"></video><h3>'+esc(x.nome)+'</h3><p>'+(x.preco?Number(x.preco).toLocaleString('pt-BR')+' moedas':'já vem com o jogo')+'</p></article>'}).join('')+'</div><ul class="lj-sp">'+(BC.sprays||[]).map(function(x){return '<li><img src="'+esc(x.imagem)+'" alt="'+esc(x.nome)+'" loading="lazy"></li>'}).join('')+'</ul>');q.id='beco-gestos';
+    s.appendChild(j);s.appendChild(q);var fc=$('.lj-ficha',j),fa=-1;
+    function fecha(){fc.hidden=true;fa=-1;j.classList.remove('com-ficha');$$('button[data-i]',j).forEach(function(b){b.classList.remove('on')})}
+    /* recorte da foto da arara em volta da peca, sem outra imagem para baixar */
+    function rec(a){var l=Math.min(100,a[2]*1.5),h=Math.min(100,a[3]*1.14),x=clamp(a[0]-l/2,0,100-l),y=clamp(a[1]-h/2,0,100-h);return 'aspect-ratio:'+(l*16/(h*9)).toFixed(3)+';background-size:'+(10000/l).toFixed(1)+'% '+(10000/h).toFixed(1)+'%;background-position:'+(x/(100-l)*100).toFixed(2)+'% '+(y/(100-h)*100).toFixed(2)+'%'}
+    function abre(i){i=(i+T.length)%T.length;fa=i;if(!document.documentElement.classList.contains('dz-on'))setTimeout(function(){var y=$('.lj-ficha');if(y)y.scrollIntoView({block:'start'})},60);var p=T[i];DZ.segurar(120000);$$('button[data-i]',j).forEach(function(b){b.classList.toggle('on',+b.dataset.i===i)});
+      fc.innerHTML='<button type="button" class="m-x" data-a="x" aria-label="Fechar a ficha da peça">&#215;</button><div class="lf-im">'+(A[p.nome]?'<i style="'+rec(A[p.nome])+'" role="img" aria-label="'+esc(p.nome)+'"></i><figure><img src="'+esc(p.imagem_webp)+'" alt=""><figcaption>modelo no jogo</figcaption></figure>':'<img src="'+esc(p.imagem_webp)+'" alt="'+esc(p.nome)+'">')+'</div><div class="lf-tx">'+(p.m.logo?'<img class="lf-logo" src="'+esc(p.m.logo)+'" alt="'+esc(p.m.nome)+'">':'')+'<h3>'+esc(p.nome)+'</h3><p class="lf-r">'+esc(p.raridade)+' · '+esc(p.categoria||p.tipo||'')+'</p><p>'+esc(p.m.frase||'')+'</p><p class="lf-p"><b>'+Number(p.preco).toLocaleString('pt-BR')+'</b> moedas do jogo</p><a class="rc-bt g" href="#lista">Garanta seu lugar para usar</a><div class="lf-n"><button type="button" class="rc-bt sec" data-a="-1">&#8249; Anterior</button><button type="button" class="rc-bt sec" data-a="1">Próxima &#8250;</button></div></div>';
+      fc.hidden=false;j.classList.add('com-ficha');fc.classList.remove('vem');void fc.offsetWidth;fc.classList.add('vem')}
+    j.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b){abre(+b.dataset.i);return}b=e.target.closest('[data-a]');if(b){if(b.dataset.a==='x')fecha();else abre(fa+ +b.dataset.a);return}if(!fc.hidden&&!e.target.closest('.lj-ficha'))fecha()});
+    window.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fc.hidden&&!$('.modal:not([hidden])'))fecha()});
+    var modo='casa';
+    function toca(sim){$$('video',q).forEach(function(v){if(sim&&!CALMO){if(!v.src)v.src=v.dataset.src;v.play().catch(function(){})}else v.pause()})}
+    RC.lojaModo=function(m){modo=m;s.setAttribute('data-modo',m);$$('button',md).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===m?'true':'false')});fecha();toca(m==='gestos');DZ.segurar(m==='casa'?9000:60000);console.info('[loja] modo "'+m+'"')};
+    s.setAttribute('data-modo','casa');md.addEventListener('click',function(e){var b=e.target.closest('button');if(b)RC.lojaModo(b.dataset.m)});naTela(q,function(v){toca(v&&modo==='gestos')});
+    /* as marcas na vitrine real levam a' arara */
+    var mk=$('#lj-marcas');if(mk)mk.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();e.preventDefault();var n=(b.getAttribute('aria-label')||'')+' '+(($('img',b)||{}).alt||'')+' '+b.textContent;if(/BECO/i.test(n)){RC.lojaModo('gestos');return}RC.lojaModo('jogo');var k=T.map(function(p){return n.toUpperCase().indexOf(p.m.nome)>=0}).indexOf(true);if(k>=0)abre(k)},true);
+    console.info('[loja] unica: '+T.length+' pecas do jogo ('+$$('.lj-arara button',j).length+' na arara), '+GE.length+' gestos e '+(BC.sprays||[]).length+' sprays')},function(e){console.error('[loja] moda.json NAO carregou: '+e.message)})}]);
+
+/* ---- celular fixo: conversa com a I.A. (Krysa, guia do jogo; Kripta, atendente da loja) ---- */
+RC.celular=function(){};
+RC.mais.push(['celular',function(D,S){var kr=((D.clas||{}).tregua||{}).moradores||[],k=kr.filter(function(m){return m.id==='krysa'})[0]||{},ak=$('#m-atd img'),R=document.documentElement;
+  var C=[{n:'Krysa',s:'guia do jogo',t:'O jogo, os clãs e Praga',r:k.rosto,go:function(){$('#mesa-krysa').click()}},{n:'Kripta',s:'atendente da loja',t:'Pedidos, tamanhos, moedas e tokens',r:(S.atendente||{}).neutra||(ak&&ak.getAttribute('src'))||'img/banda.jpg',go:function(){$('#atd-bt').click()}}];
+  var c=RC.el('aside','cel','<button type="button" class="cel-alca" aria-expanded="false" aria-controls="cel-tela" aria-label="Abrir o celular: falar com o Krysa ou com a Kripta"><i></i><b>Fale com a gente</b><span class="cel-rostos">'+C.map(function(x){return '<img src="'+esc(x.r)+'" alt="">'}).join('')+'</span></button>'+
+    '<div class="cel-tela" id="cel-tela"><p class="cel-barra"><span>03:33</span><span>NOC 66,6</span></p><div class="cel-lista"><h3>Contatos</h3>'+C.map(function(x,i){return '<button type="button" data-c="'+i+'"><img src="'+esc(x.r)+'" alt=""><span><b>'+x.n+'</b><small>'+x.s+'</small><em>'+x.t+'</em></span></button>'}).join('')+'<p>As respostas são automáticas.</p></div>'+
+    '<div class="cel-liga" hidden><img alt=""><b></b><p>chamando…</p><span><i></i><i></i><i></i></span><button type="button" data-c="x">Desligar</button></div></div>');
+  c.setAttribute('aria-label','Celular');document.body.appendChild(c);R.classList.add('tem-cel');var al=$('.cel-alca',c),te=$('.cel-tela',c),li=$('.cel-lista',c),lg=$('.cel-liga',c),t=0;te.inert=true;
+  function abre(v){clearTimeout(t);c.classList.toggle('sobe',v);te.inert=!v;al.setAttribute('aria-expanded',v?'true':'false');li.hidden=false;lg.hidden=true;if(v){DZ.segurar(60000);$('[data-c]',li).focus({preventScroll:true})}console.info('[celular] '+(v?'na mao':'guardado'))}
+  RC.celular=abre;al.addEventListener('click',function(){abre(!c.classList.contains('sobe'))});
+  c.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;if(b.dataset.c==='x'){abre(true);return}var x=C[+b.dataset.c];li.hidden=true;lg.hidden=false;$('img',lg).src=x.r;$('b',lg).textContent=x.n;$('[data-c]',lg).focus();
+    t=setTimeout(function(){abre(false);x.go();console.info('[celular] '+x.n+' atendeu')},CALMO?0:1500)});
+  document.addEventListener('pointerdown',function(e){if(c.classList.contains('sobe')&&!c.contains(e.target))abre(false)});window.addEventListener('keydown',function(e){if(e.key==='Escape'&&c.classList.contains('sobe')){e.stopImmediatePropagation();abre(false);al.focus()}},true);
+  console.info('[celular] fixo no rodape com '+C.length+' contatos')}]);
+
+/* ---- sangue do botao: quadros renderizados no Blender (D:/WaruraseBlender/site_gota), nao mais desenho de tela ---- */
+RC.mais.push(['sangue do botao',function(){var n=0;$$('#tp-cta,.nf-lugar,.b-sangue,.rg-cta .botao').forEach(function(b){if(b.classList.contains('bs'))return;b.classList.add('bs');b.appendChild(RC.el('i','bs-g'));n++});console.info('[botao] sangue renderizado em '+n+' botoes')}]);
 
 /* ---------- 19/12 · TELAS: o mesmo site em computador, celular, TV e carro ----------
    A deteccao roda antes de tudo (montar.py, no comeco do corpo) e deixa html.tela-tv / tela-carro / tela-toque. Para conferir sem o
@@ -12509,7 +13076,7 @@ RC.mais.push(['rodape',function(D,S){
 RC.mais.push(['telas',function(D,S,on){
   var R=document.documentElement,tv=R.classList.contains('tela-tv'),carro=R.classList.contains('tela-carro'),toque=R.classList.contains('tela-toque')||carro;
   var FOC='a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])',nav=tv,ult=null;
-  function modal(){var m=$$('.modal:not([hidden])');return m[m.length-1]||null}
+  function modal(){var m=$$('.modal:not([hidden])');return m[m.length-1]||$('.cel.sobe')||RC.interiorAtual()||null}
   function ve(e){if(e.disabled||e.closest('[inert],.dz-fora,[hidden]'))return null;var r=e.getBoundingClientRect();if(r.width<6||r.height<6||r.bottom<4||r.top>innerHeight-4||r.right<4||r.left>innerWidth-4)return null;
     var c=getComputedStyle(e);if(c.visibility==='hidden'||c.pointerEvents==='none'||+c.opacity===0)return null;
     var x=clamp(r.left+r.width/2,1,innerWidth-2),y=clamp(r.top+r.height/2,1,innerHeight-2),t=document.elementFromPoint(x,y);return t&&(t===e||e.contains(t)||t.contains(e)||t.closest('label'))?r:null}
@@ -12517,7 +13084,7 @@ RC.mais.push(['telas',function(D,S,on){
     var r=e.getBoundingClientRect(),m=innerHeight*.12;if(r.top<m||r.bottom>innerHeight-m)if(!e.closest('#dz-palco')||!R.classList.contains('dz-on'))e.scrollIntoView({block:'center',behavior:CALMO?'auto':'smooth'})}
   /* o vizinho mais perto naquela direcao: distancia no eixo + desvio lateral com peso */
   /* menus fixos (topo, runas, atendente) so' entram quando nao ha' conteudo naquela direcao; de dentro deles, o foco anda neles */
-  var FIXO='.topo,.trilho,.atd-fixa,.dz-lado';
+  var FIXO='.topo,.trilho,.cel,.dz-lado';
   function vizinho(d,fixos){var raiz=modal()||document,a=document.activeElement,ra=a&&a!==document.body&&ve(a);
     if(!ra)ra=d==='down'?{left:innerWidth*.2,right:innerWidth*.2,top:-9,bottom:-9}:d==='up'?{left:innerWidth*.2,right:innerWidth*.2,top:innerHeight+9,bottom:innerHeight+9}:{left:innerWidth/2,right:innerWidth/2,top:innerHeight/2,bottom:innerHeight/2};
     var ax=(ra.left+ra.right)/2,ay=(ra.top+ra.bottom)/2,m=null,mp=1e9;
@@ -12527,11 +13094,11 @@ RC.mais.push(['telas',function(D,S,on){
       else if(d==='down'){if(dy<=6||r.top<ra.top+4)return;p=Math.max(0,r.top-ra.bottom)+Math.max(0,r.left-ra.right,ra.left-r.right)*1.7+Math.abs(dx)*.12}
       else{if(dy>=-6||r.bottom>ra.bottom-4)return;p=Math.max(0,ra.top-r.bottom)+Math.max(0,r.left-ra.right,ra.left-r.right)*1.7+Math.abs(dx)*.12}
       if(p<mp){mp=p;m=e}});return m}
-  function mover(d){var v=vizinho(d),lado=d==='left'||d==='right';if(!v&&(lado||d==='up'&&scrollY<9))v=vizinho(d,true);if(v){focar(v);return}if(modal())return;if(ult){ult.classList.remove('foco-tv');if(!lado)document.activeElement.blur()}
+  function mover(d){var v=vizinho(d),lado=d==='left'||d==='right';if(!v&&(lado||d==='up'&&scrollY<9))v=vizinho(d,true);if(v){focar(v);return}var mi=modal();if(mi){if(mi.classList.contains('dz-int')&&!lado)mi.scrollBy({top:(d==='down'?1:-1)*innerHeight*.6,behavior:CALMO?'auto':'smooth'});return}if(ult){ult.classList.remove('foco-tv');if(!lado)document.activeElement.blur()}
     var dentro=R.classList.contains('dz-dentro');
     if(dentro&&(d==='down'||d==='right')){$('#dz-prox').click();return}if(dentro&&(d==='up'||d==='left')){$('#dz-ant').click();return}
     if(d==='down'||d==='up')window.scrollBy({top:(d==='down'?1:-1)*innerHeight*.62,behavior:CALMO?'auto':'smooth'})}
-  function voltar(){var m=modal();if(m){Modal.fechar(m);return true}if(R.classList.contains('menu-aberto')){$('#topo-menu').click();return true}if(R.classList.contains('dz-sala')){var f=$('.ds-fechar');if(f){f.click();return true}}return false}
+  function voltar(){var m=modal();if(m){if(m.classList.contains('cel'))RC.celular(false);else if(m.classList.contains('dz-int'))RC.interiorFechar(m);else Modal.fechar(m);return true}var sh=$('#sl-holo:not([hidden])>.m-x')||$('.lj-ficha:not([hidden])>.m-x');if(sh){sh.click();return true}if(R.classList.contains('menu-aberto')){$('#topo-menu').click();return true}if(R.classList.contains('dz-sala')){var f=$('.ds-fechar');if(f){f.click();return true}}return false}
   var DIR={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'},KC={37:'left',38:'up',39:'right',40:'down'};
   window.addEventListener('keydown',function(e){if(!nav||e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.keyCode===10009||e.keyCode===461||e.key==='GoBack'||e.key==='BrowserBack'){if(voltar())e.preventDefault();return}
@@ -12548,7 +13115,7 @@ RC.mais.push(['telas',function(D,S,on){
     window.addEventListener('gamepadconnected',function(){ligarNav('controle de videogame');if(!viva){viva=true;requestAnimationFrame(ler)}});window.addEventListener('gamepaddisconnected',function(){viva=false})})();
   /* dedo passa os slides na tela grande de toque; o que ja' usa arrasto (arma, mapa, barras, bar) fica com o gesto dele */
   if(toque&&R.classList.contains('dz-on')){var p0=null,pal=$('#dz-palco');
-    pal.addEventListener('touchstart',function(e){p0=e.touches.length===1&&!e.target.closest('input,canvas,.a-giro,.lj-tira,[role="application"],[role="slider"],.rd-car-trilho,.ps-gaveta,.sala-palco')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+    pal.addEventListener('touchstart',function(e){p0=e.touches.length===1&&!e.target.closest('input,canvas,.a-giro,.lj-tira,[role="application"],[role="slider"],.rd-car-trilho,.tp-fila,.sl-holo,.ps-gaveta,.sala-palco')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
     pal.addEventListener('touchend',function(e){if(!p0)return;var t=e.changedTouches[0],dx=t.clientX-p0[0],dy=t.clientY-p0[1];p0=null;if(Math.abs(dx)>80&&Math.abs(dx)>2.2*Math.abs(dy))$(dx<0?'#dz-prox':'#dz-ant').click()},{passive:true})}
   if(carro){var a=$('#dz-auto');if(a&&a.getAttribute('aria-pressed')==='true')a.click();var ja=0;try{ja=sessionStorage.getItem('carro-ok')}catch(e){}
     if(!ja){var av=RC.el('div','tl-aviso','<p><b>Carro parado, por favor.</b> Este site tem vídeo e interação: use só estacionado.</p><button type="button" class="botao p">Estou estacionado</button>');av.setAttribute('role','alertdialog');document.body.appendChild(av);

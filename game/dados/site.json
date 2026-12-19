@@ -345,12 +345,12 @@
    },
    "campanario": {
     "linha": "Do campanário da torre sul, Radek Vlk vê Praga inteira: é o alarme vivo da trégua.",
-    "pista": "Morador da Trégua (clã FERAIS); conta os drones da lei marcial",
+    "pista": "Radek Vlk, dos Ferais, conta daqui os drones da lei marcial.",
     "fonte": "clas.tregua.moradores[vlk].historia"
    },
    "cripta": {
     "linha": "Na cripta mora o Krysa, junto à boca do esgoto. Diz ele que toda tampa de bueiro de Hradčany dá numa sala dele.",
-    "pista": "A descida pelo bueiro (fala krysa_3) ainda é proposta",
+    "pista": "Procure o Krysa: ele tem o mapa de todas as tampas de bueiro.",
     "fonte": "cidade.subsolo.no_jogo"
    },
    "rua_dourada": {
@@ -361,15 +361,15 @@
    },
    "jardim_real": {
     "linha": "Jardim Real e Pátio dos Leões, onde Rodolfo II criava o leão dele.",
-    "pista": "Lenda do leão e do imperador; o Leão Vermelho da cripta seria o de Ranthir",
+    "pista": "O Leão Vermelho da cripta guarda a lenda do imperador.",
     "fonte": "cidade.tabloide.lendas (leão)"
    },
    "praca_castelo": {
     "local": "Praça do Castelo"
    },
    "loreta": {
-    "linha": "Fica a oeste, fora do recorte da maquete: o alfinete está na borda.",
-    "pista": "Lugar do mapa do jogo, ainda sem capítulo escrito",
+    "linha": "O santuário a oeste do castelo, na beira do mapa.",
+    "pista": "Bom lugar para cair longe da briga e chegar por cima.",
     "fonte": "dados/modelos.json (nota do alfinete)"
    },
    "uvoz": {
@@ -379,8 +379,8 @@
     "local": "Rua Nerudova"
    },
    "mala_strana": {
-    "linha": "O campanário de São Nicolau é uma das oito torres reais que entram no jogo.",
-    "pista": "Marco de navegação; ainda sem capítulo escrito",
+    "linha": "O campanário de São Nicolau é uma das oito torres reais do mapa.",
+    "pista": "Marco de navegação: dá para vê-lo de quase toda Praga.",
     "fonte": "cidade.construcao (torres)"
    },
    "ponte_carlos": {

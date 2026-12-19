@@ -2001,73 +2001,73 @@
     {
      "nome": "Ponte Carlos (Karlův most)",
      "linha": "Onde a Cria da Aurora morreu ao amanhecer e não ficou morta.",
-     "pista": "Ato I, premissa; o rádio pirata avisa das câmeras da ponte",
+     "pista": "O rádio pirata avisa: há câmeras da lei marcial na ponte.",
      "fonte": "CRONICAS_DE_PRAGA.md §3; GasRadioDeRua.cpp (RadioHackerRoteiro)"
     },
     {
      "nome": "Praça do Castelo (Hradčanské náměstí)",
      "linha": "A praça diante do Castelo, com a Coluna da Peste.",
-     "pista": "CRONICA_1_4 A PRAÇA DO CASTELO (Ranthir)",
+     "pista": "Crônica de Lorde Ranthir: a praça é da corte dele.",
      "fonte": "CRONICAS_DE_PRAGA.md §3"
     },
     {
      "nome": "Rua Nerudova",
      "linha": "Ladeira das casas com sinal, antes da numeração das portas.",
-     "pista": "CRONICA_2_2 O PERGAMINHO DE ELIAS: alguém chamou o Golem por outro nome aqui",
+     "pista": "Crônica de Elias: foi aqui que alguém chamou o Golem por outro nome.",
      "fonte": "CRONICAS_DE_PRAGA.md §3; GasRoteirosDaCatedral.cpp (elias_1)"
     },
     {
      "nome": "Rua Dourada (Zlatá ulička)",
      "linha": "As casinhas encostadas na muralha do Castelo.",
-     "pista": "CRONICA_3_2 O FOGO DE IGNIS: o frasco que acalma a Besta por uma noite",
+     "pista": "Crônica de Ignis: procure o frasco que acalma a Besta por uma noite.",
      "fonte": "CRONICAS_DE_PRAGA.md §3; GasRoteirosDaCatedral.cpp (ignis_2)"
     },
     {
      "nome": "Fosso dos Cervos (Jelení příkop)",
      "linha": "O vale ao norte do Castelo, cortado pelo túnel sob a Ponte da Pólvora.",
-     "pista": "CRONICA_3_3 O FOSSO DOS CERVOS: a Besta de Ranthir, atrelada",
+     "pista": "Crônica de Ranthir: a Besta do príncipe está presa aqui embaixo.",
      "fonte": "CRONICAS_DE_PRAGA.md §3; GasRoteirosDaCatedral.cpp (ranthir_2)"
     },
     {
      "nome": "Catedral de São Vito",
      "linha": "A Trégua por dentro; a resposta, no alto.",
-     "pista": "CRONICA_4_3 O PINÁCULO",
+     "pista": "A campanha termina no pináculo. A Trégua mora do lado de dentro.",
      "fonte": "CRONICAS_DE_PRAGA.md §3"
     },
     {
      "nome": "Torre Mihulka (Prašná věž)",
      "linha": "Onde funcionou o laboratório de alquimia do Castelo.",
-     "pista": "Gancho: o primeiro sangue destilado de Praga saiu daqui, e não da Rua Dourada",
+     "pista": "O primeiro sangue destilado de Praga saiu desta torre.",
      "fonte": "FOLCLORE_DE_PRAGA_13-11.md §4, gancho 7"
     },
     {
      "nome": "Palácio Real Velho (a janela de 1618)",
      "linha": "A janela da defenestração de 1618.",
-     "pista": "Gancho: cair e levantar, o batismo de quem sobrevive à queda",
+     "pista": "Quem cai desta janela e levanta é batizado pela noite.",
      "fonte": "FOLCLORE_DE_PRAGA_13-11.md §4, gancho 6"
     },
     {
      "nome": "Basílica de São Jorge",
      "linha": "Na cripta, a estátua de um cadáver do século XVI, chamada Brigita.",
-     "pista": "Gancho: a vizinha do ossuário do Antigo, que 'entende de esperar'",
+     "pista": "A vizinha do ossuário do Antigo, que \"entende de esperar\".",
      "fonte": "FOLCLORE_DE_PRAGA_13-11.md §4, gancho 12"
     },
     {
      "nome": "Kampa e o Čertovka",
      "linha": "O braço do rio onde moram nove dos quarenta vodníks do Vltava.",
-     "pista": "Gancho: a xícara tampada dos afogados vira moeda",
+     "pista": "A xícara tampada dos afogados vale como moeda do rio.",
      "fonte": "FOLCLORE_DE_PRAGA_13-11.md §4, gancho 5"
     },
     {
      "nome": "Úvoz",
      "linha": "A ladeira oeste, base do barão Malick.",
-     "pista": "Malick, barão dos Insurgentes de Úvoz",
+     "pista": "A base do barão Malick e dos Insurgentes.",
      "fonte": "GasRoteirosDaCatedral.cpp (malick)"
     },
     {
      "nome": "Mosteiro de Strahov",
      "linha": "Jardim e mosteiro no alto da colina.",
-     "pista": "CRONICA_3_4 A BASE DE STRAHOV (Malick): a Inquisição montou base no estádio de Strahov",
+     "pista": "A Inquisição montou base no estádio de Strahov.",
      "fonte": "CRONICAS_DE_PRAGA.md §3"
     }
    ],
@@ -2081,11 +2081,10 @@
     "git 9e37442d (13/11): escada da torre do sino e cripta do Krysa no código"
    ],
    "no_jogo": [
-    "Debaixo da catedral do lobby o subsolo virou salas separadas (pedido do dono, 18/10): a cripta, uma passagem, o estande de tiro e, escondido atrás deles, o octógono da luta.",
+    "Debaixo da catedral há salas ligadas por uma passagem: a cripta, o estande de tiro e, escondido atrás deles, o octógono da luta.",
     "O octógono só se acha atravessando o estande e o corredor: nenhuma parede dele dá para a cripta.",
-    "Na cripta mora o Krysa, junto à boca do esgoto. O texto dele diz que toda tampa de bueiro de Hradčany dá numa sala dele.",
-    "A descida pelo bueiro com F está escrita (krysa_3), mas ainda é proposta: a fala só toca quando a tampa existir.",
-    "O Antigo, o primeiro sangue de Praga, dorme num trono de ossos debaixo da cidade (Ato IV)."
+    "Na cripta mora o Krysa, junto à boca do esgoto. Ele garante que toda tampa de bueiro de Hradčany dá numa sala dele.",
+    "O Antigo, o primeiro sangue de Praga, dorme num trono de ossos debaixo da cidade. É com ele que o Ato IV termina."
    ],
    "pesquisa_real": [
     {
