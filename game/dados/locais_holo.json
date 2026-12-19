@@ -1,0 +1,12 @@
+{
+ "_leia": "Modelos que a projecao da maquete mostra por lugar (recria_mapa.js). 'de' aproveita modelo e medidas de site.json -> maquete.modelos_dos_lugares; 'arquivo' e' modelo novo. Lugar ausente: a propria cidade chega perto do alfinete.",
+ "locais": {
+  "catedral": [{"nome": "Catedral de São Vito", "arquivo": "modelos/locais/catedral_aaa.glb", "fonte": "Modelo da catedral do jogo, medido por foto, ortofoto e relevo de Praga (19/12)."}],
+  "campanario": [{"nome": "Torre sul de São Vito", "arquivo": "modelos/locais/catedral_aaa.glb", "fonte": "A torre sul é a mais alta do conjunto: 96,6 m."}],
+  "cripta": [{"de": "cripta"}],
+  "rua_dourada": [{"de": "rua_dourada"}],
+  "fosso": [{"de": "fosso"}],
+  "ponte_carlos": [{"de": "mala_strana", "nome": "Torre da Ponte de Malá Strana"}, {"de": "ponte_carlos", "nome": "São João Nepomuceno"}],
+  "mala_strana": [{"nome": "Igreja de São Nicolau", "arquivo": "modelos/locais/sao_nicolau.glb", "fonte": "Modelo da igreja do jogo, medido por foto, ortofoto e relevo de Praga."}]
+ }
+}
