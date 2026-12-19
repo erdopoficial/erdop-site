@@ -32,7 +32,7 @@
 {"@type":"VideoGame","@id":"https://erdop.com.br/game/#game","name":"BESTIAL","description":"Battle royale de vampiros numa Praga que nunca amanhece, com trilha da ERDOP. Em desenvolvimento, fase alfa.","url":"https://erdop.com.br/game/","image":"https://erdop.com.br/game/img/og-bestial.jpg","genre":"Battle royale","inLanguage":"pt-BR","gamePlatform":"PC","musicBy":{"@id":"https://erdop.com.br/#artist"},"mainEntityOfPage":{"@id":"https://erdop.com.br/game/#webpage"}}
 ]}
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Barlow:wght@300;400;600&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=UnifrakturCook:wght@700&family=Black+Ops+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Barlow:wght@300;400;600&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=UnifrakturCook:wght@700&family=Black+Ops+One&family=Metal+Mania&family=New+Rocker&family=Cinzel:wght@700&display=swap">
 <style>
 /* Mapa: abertura 3D (lua, morcegos, telhados, caixa da cinemática) · vampiro · sentidos (constelação presa à rolagem, alquimia) · clãs (bar) · cidade (sala de operações,
    bate-papo, flipbook) · armas (giro, resumo, customização em canvas) · loja (catálogo com capa, Beco, atendente) · passe (animação do VIP) · ranking mundial · banda (carro elétrico e muro) · avanço (log sobre a cripta) · carta, convite e chamada.
@@ -4979,6 +4979,118 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 #carro.cr-rua .cr-tela{left:auto;top:auto;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vh,22px);width:min(330px,calc(100% - 24px));height:auto;font-size:clamp(11px,.9vw,13.5px);z-index:4;opacity:1;visibility:visible;border-radius:10px;background:radial-gradient(ellipse 80% 70% at 24% 0,rgba(255,45,58,.22),transparent 70%),linear-gradient(180deg,rgba(10,13,20,.9),rgba(5,7,11,.92));box-shadow:inset 0 0 0 1px rgba(155,185,222,.3),0 10px 30px rgba(0,0,0,.5)}
 #carro.cr-rua .cr-janela{display:none}
 
+/* ===== 13/12 tarde · slide 10 no layout do dono (Docs/Referencias/Site_13-12/slide10_layout_rua_do_dono.webp) =====
+   faixa de tres paineis no topo, a rua livre embaixo, marcadores [ ... ] presos ao que esta' na cena */
+.rd-novo .rd-tit{display:none}
+.dz-on .rd-paineis.rd-novo{grid-template-columns:minmax(0,.78fr) minmax(0,2fr) minmax(0,.95fr)!important;gap:0;top:calc(var(--topo) + 14px);
+  border-radius:12px;overflow:hidden;background:linear-gradient(180deg,rgba(14,14,18,.9),rgba(8,8,11,.86));box-shadow:inset 0 0 0 1px rgba(239,68,68,.35),0 18px 50px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.rd-novo .vidro{min-height:0!important;margin:0;border-radius:0!important;background:none!important;box-shadow:none!important;padding:16px 18px!important}
+.dz-on .rd-novo .rd-trilha{display:flex!important;flex-direction:column;gap:8px;border-right:1px solid rgba(236,230,218,.12)!important;background:rgba(9,9,11,.35)!important}
+.dz-on .rd-novo .rd-banda{display:flex!important;flex-direction:column;gap:9px;border-left:1px solid rgba(236,230,218,.12)!important}
+.rd-novo .rd-banda::before{display:none}
+.rd-cab{margin:0!important;font:700 12px/1.3 var(--titulo)!important;letter-spacing:.12em!important;text-transform:uppercase;color:var(--osso)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-cab::after{display:none!important}.rd-cab i{font-style:normal;color:var(--vivo)}
+.rd-novo .rd-capa,.rd-novo #rd-link,.rd-novo .rd-mostrador,.rd-novo .rd-botoes,.rd-novo .rd-onda{display:none!important}
+.dz-on .rd-novo .rd-trilha ol,.rd-novo .rd-trilha ol{columns:1!important;margin:0!important;padding-left:1.6em;max-height:7.6em;overflow:auto;scrollbar-width:thin;font:400 11.5px/1.52 var(--mono)!important;letter-spacing:.08em;text-transform:uppercase;color:rgba(236,230,218,.82)}
+.rd-tocar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rd-prog{flex:1 0 100%;height:3px;border-radius:2px;background:rgba(236,230,218,.18);overflow:hidden}
+.rd-prog i{display:block;height:100%;width:0;background:var(--vivo);box-shadow:0 0 8px var(--vivo);transition:width .5s linear}
+.rd-novo .rd-play{width:auto;height:30px;padding:0 12px;border-radius:5px;display:inline-flex;align-items:center;gap:7px;background:rgba(236,230,218,.08);border:1px solid rgba(236,230,218,.3)}
+.rd-novo .rd-play svg{width:11px;height:11px;margin:0}
+.rd-play-t{font:700 11px/1 var(--titulo);letter-spacing:.12em;text-transform:uppercase}
+.rd-play[aria-pressed="true"] .rd-play-t.pl,.rd-play[aria-pressed="false"] .rd-play-t.pa{display:none}
+.rd-novo #rd-vol{flex:1;min-width:50px;width:auto}
+.rd-novo .rd-fala{min-height:0;font-size:10.5px!important;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dz-on .rd-novo .rd-sint{display:flex!important;flex-direction:column;gap:10px}
+.rd-car{display:flex;align-items:center;gap:8px;min-width:0}
+.rd-car-s{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(236,230,218,.3);background:rgba(9,9,11,.6);color:var(--osso);cursor:var(--cur-at,pointer)}
+.rd-car-s svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;display:block;margin:auto}
+.rd-car-s:hover{border-color:var(--vivo);color:var(--vivo)}
+.rd-car-trilho{flex:1;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rd-car-trilho::-webkit-scrollbar{display:none}
+.rd-novo .rd-estacoes{display:flex!important;gap:10px;grid-column:auto}
+.rd-novo .rd-estacoes li{flex:0 0 clamp(128px,11vw,170px);scroll-snap-align:start;position:relative;flex-direction:column;justify-content:center;min-height:92px;background:none;box-shadow:none;border-radius:6px;transition:background .25s,box-shadow .25s}
+.rd-novo .rd-estacoes li:hover{background:rgba(236,230,218,.05)}
+.rd-novo .rd-estacoes li.no-ar{background:rgba(239,68,68,.08);box-shadow:inset 0 0 0 1px rgba(239,68,68,.6),0 0 18px rgba(239,68,68,.25)}
+.rd-novo .re-nome{width:100%;padding:6px 4px;text-align:center}
+.rd-novo .re-nome b{font:400 clamp(22px,2vw,32px)/1 var(--gotica)!important;letter-spacing:0!important;text-transform:none;color:#f4efe6;text-shadow:0 0 14px rgba(255,255,255,.18);white-space:nowrap}
+.rd-novo .re-nome small{margin-top:5px;font-size:9.5px!important;letter-spacing:.08em;text-transform:uppercase}
+.rd-novo .re-erdop img{display:block;height:44px;width:auto;max-width:100%;margin:0 auto;object-fit:contain;filter:drop-shadow(0 0 10px rgba(255,255,255,.2))}
+.rd-novo .re-vaga b{color:var(--vivo)!important}
+.rd-novo .re-vaga{box-shadow:inset 0 0 0 1px rgba(239,68,68,.4)!important;border-style:dashed}
+.rd-novo .re-fav{position:absolute;top:2px;right:2px;width:24px;height:24px;font-size:12px}
+.rd-car-pos{align-self:center;width:min(140px,30%);height:3px;border-radius:2px;background:rgba(236,230,218,.15);overflow:hidden}
+.rd-car-pos i{display:block;height:100%;width:30%;background:var(--osso);transition:width .3s}
+.rb-form{display:flex;flex-direction:column;gap:8px;margin:0}
+.rb-campo{display:flex;align-items:center;gap:10px;padding:0 12px;height:36px;border-radius:5px;background:rgba(9,9,11,.6);box-shadow:inset 0 0 0 1px rgba(236,230,218,.2)}
+.rb-campo:focus-within{box-shadow:inset 0 0 0 1px var(--vivo)}
+.rb-campo b{font:700 12px/1 var(--titulo);color:var(--osso)}
+.rb-campo input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--osso);font:400 12px/1 var(--titulo);letter-spacing:.08em;text-transform:uppercase;outline:none}
+.rb-campo input::placeholder{color:rgba(236,230,218,.6)}
+.rb-enviar{height:38px;border:0;border-radius:6px;background:linear-gradient(180deg,#d11f2a,#a3141c);color:#fff;font:700 12.5px/1 var(--titulo);letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:inset 0 0 0 1px rgba(255,120,120,.55),0 0 22px rgba(239,68,68,.35);cursor:var(--cur-at,pointer);transition:filter .2s}
+.rb-enviar:hover,.rb-enviar:focus-visible{filter:brightness(1.15)}
+.rb-ganha{align-self:flex-start;padding:0;border:0;background:none;color:rgba(236,230,218,.65);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;cursor:var(--cur-at,pointer)}
+.rb-ganha:hover{color:var(--vivo)}
+#carro.cr-rua .cr-tela{display:none!important}
+/* marcadores da cena */
+.cr-marcas{position:absolute;inset:0;z-index:3;pointer-events:none}
+.cm{position:absolute;width:0;height:0;opacity:0;transition:opacity .45s}
+.cm.on{opacity:1}
+.cm-p{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,var(--vivo) 30% 55%,transparent 62%);box-shadow:0 0 14px 3px rgba(239,68,68,.7);animation:cm-pulso 2.2s ease-in-out infinite}
+@keyframes cm-pulso{50%{box-shadow:0 0 22px 6px rgba(239,68,68,.45)}}
+.cm-l{position:absolute;left:0;top:0;overflow:visible}
+.cm-l polyline{fill:none;stroke:var(--vivo);stroke-width:1.4;filter:drop-shadow(0 0 3px rgba(239,68,68,.8))}
+.cm-r{position:absolute;left:var(--dx);top:var(--dy);translate:6px -50%;margin:0;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.9)}
+.cm.e .cm-r{translate:calc(-100% - 6px) -50%;text-align:right}
+.cm-r b{display:block;font:700 clamp(11px,1vw,14px)/1.2 var(--titulo);letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.cm-r small{display:block;margin-top:2px;font:400 clamp(9px,.75vw,11px)/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(236,230,218,.7)}
+.cm-r small::before{content:"• ";color:var(--vivo)}
+@media (prefers-reduced-motion:reduce){.cm-p{animation:none}}
+@media (max-width:1099px){.dz-on .rd-paineis.rd-novo{grid-template-columns:1fr!important}.dz-on .rd-novo .rd-trilha,.dz-on .rd-novo .rd-banda{border:0!important}}
+@media (max-width:760px){.cm-r b{font-size:10px}.cm-r small{display:none}}
+.dz-on .rd-novo .rd-sint,.rd-novo .rd-sint{align-items:stretch!important}.rd-novo .rd-sint>*,.rd-novo .rd-trilha>*,.rd-novo .rd-banda>*{min-width:0}
+.rd-novo .rd-car-pos{align-self:center}
+.rd-novo #rd-faixas{column-count:auto!important;column-width:auto!important;list-style-position:inside;padding-left:0!important}
+.rd-novo .rd-cab{font-size:11px!important;letter-spacing:.08em!important}
+.dz-on .rd-paineis.rd-novo{grid-template-columns:minmax(0,.8fr) minmax(0,1.85fr) minmax(0,1.05fr)!important}
+.rd-novo .rd-estacoes li{flex:0 0 auto;min-width:118px;padding:0 6px}
+.rd-novo .re-nome b{font-size:clamp(19px,1.6vw,26px)!important;overflow:visible!important;text-overflow:clip!important}
+.dz-on .rd-paineis.rd-novo{top:calc(var(--topo) + 46px)}
+.rd-novo .rd-estacoes li{max-width:230px}
+/* a rua ocupa o slide inteiro, os paineis flutuam por cima (como no desenho do dono) */
+.dz-on #dz-s-radio #carro.cr-rua .cr-palco{top:0!important;left:0!important;right:0!important;bottom:0!important;border-radius:0!important;box-shadow:none!important;border:0!important}
+.dz-on #dz-s-radio #carro.cr-rua .cr-palco::before,.dz-on #dz-s-radio #carro.cr-rua .cr-palco::after{display:none}
+#dz-s-radio #carro.cr-rua .cr-cam{-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+@media (max-width:1099px){#dz-s-radio #carro.cr-rua .cr-cam{-webkit-mask-image:none;mask-image:none}}
+/* logos do carrossel */
+.rd-logos{display:flex;align-items:center;gap:clamp(14px,1.6vw,30px);margin:0;padding:0;list-style:none}
+.rd-logos li{flex:none;scroll-snap-align:start}
+.rd-logos button{display:grid;place-items:center;height:84px;padding:0 6px;border:0;background:none;color:#f4efe6;cursor:var(--cur-at,pointer);text-shadow:0 0 16px rgba(255,255,255,.18);transition:color .2s,filter .2s}
+.rd-logos button:hover,.rd-logos button:focus-visible,.rd-logos .no-ar{color:var(--vivo);filter:drop-shadow(0 0 10px rgba(239,68,68,.55))}
+.rd-logos img{display:block;height:64px;width:auto}
+.rd-logos span{display:block;white-space:nowrap;text-transform:uppercase;line-height:.95;font-size:clamp(24px,2.1vw,36px)}
+.rd-logos .l1{font-family:"Metal Mania",var(--gotica)}.rd-logos .l2{font-family:"New Rocker",var(--gotica)}.rd-logos .l3{font-family:"Cinzel",serif;font-weight:700}
+.rd-logos .l3 span{font-size:clamp(18px,1.5vw,25px);white-space:normal;width:min-content;text-align:center}
+.rd-logos i{font-style:normal;font-size:.6em}
+.rd-logos .l3 i{display:block}
+.rd-logos .vaga{height:60px;padding:0 16px;border:1px dashed rgba(239,68,68,.6);border-radius:6px;color:var(--vivo);font-family:var(--titulo)}
+.rd-logos .vaga span{font-size:14px;letter-spacing:.1em}
+/* estacoes: fileira compacta embaixo do carrossel (a favorita continua na estrela) */
+.rd-novo .rd-estacoes{flex-wrap:nowrap;justify-content:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.rd-novo .rd-estacoes li{flex:0 0 auto!important;flex-direction:row;min-width:0!important;min-height:0;padding:0;box-shadow:inset 0 0 0 1px rgba(236,230,218,.16)}
+.rd-novo .re-nome{width:auto;padding:5px 4px 5px 9px}.rd-novo .re-nome small{display:none!important}
+.rd-novo .re-nome b{font:600 10px/1.3 var(--mono)!important;letter-spacing:.08em!important;text-shadow:none}
+.rd-novo .re-fav{position:static;width:22px;height:22px}
+@media (max-width:900px){.rd-novo .rd-estacoes{flex-wrap:wrap}.rd-novo .re-fav{width:40px;height:40px}}
+@media (min-width:1100px){.dz-on .rd-paineis.rd-novo{left:calc(var(--menu-lateral,104px) + 20px);right:28px;grid-template-columns:minmax(0,.66fr) minmax(0,2.15fr) minmax(0,.9fr)!important}}
+.rd-logos span{font-size:clamp(22px,1.85vw,36px)}.rd-logos .l3 span{font-size:clamp(17px,1.35vw,25px)}
+.rd-logos{gap:clamp(8px,1.1vw,28px)}
+@media (min-width:1100px){.dz-on .rd-paineis.rd-novo{left:28px}.rd-novo .rd-tocar #rd-vol{flex:1 1 40px;min-width:40px}}
+/* celular: os mesmos paineis, empilhados */
+.rd-novo .rd-trilha,.rd-novo .rd-sint,.rd-novo .rd-banda{display:flex!important;flex-direction:column;gap:10px}
+@media (max-width:900px){.rd-car-s{width:40px;height:40px}.rd-novo .rd-play{height:40px}.rb-campo{height:44px}.rb-enviar{height:46px}.rb-campo input{font-size:16px}.rb-ganha{min-height:32px}}
+
 </style>
 </head>
 <body>
@@ -9561,6 +9673,7 @@ function abrirBanda(D,S){
     if(!cvq)return;
     var gk=(QD.ganho||{})[k];if(gk!=null&&gk!==GANHO){GANHO=gk;pintaVol()}
     var im=null;for(var z=k;z>=0;z--){if(qImgs[z]&&qImgs[z].complete&&qImgs[z].naturalWidth){im=qImgs[z];break}}
+    if(im&&MARCAS)MARCAS(z); /* o quadro DESENHADO (enquanto carrega, e' um anterior), nao o pedido */
     if(im&&k!==qAt){cxq.drawImage(im,0,0,cvq.width,cvq.height);qAt=im===qImgs[k]?k:-1}
     var t=(QD.tela||{})[k],dentro=!!t&&k>=(QD.interior_desde||30)+5,tela=$('#cr-tela');
     cam.classList.toggle('dentro',dentro);
@@ -9570,7 +9683,7 @@ function abrirBanda(D,S){
   function enquadrar(){
     var bw=palco.clientWidth,bh=palco.clientHeight;if(!bw||!bh)return;
     var estreito=bw<760,A=quadro(null,bw,bh),q,gi=0;
-    if(QD){var ar=(QD.largura||1280)/(QD.altura||720),w0=Math.max(bw,bh*ar);q={s:1,x:(bw-w0)/2,y:(bh-w0/ar)/2,w:w0,h:w0/ar}}
+    if(QD){var ar=(QD.largura||1280)/(QD.altura||720),w0=Math.max(bw,bh*ar);q={s:1,x:(bw-w0)/2,y:(bh-w0/ar)/2,w:w0,h:w0/ar};var pn=$('#rd-paineis');if(QD.modo==='rua'&&PRESO&&pn&&getComputedStyle(pn).position==='absolute')q.y=Math.max(q.y,pn.offsetTop+pn.offsetHeight+44-.249*q.h);if(QD.modo==='rua'&&!PRESO)q.x=Math.min(0,Math.max(bw-w0,bw*.62-.7222*w0))}
     else{var Bq=quadro(estreito?FOCO.tela:FOCO.painel,bw,bh,estreito?.94:.9);q=Bq}
     if(PRESO){
       gi=suave(clamp((pAt-.62)/.22,0,1));
@@ -9592,7 +9705,7 @@ function abrirBanda(D,S){
     if(!C||!(C.quadros||[]).length)return;
     QD=C;nq=C.quadros.length;cvq=document.createElement('canvas');cvq.className='cr-cv';cvq.width=C.largura||1280;cvq.height=C.altura||720;cvq.setAttribute('aria-hidden','true');
     cxq=cvq.getContext('2d');cam.insertBefore(cvq,cam.firstChild);cam.classList.add('quadros');
-    cam.setAttribute('role','img');cam.setAttribute('aria-label',C.descricao||'A câmera se aproxima de um carro parado numa rua de Praga molhada, à noite, e entra até o painel com o rádio ligado');if(C.modo==='rua'){sec.classList.add('cr-rua');if(C.titulo)sec.setAttribute('aria-label',C.titulo);cam.parentNode.insertBefore($('#cr-tela'),cam.nextSibling);console.info('[carro] rua: '+nq+' quadros, '+C.versao+', radio do carro com ganho por quadro')}
+    cam.setAttribute('role','img');cam.setAttribute('aria-label',C.descricao||'A câmera se aproxima de um carro parado numa rua de Praga molhada, à noite, e entra até o painel com o rádio ligado');if(C.modo==='rua'){sec.classList.add('cr-rua');if(C.titulo)sec.setAttribute('aria-label',C.titulo);cam.parentNode.insertBefore($('#cr-tela'),cam.nextSibling);if((C.marcadores||[]).length){var mk=document.createElement('div');mk.className='cr-marcas';mk.setAttribute('aria-hidden','true');mk.innerHTML=C.marcadores.map(function(m){var e=m.dx<0;return '<div class="cm'+(e?' e':'')+'" data-id="'+esc(m.id)+'" style="--dx:'+m.dx+'px;--dy:'+m.dy+'px"><i class="cm-p"></i>'+'<svg class="cm-l" width="1" height="1"><polyline points="0,0 '+(m.dx*.55).toFixed(0)+','+m.dy+' '+m.dx+','+m.dy+'"/></svg>'+'<p class="cm-r"><b>[ '+esc(m.titulo)+' ]</b><small>'+esc(m.sub)+'</small></p></div>'}).join('');cam.appendChild(mk);var els=[].slice.call(mk.children);MARCAS=function(k){var pa=$('#rd-paineis'),cr=cam.getBoundingClientRect(),pr=palco.getBoundingClientRect(),lim=Math.max(pr.top+12,pa&&getComputedStyle(pa).position==='absolute'?pa.getBoundingClientRect().bottom+10:-1e9),ocup=[],P=C.marcadores.map(function(m){var p=m.pos[k]||m.pos[m.pos.length-1];return {x:cr.left+p[0]*cr.width,y:cr.top+p[1]*cr.height,v:p}});C.marcadores.forEach(function(m,i){var q=P[i];if(!q.v[2])return;var hw=m.id==='carro'?.15*cr.width*8.9/(q.v[3]||8.9):10,hh=m.id==='carro'?hw*.5:10;ocup.push({l:q.x-hw,r:q.x+hw,t:q.y-hh,b:q.y+hh,i:i})});function livre(R,i){if(R.l<pr.left+6||R.r>pr.right-6||R.t<lim||R.b>pr.bottom-(PRESO?112:6))return false;return !ocup.some(function(o){return o.i!==i&&R.l<o.r&&R.r>o.l&&R.t<o.b&&R.b>o.t})}C.marcadores.map(function(m,i){return i}).sort(function(a,b){return (C.marcadores[a].id==='carro'?-1:a)-(C.marcadores[b].id==='carro'?-1:b)}).forEach(function(i){var m=C.marcadores[i],q=P[i],el=els[i],x=q.x,y=q.y;el.style.left=(q.v[0]*100)+'%';el.style.top=(q.v[1]*100)+'%';if(!(q.v[2]&&y>lim&&y<pr.bottom-8&&x>pr.left+8&&x<pr.right-8)){el.classList.remove('on');return}var w=el._w||(el._w=el.querySelector('.cm-r').offsetWidth+8),h=36,ax=Math.abs(m.dx),ay=Math.abs(m.dy),cs=[[m.dx,m.dy],[-m.dx,m.dy],[m.dx,-m.dy],[-m.dx,-m.dy],[m.dx,m.dy*1.7],[-m.dx,m.dy*1.7],[m.dx,-m.dy*1.7],[-m.dx,-m.dy*1.7],[-24,ay],[24,ay],[-24,-ay],[24,-ay],[-24,ay*.6],[24,-ay*.6],[-24,ay*2.4],[24,ay*2.4],[-ax,ay*2.4]],ach=null,R;for(var c=0;c<cs.length&&!ach;c++){var dx=cs[c][0],dy=cs[c][1],l=dx<0?x+dx-6-w:x+dx+6;R={l:l,r:l+w,t:y+dy-h/2,b:y+dy+h/2,i:i};if(livre(R,i))ach=cs[c]}if(!ach){el.classList.remove('on');return}ocup.push(R);el.classList.add('on');var k2=ach.join(',');if(el._k!==k2){el._k=k2;el.classList.toggle('e',ach[0]<0);el.style.setProperty('--dx',ach[0]+'px');el.style.setProperty('--dy',ach[1]+'px');el.querySelector('polyline').setAttribute('points','0,0 '+(ach[0]*.55).toFixed(0)+','+ach[1]+' '+ach[0]+','+ach[1])}})};console.info('[carro] marcadores na cena: '+C.marcadores.map(function(m){return m.id+' '+m.pos.filter(function(p){return p[2]}).length+'/'+m.pos.length}).join(', '))}console.info('[carro] rua: '+nq+' quadros, '+C.versao+', radio do carro com ganho por quadro')}
     var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var prox=0;
       function um(){if(prox>=nq)return;var k=prox++,im=new Image();qImgs[k]=im;im.onload=im.onerror=function(){qAt=-1;enquadrar();um()};im.src=C.quadros[k]}
       for(var c=0;c<6;c++)um()},{rootMargin:'1400px'});
@@ -9600,7 +9713,7 @@ function abrirBanda(D,S){
   }).catch(function(){});
   /* som: uma barra só. O rádio só começa a tocar depois do primeiro toque no alto-falante ou na barra */
   var vol=$('#mt-vol'),mudoBt=$('#mt-mudo'),barras=$$('.mt-eq i'),ligado=false,mudo=true,voz=null,chiado=null,falaAt=-1,visivel=false;
-  var GANHO=1;function nivel(){return mudo?0:(+vol.value)/100*GANHO}
+  var GANHO=1,MARCAS=null;function nivel(){return mudo?0:(+vol.value)/100*GANHO}
   function pintaVol(){vol.style.setProperty('--v',vol.value);$('#mt-vn').textContent=mudo?'mudo':vol.value;mudoBt.setAttribute('aria-pressed',mudo?'true':'false');
     mudoBt.setAttribute('aria-label',mudo?'Som do rádio: mudo. Clique para ligar.':'Som do rádio: ligado. Clique para deixar mudo.');
     if(voz)voz.volume=nivel();if(chiado)chiado.volume=nivel()*.3;$('#mt-dica').hidden=ligado}
@@ -10074,7 +10187,7 @@ var DZ=(function(){
     ocioAte=Math.max(ocioAte,agora()+(nome==='cine'?20000:nome==='praga'||nome==='radio'?13000:8500)); /* a previa da cinematica fica 20 s antes de o slider andar sozinho */
     /* pedido de 11/12 (A6): os textos da abertura so' aparecem depois de a cidade estar construida, em ordem de relevancia, sem acao do visitante */
     if(nome==='praga'&&!explora&&P.praga<.7)tocar('praga',.72,6500,revelarAbertura);else if(nome==='praga')revelarAbertura();
-    if(nome==='radio'&&P.carro<.05)tocar('carro',.6,9000);
+    if(nome==='radio'&&P.carro<.05)tocar('carro',.3,9000); /* 13/12: para com o carro no meio da rua e a catedral, o grafite e os cartazes a' vista */
     if(nome==='cine'&&DZX.cinePrevia)DZX.cinePrevia();
     var cf=$('.ci-filme');if(cf&&nome!=='cine'&&!cf.paused){cf.pause();console.info('[cinematica] saiu do slide: filme pausado em '+cf.currentTime.toFixed(1)+' s')}
     if(nome!=='praga'&&explora){explorar(false);console.info('[sala] saiu do slide 1 com a sala aberta: sala fechada, a maquete volta ao estado do pai')}
@@ -10555,17 +10668,43 @@ var DZ=(function(){
     /* 13/12, palavras do dono: "recrie o design de 10 ... que de mais apelo visual a banda enviar o material para ter acesso ao que tem no jogo".
        O painel da banda vira vitrine: o que a ERDOP JA' tem dentro do jogo (cartaz, grafite, mural, radio) e os tres passos para a proxima banda.
        Textos do convite_bandas; imagens que ja' estavam no site. */
-    (function(){var rb=$('.rd-banda');if(!rb)return;var CB=DI.convite_bandas||{},MD=CB.modal||{};
-      var V=[['img/erdop_cartaz_de_rua.jpg','Cartaz nos muros'],['img/erdop_grafite_beijo_na_pele.jpg','Grafite nas vielas'],['img/erdop_mural_ao_vivo.jpg','Mural ao vivo'],['img/banda.jpg','Faixas na 66,6 FM']];
-      rb.innerHTML='<p class="rb-selo mono">'+esc(CB.titulo||'Tem uma banda?')+'</p>'+
-        '<h3 class="rb-tit">'+esc(MD.titulo||'Sua banda nas paredes de Praga')+'</h3>'+
-        '<p class="rb-txt" id="rd-banda-txt">'+esc(CB.texto||'')+'</p>'+
-        '<p class="rb-rot mono">O que a ERDOP já tem dentro do jogo</p>'+
-        '<ul class="rb-vitrine">'+V.map(function(v,i){return '<li style="--i:'+i+'"><img src="'+v[0]+'" alt="" loading="lazy"><span>'+esc(v[1])+'</span></li>'}).join('')+'</ul>'+
-        '<ol class="rb-passos"><li><b>1</b>Mande o link da banda</li><li><b>2</b>A curadoria ouve</li><li><b>3</b>Rádio e muros na temporada</li></ol>'+
-        '<div class="rd-acoes"><button type="button" class="botao p rb-cta" id="rd-banda-abrir" aria-haspopup="dialog">'+esc(CB.botao||'Inscrever a sua banda')+'</button>'+
-        '<button type="button" class="botao fio p" data-dz-abre="dobra-banda" data-dz-alvo="bandas">O que a banda ganha</button></div>';
-      console.info('[banda] slide 10 redesenhado: vitrine com '+V.length+' pecas da ERDOP no jogo, 3 passos, chamada "'+(CB.botao||'')+'"')})();
+    /* 13/12 (tarde), layout do dono para o slide 10 (Docs/Referencias/Site_13-12/slide10_layout_rua_do_dono.webp):
+       tres paineis numa faixa no topo e a rua de Praga livre embaixo, com marcadores presos ao que esta' na cena (montar.py).
+       Nada foi refeito: os MESMOS elementos (#rd-faixas, #rd-play, #rd-vol, #rd-fala, lista de estacoes, #m-banda) mudam de lugar.
+       ESQUERDA = trilha oficial + tocar; CENTRO = carrossel "bandas em destaque" (ERDOP + estacoes da 66,6 + a vaga da sua banda);
+       DIREITA = o formulario curto, que preenche o modal de inscricao que ja' existia (e-mail e aceite continuam la'). */
+    (function(){var P=$('#rd-paineis'),rt=$('.rd-trilha'),rs=$('.rd-sint'),rb=$('.rd-banda');if(!P||!rt||!rs||!rb)return;
+      var CB=DI.convite_bandas||{};P.classList.add('rd-novo');
+      var cab=rt.querySelector('.rot');if(cab){cab.className='rd-cab mono';cab.textContent='ERDOP · trilha oficial'}
+      var linha=document.createElement('div');linha.className='rd-tocar';
+      linha.innerHTML='<div class="rd-prog" aria-hidden="true"><i id="rd-prog"></i></div>';
+      var pl=$('#rd-play');if(pl){pl.insertAdjacentHTML('beforeend','<span class="rd-play-t pl">Ouvir agora</span><span class="rd-play-t pa">Pausar</span>');linha.appendChild(pl)}
+      if($('#rd-vol'))linha.appendChild($('#rd-vol'));
+      rt.appendChild(linha);if($('.rd-fala'))rt.appendChild($('.rd-fala'));
+      rs.insertAdjacentHTML('afterbegin','<p class="rd-cab mono">Bandas em destaque — Rádio 66,6 FM</p>'+
+        '<div class="rd-car"><button type="button" class="rd-car-s e" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'+
+        '<div class="rd-car-trilho" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Bandas e estações da rádio 66,6 FM"></div>'+
+        '<button type="button" class="rd-car-s d" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>'+
+        '<div class="rd-car-pos" aria-hidden="true"><i></i></div>');
+      var tri=rs.querySelector('.rd-car-trilho');
+      function passo(d){tri.scrollBy({left:d*Math.max(160,tri.clientWidth*.6),behavior:'smooth'})}
+      rs.querySelector('.rd-car-s.e').addEventListener('click',function(){passo(-1)});rs.querySelector('.rd-car-s.d').addEventListener('click',function(){passo(1)});
+      tri.addEventListener('scroll',function(){var m=tri.scrollWidth-tri.clientWidth,i=rs.querySelector('.rd-car-pos i');i.style.width=(30+70*(m>0?tri.scrollLeft/m:0)).toFixed(1)+'%'},{passive:true});
+      rb.innerHTML='<p class="rd-cab mono">Envie sua banda <i>//</i> Paredes de Praga</p>'+
+        '<form class="rb-form" id="rb-form" novalidate>'+
+        '<label class="rb-campo"><b>1</b><input id="rb-link" type="url" inputmode="url" maxlength="300" placeholder="Link da faixa" aria-label="Link da faixa"></label>'+
+        '<label class="rb-campo"><b>2</b><input id="rb-nome" type="text" maxlength="80" placeholder="Nome da banda &amp; gênero" aria-label="Nome da banda e gênero"></label>'+
+        '<button type="submit" class="rb-enviar" id="rd-banda-abrir" aria-haspopup="dialog">Enviar para curadoria</button></form>'+
+        '<button type="button" class="rb-ganha mono" data-dz-abre="dobra-banda" data-dz-alvo="bandas">O que a banda ganha ›</button>'+
+        '<p class="rd-banda-txt" id="rd-banda-txt" hidden>'+esc(CB.texto||'')+'</p>';
+      /* preenche ANTES do clique que abre o modal (o ouvinte do modal e' registrado logo abaixo, depois deste) */
+      $('#rd-banda-abrir').addEventListener('click',function(){var l=$('#rb-link').value.trim(),n=$('#rb-nome').value.trim();
+        if(l&&$('#fb-link'))$('#fb-link').value=l;if(n&&$('#fb-banda'))$('#fb-banda').value=n;
+        console.info('[banda] envio pelo slide 10: link '+(l?'preenchido':'vazio')+', nome '+(n?'preenchido':'vazio')+' -> formulario de inscricao')});
+      $('#rb-form').addEventListener('submit',function(e){e.preventDefault()});
+      /* barra da faixa: o tempo da musica que esta' tocando (DZ.radioAudio, exposto pelas estacoes) */
+      setInterval(function(){var au=DZ.radioAudio,i=$('#rd-prog');if(!i||!au)return;var d=au.duration;i.style.width=(d&&isFinite(d)?Math.min(100,au.currentTime/d*100):0).toFixed(1)+'%'},500);
+      console.info('[banda] slide 10 no layout do dono: trilha '+$$('#rd-faixas li').length+' faixas, carrossel de destaque, envio em 2 campos')})();
     ['#rd-banda-abrir','#bd-banda-abrir'].forEach(function(s){var b=$(s);if(b)b.addEventListener('click',function(){Modal.abrir('#m-banda',this)})});
     var art=$('#bd-artista-abrir');if(art)art.addEventListener('click',function(){var h=$('#fb-titulo'),v=h.textContent;h.textContent='Sua arte na próxima temporada';
       Modal.abrir('#m-banda',this,{aoFechar:function(){h.textContent=v}})});
@@ -10619,6 +10758,22 @@ var DZ=(function(){
       ul.innerHTML=E.map(function(e){var l=livres(e),ok=toca(e),n=(e.faixas||[]).map(function(f){return F[f].titulo}).join(', ');
         return '<li data-e="'+esc(e.id)+'"><button type="button" class="re-nome"'+(ok?'':' disabled')+' title="'+esc(n||e.sub)+'"><b>'+esc(e.nome)+'</b><small>'+esc(ok?(l.length?l.map(function(f){return F[f].titulo}).join(' · '):e.sub):'em breve')+'</small></button>'+
           (ok?'<button type="button" class="re-fav">★</button>':'')+'</li>'}).join('');
+      DZ.radioAudio=au;
+      /* carrossel "bandas em destaque" do layout do dono: a ERDOP e as musicas dela em forma de logo. Clicar toca AQUELA musica */
+      var LG={veneno:'l1',armadilha:'l2',cinzas_de_ouro:'l3'},ORD=['veneno','armadilha','cinzas_de_ouro'],tr=$('.rd-car-trilho');
+      if(tr){var fs=Object.keys(F).filter(function(f){return F[f].liberada&&E.some(function(e){return livres(e).indexOf(f)>=0})});
+        fs.sort(function(a,b){var x=ORD.indexOf(a),y=ORD.indexOf(b);return (x<0?9:x)-(y<0?9:y)});
+        var lg=document.createElement('ul');lg.className='rd-logos';
+        lg.innerHTML='<li><button type="button" data-f="" aria-label="Ouvir a ERDOP"><img src="img/erdop.png" alt=""></button></li>'+
+          fs.map(function(f,i){return '<li><button type="button" class="'+(LG[f]||['l1','l2','l3'][i%3])+'" data-f="'+esc(f)+'" aria-label="Ouvir '+esc(F[f].titulo)+'"><span>'+esc(F[f].titulo).replace(/ (DE|NA|FUI) /,' <i>$1</i> ')+'</span></button></li>'}).join('')+
+          '<li><button type="button" class="vaga" data-vaga="1"><span>Sua banda</span></button></li>';
+        tr.appendChild(lg);
+        lg.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;if(b.dataset.vaga){var c=$('#rb-link');if(c)c.focus();return}
+          var f=b.dataset.f;if(!f){if(quer)desliga();else liga(fav.tipo==='falas'?acha('catedral')||fav:fav);return}
+          if(quer&&!ad&&F[f]===faixa()){desliga();return}
+          var e=livres(at).indexOf(f)>=0?at:E.filter(function(e){return livres(e).indexOf(f)>=0})[0];
+          at=e;ad=null;k=livres(e).indexOf(f);musica()});
+        DZ.pintaLogos=function(){$$('button[data-f]',lg).forEach(function(b){var f=b.dataset.f;b.classList.toggle('no-ar',quer&&!ad&&!!f&&F[f]===faixa())})}}
       var painel=$('.rd-sint');if(painel)painel.appendChild(ul);else console.error('[radio] falta .rd-sint: sem lista de estacoes');
       ul.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var e=acha(b.parentNode.getAttribute('data-e'));if(!e)return;
         if(b.className==='re-fav'){fav=e;try{localStorage.setItem(CH,e.id)}catch(x){}console.info('[radio] favorita agora: '+e.nome+' (guardada: '+le()+')');if(!RE.tocando()&&!ligado())at=e;pintaRadio()}
@@ -10626,7 +10781,7 @@ var DZ=(function(){
       RE={tocando:function(){return quer},
         botao:function(topo){if(quer||ligado())desliga();else liga(topo?fav:at,topo);return true},
         volume:function(v){if(at.tipo==='falas')return false;volC.value=v;au.volume=v/100;return true},
-        pinta:function(){var no=quer||ligado(),m=at.tipo!=='falas',mostra=no?at:fav;
+        pinta:function(){if(DZ.pintaLogos)DZ.pintaLogos();var no=quer||ligado(),m=at.tipo!=='falas',mostra=no?at:fav;
           if($('#tp-est'))$('#tp-est').textContent=mostra.nome;if($('#rd-est'))$('#rd-est').textContent=at.nome;
           if($('#mt-faixa'))$('#mt-faixa').textContent=quer?(ad?'PROPAGANDA — ':'ERDOP — ')+faixa().titulo:visor;
           var b=$('#tp-radio');b.setAttribute('aria-label','Rádio 66,6 FM, estação '+mostra.nome+(no?': no ar. Clique para desligar.':': desligado. Clique para ouvir a sua estação favorita.'));b.title=no?'Desligar o rádio':'Ouvir a estação favorita: '+fav.nome;
