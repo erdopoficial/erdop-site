@@ -5665,6 +5665,11 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 }
 /* a foto neutra fica sempre por baixo: a troca de expressao nunca passa pelo escuro */
 #m-atd .atd-pose>img[data-e="neutra"]{opacity:1!important;z-index:0}
+/* telas largas e baixas (1440x900, 1366x768): o passe cabe com o botao dos tokens e a loja nao bate no neon nem no atalho */
+@media (min-width:1101px) and (max-height:940px){
+  .ps-trilha>.pt-comprar{grid-column:auto;position:absolute;right:calc(50% - 400px);bottom:18px;margin:0;transform:translateX(100%) scale(.85);transform-origin:0 100%}
+}
+@media (min-width:1101px) and (max-width:1700px){.lj-neon{display:none}.dz-slide:has(.lj-cena)>.dz-atalho{top:auto!important;bottom:6px!important}}
 
 </style>
 </head>
