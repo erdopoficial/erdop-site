@@ -1,0 +1,16 @@
+{
+ "_leia": "Linhas do terminal do Krysa na secao Bastidores e Tregua. A pagina junta com avanco.feito (projeto.json) e ordena pela data: a mais nova vira a primeira linha. So' entra entrega com commit; 'area' e' a etiqueta da linha.",
+ "linhas": [
+  {"data": "2026-12-19", "area": "site", "texto": "Maquete de Praga em projeção, loja com pedido e conta no próprio slide"},
+  {"data": "2026-12-19", "area": "cidade", "texto": "Igrejas de Praga refeitas pela foto: São Nicolau de Malá Strana na fila das treze"},
+  {"data": "2026-12-19", "area": "intro", "texto": "Gotas de chuva na pele, como malha de água com brilho próprio"},
+  {"data": "2026-12-13", "area": "combate", "texto": "Pegada medida em cada arma e coronha no ombro na visada"},
+  {"data": "2026-12-13", "area": "combate", "texto": "O rosto desce até a coronha e olha o cano ao mirar arma longa"},
+  {"data": "2026-12-12", "area": "personagem", "texto": "Mordida com contato: dedos na arma, cotovelo e gole provados em jogo"},
+  {"data": "2026-12-12", "area": "cidade", "texto": "São Vito com a Grande Torre Sul, a Porta Dourada e a abside pela foto"},
+  {"data": "2026-12-12", "area": "hud", "texto": "As molduras do site entram no lobby do jogo"},
+  {"data": "2026-12-07", "area": "cidade", "texto": "Janelas de Praga no vão da parede, apagadas e acesas"},
+  {"data": "2026-12-07", "area": "fauna", "texto": "Rato com malha realista no esqueleto que já corria pela rua"},
+  {"data": "2026-12-06", "area": "combate", "texto": "O tiro quebra o cenário"}
+ ]
+}

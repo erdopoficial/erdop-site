@@ -1,0 +1,6 @@
+{
+ "_leia": "Perfil real de cada arquetipo, de 1 a 5, lido em 19/12 de Content/Warurase/Archetypes/DA_ARQ_Fantasma_*.uasset (FGasArchetypePerfil). Mudou no jogo, muda aqui. A ficha do cla desenha o radar com estes numeros.",
+ "eixos": ["Alcance de combate", "Mobilidade", "Informação", "Sobrevivência", "Utilidade de equipe"],
+ "maximo": 5,
+ "perfil": {"SOBERANO": [2,2,2,5,4], "DISRUPTOR": [3,3,5,2,4], "ARCANO": [5,3,3,2,3], "EMBOSCADOR": [2,4,3,3,2], "INFILTRADOR": [2,5,3,3,2], "BATEDOR": [4,4,5,2,4], "SERPENTE": [3,4,3,3,3], "ILUSIONISTA": [3,5,2,2,3]}
+}
