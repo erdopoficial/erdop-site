@@ -786,7 +786,7 @@
      "posto": "Confessionário da colateral norte",
      "fala": "Sente-se. Aqui as pessoas confessam o que fizeram. Eu prefiro ouvir o que ainda vão fazer.",
      "rosto": "img/cla_confessora_rosto.jpg",
-     "rosto_alt": "img/cla_confessora_rosto_alt.jpg",
+     "rosto_alt": "img/cla_confessora_rosto.jpg",
      "corpo": "img/cla_confessora_corpo.jpg",
      "historia": [
       "Sabina Mahr ouve pecados no confessionário da colateral norte, mas prefere ouvir o que as pessoas ainda vão fazer.",
@@ -1112,7 +1112,7 @@
     ],
     "clima": [
      "img/cla_krysa_corpo.jpg",
-     "img/cla_confessora_rosto_alt.jpg"
+     "img/cla_confessora_rosto.jpg"
     ]
    },
    {
