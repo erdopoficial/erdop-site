@@ -6673,6 +6673,8 @@ html:not(.dz-on) .lgc .rot{text-align:center}
 .dz-on #dz-s-armas.f4.af .ag-rola::before{display:none!important}
 /* ficha do jogador no telefone: presa a' tela, nao a' secao (abria fora da vista) */
 @media (max-width:1100px){#dz-s-patente .jgf:not([hidden]){position:fixed!important;top:60px!important;right:0!important;bottom:0!important;left:0!important;inset:60px 0 0!important;z-index:950!important;height:auto!important;max-height:none!important;overflow:auto!important;overscroll-behavior:contain}}
+/* corpo inteiro aparece inteiro, da cabeca aos pes; as laterais somem no escuro */
+.pe-f img[src*="_corpo"]{object-fit:contain!important;background:#050506;-webkit-mask:linear-gradient(90deg,transparent 12.4%,#000 24%,#000 76%,transparent 87.6%);mask:linear-gradient(90deg,transparent 12.4%,#000 24%,#000 76%,transparent 87.6%)}
 
 </style>
 </head>
