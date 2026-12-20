@@ -2832,6 +2832,7 @@ html.claro-trilho .tr-rot{background:rgba(247,245,241,.92)}
   -webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 58%,transparent 100%)}
 .beco.on{opacity:1}
 .beco canvas{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;display:block}
+.beco-fx{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;pointer-events:none}
 .beco-rot{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;overflow:hidden}
 .beco-rot span{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;translate:-50% -100%;padding:3px 7px 3px 5px;white-space:nowrap;background:rgba(2,2,3,.72);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent);font:700 9.5px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--osso);opacity:0;will-change:transform,opacity}
 .beco-rot i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
@@ -8899,6 +8900,8 @@ function abrirBeco(palco,lista){
     requestAnimationFrame(laco);
   }
   function acordar(){if(!r||!ativo||!visivel)return;if(CALMO){quadro(performance.now()/1000,0);return}if(!rodando){rodando=true;ant=performance.now()/1000;requestAnimationFrame(laco)}}
+  /* 20/12: as faiscas do sonar do jogo (Niagara, webm com alfa) saem junto com a onda; quem nao toca webm ve so a onda */
+  var fx=null;function faiscas(){if(window.__leve)return;if(!fx){fx=document.createElement('video');if(!fx.canPlayType('video/webm; codecs="vp9"'))return fx=0;fx.muted=true;fx.playsInline=true;fx.preload='auto';fx.className='beco-fx';fx.src='img/sonar/faiscas_frente.webm';caixa.insertBefore(fx,rots)}if(fx&&(fx.paused||fx.ended||fx.currentTime>1.7)){try{fx.currentTime=0}catch(e){}var p=fx.play();if(p&&p.catch)p.catch(function(){})}}
   function sair(){if(!ativo)return;ativo=false;caixa.classList.remove('on');palco.classList.remove('beco-on');clearTimeout(tSair)}
   function entrar(){if(!r&&!construir())return false;if(!ativo){ativo=true;caixa.classList.add('on');palco.classList.add('beco-on');medirR()}return true}
   new IntersectionObserver(function(es){visivel=es[0].isIntersecting;if(visivel)acordar()},{rootMargin:'60px'}).observe(caixa);
@@ -8908,6 +8911,7 @@ function abrirBeco(palco,lista){
       if(mw!==W||mh!==H){W=mw;H=mh;caixa.style.width=W+'px';caixa.style.height=H+'px';if(r){medirR();acordar()}}},
     onda:function(){if(!entrar())return;var t=CALMO?performance.now()/1000:(rodando?relogio:performance.now()/1000);ultOnda=t;
       if(CALMO){clearTimeout(tSair);acordar();return}
+      faiscas();
       var o=ondas.reduce(function(a,b){return a.t0<b.t0?a:b});o.t0=t;o.hitS={};o.hitP={};ondas.forEach(function(x){x.U.cor.value.copy(NEON)});acordar()},
     segura:function(on){segura=on;if(!on){ultOnda=Math.max(ultOnda,rodando?relogio:performance.now()/1000);if(CALMO){clearTimeout(tSair);tSair=setTimeout(sair,4400)}}},
     ativo:function(){return ativo},sair:sair};
