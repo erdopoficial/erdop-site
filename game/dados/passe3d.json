@@ -28,6 +28,10 @@
  ],
  "material": "Passadas pelo Substance Painter em 06/12 (painter_prep.py -> painter_passe.py -> painter_volta.py): cor do Trellis, normal assado, rugosidade e metal por tipo (aco ou couro), desgaste de quina e sujeira de cavidade. 'reflexo' e' a forca do ambiente por peca. A UV e' a do Trellis (fragmentada): serve de vitrine, nao atende a regra de UV legivel dos props.",
  "trilha": {
-  "CASACO LONGO": "modelos/passe/casaco_longo.glb"
- }
+  "CASACO LONGO": "modelos/passe/casaco_longo.glb",
+  "MÁSCARA": "modelos/passe/mascara.glb"
+ },
+ "balanca": [
+  "MÁSCARA"
+ ]
 }
