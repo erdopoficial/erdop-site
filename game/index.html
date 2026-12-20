@@ -32,7 +32,10 @@
 {"@type":"VideoGame","@id":"https://erdop.com.br/game/#game","name":"BESTIAL","description":"Battle royale de vampiros numa Praga que nunca amanhece, com trilha da ERDOP. Em desenvolvimento, fase alfa.","url":"https://erdop.com.br/game/","image":"https://erdop.com.br/game/img/og-bestial.jpg","genre":"Battle royale","inLanguage":"pt-BR","gamePlatform":"PC","musicBy":{"@id":"https://erdop.com.br/#artist"},"mainEntityOfPage":{"@id":"https://erdop.com.br/game/#webpage"}}
 ]}
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Barlow:wght@300;400;600&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=UnifrakturCook:wght@700&family=Black+Ops+One&family=Metal+Mania&family=New+Rocker&family=Cinzel:wght@700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Barlow:wght@300;400;600&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=UnifrakturCook:wght@700&family=Metal+Mania&family=New+Rocker&family=Cinzel:wght@700&display=swap">
 <style>
 /* Mapa: abertura 3D (lua, morcegos, telhados, caixa da cinemática) · vampiro · sentidos (constelação presa à rolagem, alquimia) · clãs (bar) · cidade (sala de operações,
    bate-papo, flipbook) · armas (giro, resumo, customização em canvas) · loja (catálogo com capa, Beco, atendente) · passe (animação do VIP) · ranking mundial · banda (carro elétrico e muro) · avanço (log sobre a cripta) · carta, convite e chamada.
@@ -6686,14 +6689,16 @@ html:not(.dz-on) .lgc .rot{text-align:center}
 <script>(function(){/* 19/12: que tela e' esta? roda antes de tudo, para o CSS e as cenas 3D ja' nascerem certos */
 var R=document.documentElement,u=navigator.userAgent,q=(/[?&]tela=(\w+)/.exec(location.search)||[])[1];try{if(q)sessionStorage.setItem('tela',q);else q=sessionStorage.getItem('tela')}catch(e){}
 var t=q&&q!=='auto'?q:/SMART-?TV|Tizen(?!.*Mobile)|Web0S|NetCast|BRAVIA|HbbTV|Google ?TV|Android TV|\bAFT[A-Z]|CrKey|VIDAA|Viera|PhilipsTV|Roku/i.test(u)?'tv':/\bBYD\b|DiLink|Tesla|QtCarBrowser|Automotive|Polestar|Haval|\bGWM\b/i.test(u)?'carro':window.matchMedia('(pointer:coarse)').matches&&Math.max(innerWidth,innerHeight)>=1000?'toque':'';
-if(/^(tv|carro|toque)$/.test(t))R.classList.add('tela-'+t);window.__leve=t==='tv'||t==='carro'||(navigator.hardwareConcurrency||8)<=2})();</script>
-<script>(function(){var c=document.getElementById('cg-tela'),t0=Date.now(),ja=0,min=2400;try{if(sessionStorage.getItem('cg')){min=500}sessionStorage.setItem('cg','1')}catch(e){}
+if(/^(tv|carro|toque)$/.test(t))R.classList.add('tela-'+t);window.__leve=t==='tv'||t==='carro'||(navigator.hardwareConcurrency||8)<=2;
+/* 20/12: celular e rede lenta recebem a cinemática em 720p (6,7 MB em vez de 12,8 MB) */
+window.__cineArq=function(a){var c=navigator.connection||{};return (Math.min(screen.width,screen.height)<=900||c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||''))?'media/cinematica_720.mp4':(a||'media/cinematica.mp4')}})();</script>
+<script>(function(){var c=document.getElementById('cg-tela'),t0=Date.now(),ja=0,min=900;try{if(sessionStorage.getItem('cg')){min=0}sessionStorage.setItem('cg','1')}catch(e){}
 function fim(){if(ja||!c)return;ja=1;setTimeout(function(){c.classList.add('fim');setTimeout(function(){c.remove()},800)},Math.max(0,min-(Date.now()-t0)))}
-if(document.readyState==='complete')fim();else addEventListener('load',fim);setTimeout(fim,9000)})();</script>
+if(document.readyState!=='loading')fim();else addEventListener('DOMContentLoaded',fim);setTimeout(fim,4000)})();</script>
 <header class="topo">
   <div class="env">
     <button type="button" class="topo-menu" id="topo-menu" aria-controls="trilho" aria-expanded="false" aria-label="Abrir o menu de seções"><i></i><i></i><i></i></button>
-    <a class="marca-topo" href="#abertura" aria-label="BESTIAL, início"><img src="img/logo.png" alt="BESTIAL" width="757" height="315"></a>
+    <a class="marca-topo" href="#abertura" aria-label="BESTIAL, início"><img src="img/logo.webp" alt="BESTIAL" width="757" height="315"></a>
     <button type="button" class="tp-radio" id="tp-radio" aria-pressed="false" aria-label="Rádio FREKVENCE NOC 66,6 FM: desligado. Clique para ligar.">
       <i class="tp-disco" aria-hidden="true"></i>
       <span class="tp-txt"><small id="tp-est">FREKVENCE NOC</small><b>66,6 FM</b></span>
@@ -6718,7 +6723,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
     <li class="tr-item" data-grupo="armas"><button type="button" class="tr-bt" aria-controls="tr-sub-armas" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M24 4 V44 M24 11 L36 18 L12 30 L24 37"/></svg><img class="tr-r3d" src="img/runas/armas.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Armas</span></button><div class="tr-drop" id="tr-sub-armas" hidden><p class="tr-cab">Ferro para marcar</p><ul class="tr-sub" aria-label="Ferro para marcar"><li><a href="#armas" style="--i:0">As armas</a></li><li><a href="#custom" style="--i:1">Customizar a arma</a></li></ul></div></li>
     <li class="tr-item" data-grupo="radio"><button type="button" class="tr-bt" aria-controls="tr-sub-radio" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M16 4 V44 M16 7 L33 19 M16 19 L33 31"/></svg><img class="tr-r3d" src="img/runas/radio.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Rádio</span></button><div class="tr-drop" id="tr-sub-radio" hidden><p class="tr-cab">A trilha e a banda</p><ul class="tr-sub" aria-label="A trilha e a banda"><li><a href="#carro" style="--i:0">Rádio NOC 66,6 FM</a></li><li><a href="#bandas" style="--i:1">Envie a sua música</a></li></ul></div></li>
     <li class="tr-item" data-grupo="passe"><button type="button" class="tr-bt" aria-controls="tr-sub-passe" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M24 4 V44 M13 21 L24 11 L35 21 M13 34 L24 24 L35 34"/></svg><img class="tr-r3d" src="img/runas/passe.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Passe</span></button><div class="tr-drop" id="tr-sub-passe" hidden><p class="tr-cab">Progressão</p><ul class="tr-sub" aria-label="Progressão"><li><a href="#passe" style="--i:0">O passe de batalha</a></li><li><a href="#ps-trilha" style="--i:1">Os 100 degraus</a></li><li><a href="#patente" style="--i:2">Ranking mundial</a></li><li><a href="#int-patente" style="--i:3">Patente: do Neófito ao Ancião</a></li></ul></div></li>
-    <li class="tr-item" data-grupo="loja"><button type="button" class="tr-bt" aria-controls="tr-sub-loja" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M16 4 V44 M16 24 L33 11 M16 35 L33 22"/></svg><img class="tr-r3d" src="img/runas/loja.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Arte e loja</span></button><div class="tr-drop" id="tr-sub-loja" hidden><p class="tr-cab">O que você veste e assina</p><ul class="tr-sub" aria-label="O que você veste e assina"><li><a href="#dz-s-alquimia" style="--i:0">Alquimia: itens da partida</a></li><li><a href="#dz-s-gestos" style="--i:1">Gestos</a></li><li><a href="#dz-s-arte" style="--i:2">Sprays e envio de arte</a></li><li><a href="#dz-s-tatuagem" style="--i:3">Estúdio de tatuagem</a></li><li><a href="loja.html" style="--i:4">Loja (abre em outra aba)</a></li></ul></div></li>
+    <li class="tr-item" data-grupo="loja"><button type="button" class="tr-bt" aria-controls="tr-sub-loja" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M16 4 V44 M16 24 L33 11 M16 35 L33 22"/></svg><img class="tr-r3d" src="img/runas/loja.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Arte e loja</span></button><div class="tr-drop" id="tr-sub-loja" hidden><p class="tr-cab">O que você veste e assina</p><ul class="tr-sub" aria-label="O que você veste e assina"><li><a href="#dz-s-alquimia" style="--i:0">Alquimia: itens da partida</a></li><li><a href="#dz-s-gestos" style="--i:1">Gestos</a></li><li><a href="#dz-s-arte" style="--i:2">Sprays e envio de arte</a></li><li><a href="#dz-s-tatuagem" style="--i:3">Estúdio de tatuagem</a></li><li><a href="loja.html" style="--i:4">A loja completa</a></li></ul></div></li>
     <li class="tr-item" data-grupo="avanco"><button type="button" class="tr-bt" aria-controls="tr-sub-avanco" aria-expanded="false"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M10 9 V39 L38 9 V39 L10 9"/></svg><img class="tr-r3d" src="img/runas/avanco.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Trégua</span></button><div class="tr-drop" id="tr-sub-avanco" hidden><p class="tr-cab">Bastidores e convite</p><ul class="tr-sub" aria-label="Bastidores e convite"><li><a href="#bl-tregua" style="--i:0">O log e o convite</a></li><li><a href="#avanco" style="--i:1">O que já roda, área por área</a></li></ul></div></li>
     <li class="tr-item" data-grupo="convite"><button type="button" class="tr-bt" data-alvo="#lista"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 48 48" class="tr-runa"><path d="M10 6 L38 42 M38 6 L10 42"/></svg><img class="tr-r3d" src="img/runas/convite.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tr-rot">Convite</span></button></li>
   </ul>
@@ -6738,7 +6743,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
     <div class="veu"></div>
     <div class="copy"><div class="env">
       <p class="rot">O mapa do jogo</p>
-      <img class="logo" src="img/logo.png" alt="BESTIAL" width="757" height="315">
+      <img class="logo" src="img/logo.webp" alt="BESTIAL" width="757" height="315">
       <h1 aria-level="2">Praga, pedra por pedra.<small>O mapa não foi inventado. Foi medido.</small></h1>
       <ul class="pg-num"><li><b>628</b>prédios do traçado real</li><li><b>96,6 m</b>a torre sul de São Vito</li><li><b>263</b>lugares com história</li></ul>
       <div class="acoes">
@@ -6761,7 +6766,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
   <div class="capa cid-solto">
     <img src="img/cine_grua.jpg" alt="Praga à noite, sob chuva: a catedral acesa por dentro sobre um mar de telhados" data-par loading="lazy">
     <div class="env">
-      <p class="rot">01 · A cidade</p>
+      <p class="rot">A cidade</p>
       <h2 class="tit">Rua por rua, <em>torre por torre</em></h2>
     </div>
   </div>
@@ -6784,7 +6789,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
         <p class="mono obra-leg" id="obra-leg" aria-hidden="true"></p>
       </div>
       <div class="obra-txt" id="obra-txt">
-        <p class="rot">01 · A cidade</p>
+        <p class="rot">A cidade</p>
         <h2 class="tit m">Praga, pedra por <em>pedra</em></h2>
         <p class="lead">O mapa não foi inventado. Foi medido: ruas do traçado real, relevo da colina, torres na altura dos documentos.</p>
         <ol class="obra-etapas" id="obra-etapas"></ol>
@@ -6878,7 +6883,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 <section class="sec armas" id="armas">
   <img class="picho" src="img/hlad.png" alt="" style="right:4%;top:5%;rotate:3deg;opacity:.14" loading="lazy">
   <div class="env">
-    <p class="rot">05 · As armas</p>
+    <p class="rot">As armas</p>
     <h2 class="tit">Ferro para <em>marcar</em></h2>
     <p class="txt" style="margin-top:22px" data-t="armas.rack"></p>
     <div class="a-cena">
@@ -6969,7 +6974,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
       </div>
       <div class="cr-veu" aria-hidden="true"></div>
       <div class="env cr-txt">
-        <p class="rot">06 · A banda</p>
+        <p class="rot">A banda</p>
         <h2 class="tit m">ERDOP no <em>rádio</em></h2>
       </div>
       <div class="cr-muro" id="cr-muro">
@@ -7020,7 +7025,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 <div class="dz-slide" id="dz-s-passe" data-dz="passe" data-rot="Passe" data-tz="lacre">
 <div class="dz-fundo" aria-hidden="true"><img src="img/cidade.jpg" alt="" loading="lazy"></div>
 <div class="ps-topo" id="ps-topo">
-  <p class="dz-moldura"><span>07 · O passe de batalha</span><i></i><span>Trégua de São Vito</span></p>
+  <p class="dz-moldura"><span>O passe de batalha</span><i></i><span>Trégua de São Vito</span></p>
   <p class="ps-frase" id="ps-frase"></p>
 </div>
 <div class="ps-trilha" id="ps-trilha" aria-label="As duas trilhas do passe">
@@ -7039,7 +7044,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
   </div></div>
   <img class="picho" src="img/noc.png" alt="" style="right:3%;top:14%;rotate:-4deg;opacity:.16" loading="lazy">
   <div class="env">
-    <p class="rot">07 · O passe de batalha</p>
+    <p class="rot">O passe de batalha</p>
     <h2 class="tit m" id="passe-nome"></h2>
     <!-- simplificado (pedido do dono): uma faixa só, uma ideia por bloco; o detalhe abre em gaveta (#m-passe) -->
     <div class="ps-faixa" id="ps-faixa">
@@ -7082,7 +7087,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 <section class="sec rk-flx rk-sec" id="patente" aria-label="Patente e ranking: a disputa mundial (simulação)">
   <!-- simplificado (pedido do dono): um bloco só, escada de patentes + top 5; o placar inteiro abre em gaveta (#m-rk) -->
   <div class="env">
-    <p class="rot">08 · Patente e ranking</p>
+    <p class="rot">Patente e ranking</p>
     <h2 class="tit m">A disputa <em>mundial</em></h2>
     <div class="rk-bloco">
       <div class="rk-escada">
@@ -7191,7 +7196,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
          a barra das Ressonâncias encostada embaixo dela; câmera e som no canto da própria constelação. As runas soltas (#auras) saíram:
          repetiam os atalhos da barra. -->
     <header class="sent-cab">
-      <p class="rot">02 · Sentidos aguçados · tecla X</p>
+      <p class="rot">Sentidos aguçados · tecla X</p>
       <h2 class="tit m">Ressonância de <em>sangue</em></h2>
       <div class="abas" role="tablist" aria-label="Sentidos aguçados">
         <button type="button" role="tab" id="aba-res" aria-selected="true" aria-controls="p-res">Ressonância</button>
@@ -7277,7 +7282,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
       <div class="fundo"><img src="img/cine_morcegos.jpg" alt="" loading="lazy"></div>
       <canvas id="gl-revoada" aria-hidden="true"></canvas>
       <div class="env rev-txt">
-        <p class="rot rv" style="--i:0">02 · A ideia do vampiro</p>
+        <p class="rot rv" style="--i:0">A ideia do vampiro</p>
         <h2 class="tit rv" id="rev-tit" style="--i:1">Você é um <em>deles</em></h2>
         <p class="rev-sub rv" id="rev-sub" style="--i:2"></p>
       </div>
@@ -7399,7 +7404,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
   <div class="env">
     <div class="lj-cab">
       <div>
-        <p class="rot">09 · A loja</p>
+        <p class="rot">A loja</p>
         <h2 class="tit m">No jogo. E na sua <em>porta</em>.</h2>
       </div>
       <p class="txt" data-t="loja.texto"></p>
@@ -7443,7 +7448,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 <section class="sec clas" id="clas">
   <img class="picho" src="img/tag_tregua_nosifer.png" alt="" style="right:2%;top:3%;rotate:4deg;opacity:.13" loading="lazy">
   <div class="env">
-    <p class="rot">03 · Os clãs</p>
+    <p class="rot">Os clãs</p>
     <h2 class="tit">Oito sob a <em>nave</em></h2>
     <p class="mono clas-sub" id="clas-sub">Toque num rosto.</p>
   </div>
@@ -7562,7 +7567,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
   <div class="cripta-foto" id="cripta-foto" aria-hidden="true" hidden></div>
   <canvas class="cripta-cv" id="cripta-cv" aria-hidden="true"></canvas>
   <div class="env">
-    <p class="rot">10 · O avanço do projeto</p>
+    <p class="rot">O avanço do projeto</p>
     <h2 class="tit">O que já <em>roda</em></h2>
     <div class="cripta-palco" id="cripta-palco">
       <div class="cp-cena" id="cp-cena"><ul class="cripta-telas" id="cripta-telas" aria-label="Partes do projeto nas telas da cripta"></ul></div>
@@ -7604,7 +7609,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
       <div class="fundo"><img src="img/cine_igreja_rubra.jpg" alt="" loading="lazy"></div>
       <div class="env carta-grade">
         <div>
-          <p class="rot">12 · Lista de espera</p>
+          <p class="rot">Lista de espera</p>
           <h2 class="tit m">Ninguém caça <em>sozinho</em></h2>
           <p class="txt" style="margin-top:16px" data-t="lista_de_espera.texto_apoio">Seja avisado quando a caçada abrir.</p>
           <p class="mono" id="carta-acao">Clique para romper o lacre</p>
@@ -7641,7 +7646,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 <footer class="fim">
   <div class="env">
     <a class="botao fio topo-volta" href="#abertura" id="topo-volta">&#8593; Voltar ao topo</a>
-    <img src="img/logo.png" alt="BESTIAL" width="757" height="315" loading="lazy">
+    <img src="img/logo.webp" alt="BESTIAL" width="757" height="315" loading="lazy">
     <div>
       <p>BESTIAL é um jogo do universo <a href="https://erdop.com.br" target="_blank" rel="noopener">ERDOP</a>, em desenvolvimento. Imagens, vídeo e números desta página são do jogo em produção e mudam até o lançamento.</p>
       <p id="creditos"></p>
@@ -7751,7 +7756,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 <div class="modal" id="m-passe" role="dialog" aria-modal="true" aria-labelledby="mp-tit" hidden>
   <div class="m-caixa m-gaveta">
     <button class="m-x" type="button" aria-label="Fechar">&#215;</button>
-    <p class="rot">07 · O passe inteiro</p>
+    <p class="rot">O passe inteiro</p>
     <h3 class="mg-tit" id="mp-tit">As duas trilhas, degrau por degrau</h3>
     <div class="vip" id="vip" data-modo="vip">
       <div class="vip-soma" id="vip-soma" hidden></div>
@@ -7775,7 +7780,7 @@ if(document.readyState==='complete')fim();else addEventListener('load',fim);setT
 <div class="modal" id="m-rk" role="dialog" aria-modal="true" aria-labelledby="mr-tit" hidden>
   <div class="m-caixa m-gaveta m-rk">
     <button class="m-x" type="button" aria-label="Fechar">&#215;</button>
-    <p class="rot">08 · Patente e ranking</p>
+    <p class="rot">Patente e ranking</p>
     <h3 class="mg-tit" id="mr-tit">O placar inteiro</h3>
     <p class="rk-selo"><span class="selo-prop">simulação</span><span>o ranking abre com o jogo</span></p>
     <ol class="rk-passos" id="rk-passos" hidden></ol>
@@ -9878,7 +9883,7 @@ function abrirCine(D){
   var quadros=(C.closes||[]).concat((C.quadros||[]).filter(function(q){return (C.closes||[]).indexOf(q)<0})),li=quadros.map(function(q){return '<li><img src="'+esc(q)+'" alt="" loading="lazy" width="400" height="167"></li>'}).join('');
   ul.innerHTML=li+li;ul.style.setProperty('--dur',(quadros.length*2.6)+'s');
   $('#cine-abrir').addEventListener('click',function(){Modal.abrir('#m-cine',this,{
-    aoAbrir:function(){if(!filme.getAttribute('src'))filme.src=C.arquivo||'media/cinematica.mp4';var p=filme.play();if(p&&p.catch)p.catch(function(){})},
+    aoAbrir:function(){if(!filme.getAttribute('src'))filme.src=window.__cineArq(C.arquivo);var p=filme.play();if(p&&p.catch)p.catch(function(){})},
     aoFechar:function(){filme.pause()}})});
 }
 
@@ -12048,14 +12053,14 @@ var DZ=(function(){
         '<a class="nf-lugar" href="#lista">Garanta seu lugar</a>'+
         '<button type="button" class="nf-info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.2v.6"/></svg>Conhecer Praga</button></div>';
       $('.ci-meio',s).appendChild(hero);
-      function fonte(){if(!v.getAttribute('src')){var m=$('#filme');v.src=(m&&m.getAttribute('src'))||'media/cinematica.mp4'}}
+      function fonte(){if(!v.getAttribute('src')){v.src='media/cinematica_previa.mp4'}}
       function estado(){var toca=assistindo&&!v.paused&&!v.ended;s.classList.toggle('ci-tocando',toca);raiz.classList.toggle('ci-play',toca);v.controls=toca}
       /* a previa: muda e em laco, esmaecida atras do texto, so' enquanto o slide da cinematica esta' na tela */
       function previa(){if(assistindo||CALMO||(navigator.connection&&navigator.connection.saveData))return;fonte();v.muted=true;v.loop=true;
         var p=v.play();if(p&&p.then)p.then(function(){console.info('[cinematica] previa muda tocando esmaecida (opacidade '+getComputedStyle(v).opacity+')')},function(er){console.warn('[cinematica] previa NAO tocou: '+(er&&er.name))})}
       /* 19/12: a cinematica abre num modal com X, Esc e clique fora; a previa muda do fundo para enquanto isso */
       function assistir(){var m=$('#m-cine'),f=$('#filme');v.pause();DZ.segurar(600000);
-        Modal.abrir(m,$('.nf-assistir',hero),{aoAbrir:function(){if(!f.getAttribute('src'))f.src='media/cinematica.mp4';f.currentTime=0;var p=f.play();if(p&&p.catch)p.catch(function(er){console.warn('[cinematica] o play NAO comecou: '+er.name)});console.info('[cinematica] aberta no modal')},
+        Modal.abrir(m,$('.nf-assistir',hero),{aoAbrir:function(){if(!f.getAttribute('src'))f.src=window.__cineArq();f.currentTime=0;var p=f.play();if(p&&p.catch)p.catch(function(er){console.warn('[cinematica] o play NAO comecou: '+er.name)});console.info('[cinematica] aberta no modal')},
           aoFechar:function(){f.pause();previa();DZ.segurar(9000);console.info('[cinematica] modal fechado em '+f.currentTime.toFixed(1)+' s')}})}
       DZX.cinePrevia=previa;
       $('.nf-assistir',hero).addEventListener('click',assistir);
@@ -13317,7 +13322,7 @@ RC.mais.push(['ficha',function(D,S){
     var m=mor.filter(function(x){return x.nome===o.nome})[0]||{},c=(CL.lista||[]).filter(function(x){return x.id===m.cla})[0]||{},E=RC.el;
     var par=o.par?[].slice.call(o.par.querySelectorAll('img')).map(function(i){return i.getAttribute('src')}):[],semPar=!par.length;if(semPar)par=[m.corpo||m.rosto];
     P.classList.add('fp');
-    var cab=E('p','fp-cab','<img src="img/logo.png" alt=""><b>Ficha de personagem</b><span class="mono">'+esc(c.nome||'')+' · '+esc(m.posto||'')+'</span>');
+    var cab=E('p','fp-cab','<img src="img/logo.webp" alt=""><b>Ficha de personagem</b><span class="mono">'+esc(c.nome||'')+' · '+esc(m.posto||'')+'</span>');
     /* esquerda: a figura na plataforma */
     var esq=E('section','fp-esq rc-aco','<div class="fp-palco"><i class="fp-luz"></i><i class="fp-anel"></i><img class="fp-fig'+(semPar?' ilus':'')+'" src="'+esc(par[0])+'" alt="'+esc(o.nome)+', forma humana"></div>'+
       '<div class="fp-abas" role="group" aria-label="Forma do personagem"><button type="button" data-fp="0" aria-pressed="true">Forma humana</button>'+(par[1]?'<button type="button" data-fp="1" aria-pressed="false">Forma bestial</button>':'')+'<button type="button" data-fp="traje">Customizar traje</button></div>'+
@@ -13378,7 +13383,7 @@ RC.mais.push(['rodape',function(D,S){
   var P=$$('p',env),g=RC.el('div','fr-grade');function painel(t,nos){var a=RC.el('section','rc-aco fr-p','<h3>'+t+'</h3>');nos.forEach(function(n){if(typeof n==='string')a.insertAdjacentHTML('beforeend',n);else if(n)a.appendChild(n)});g.appendChild(a)}
   painel('Sobre o jogo · BESTIAL',[$('img',env),P[0]]);painel('Créditos e dados 3D',[P[1],P[2]]);
   painel('Legal e privacidade',['<ul><li>Este site não cobra nada e não pede senha, CPF nem cartão.</li><li>Conta e pedidos da loja ficam guardados só neste aparelho; você apaga tudo em Minha conta.</li><li>Termos de uso e política de privacidade: <b>em preparação</b>.</li><li>Classificação indicativa: <b>a definir</b>.</li></ul>']);
-  painel('Universo e parceiros',['<div class="fr-selos"><a href="https://erdop.com.br" target="_blank" rel="noopener"><img src="img/erdop.png" alt="ERDOP"></a><span><img src="img/logo.png" alt="BESTIAL"></span></div><p>A trilha do jogo é da ERDOP. Marcas e nomes de moda da página são da ficção de BESTIAL.</p>']);
+  painel('Universo e parceiros',['<div class="fr-selos"><a href="https://erdop.com.br" target="_blank" rel="noopener"><img src="img/erdop.png" alt="ERDOP"></a><span><img src="img/logo.webp" alt="BESTIAL"></span></div><p>A trilha do jogo é da ERDOP. Marcas e nomes de moda da página são da ficção de BESTIAL.</p>']);
   env.replaceWith(g);naTela(c,function(v){c.classList.toggle('viva',v)});
   console.info('[recria] rodape: '+g.children.length+' paineis, creditos com '+($('#creditos')||{textContent:''}).textContent.length+' letras')}]);
 
