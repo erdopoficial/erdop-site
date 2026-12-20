@@ -1,0 +1,21 @@
+{
+ "_leia": "PONTO DE INTEGRACAO. O despacho regrava este arquivo de hora em hora. Sem dado pessoal: nada de nome, CPF, telefone ou endereco; destino e' so' cidade/UF. Enquanto o dono nao ligar o despacho, a lista fica vazia e a loja diz que nao ha' registro.",
+ "_formato": {
+  "pedido": "BST-0000",
+  "codigo": "AA000000000BR",
+  "estado": "registrado | pago | separacao | transito | entregue",
+  "destino": "Cidade/UF",
+  "eventos": [
+   {
+    "em": "AAAA-MM-DDTHH:MM:SS-03:00",
+    "texto": "o que os Correios informaram",
+    "local": "Cidade/UF"
+   }
+  ]
+ },
+ "area": "Brasil",
+ "transportadora": "Correios",
+ "janela_min": 60,
+ "atualizado_em": null,
+ "envios": []
+}
