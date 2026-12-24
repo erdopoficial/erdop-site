@@ -1,27 +1,5 @@
 {
  "nota": "Narrativa, idades aparentes e portes PROVISÓRIOS (24/12). Nunca publicar aqui quem é o traidor. desenho e modelo3d: caminho da imagem quando existir.",
- "atos": [
-  {
-   "t": "O sangue desperta",
-   "x": "Você morreu na Ponte Carlos ao amanhecer e não ficou morto. Acordou com uma fome que tem voz própria, a Besta. O príncipe Ranthir quer saber o que você é antes que a Inquisição descubra. Malick, o barão das ruas, só quer você vivo.",
-   "img": "img/cine_pinaculo.jpg"
-  },
-  {
-   "t": "O pacto rachado",
-   "x": "Alguém está vendendo nomes de vampiros à Inquisição. A corte culpa os rebeldes, Madame Alix acusa Elias, e Elias acusa o barro. Pela primeira vez em um século, Ranthir e Malick dividem a mesma mesa.",
-   "img": "img/cenas/trono.webp"
-  },
-  {
-   "t": "A caçada",
-   "x": "A Inquisição declara lei marcial em Praga: drones sobre a Praça Venceslau, uma base no estádio de Strahov e um operador que tem o seu rosto numa lista. As duas cortes lutam lado a lado.",
-   "img": "img/cenas/inquisicao_combate.webp"
-  },
-  {
-   "t": "A Cria da Aurora",
-   "x": "O caminho termina no alto da catedral de São Vito. A cidade inteira olha para cima sem saber se você é a arma ou o fim da guerra. Falta uma resposta: de quem é a sua Besta?",
-   "img": "img/cenas/catedral_holo.webp"
-  }
- ],
  "personagens": [
   {
    "id": "senescal",
@@ -462,6 +440,263 @@
    "vistas": "img/historia/ojuiz_vistas.webp",
    "desenho": null,
    "modelo3d": null
+  }
+ ],
+ "livro": [
+  {
+   "ato": "O sangue desperta",
+   "caps": [
+    {
+     "t": "A primeira noite",
+     "local": "Ponte Carlos",
+     "img": "img/cenas/passe.webp",
+     "quem": null,
+     "pos": "50% 50%",
+     "texto": [
+      "O sol nascia atrás das torres quando você morreu na Ponte Carlos. Havia pombos no parapeito, um barco parado no rio e ninguém para ver. A luz subiu pelas pedras, chegou às suas mãos, passou por cima delas. E não levou você.",
+      "Você acordou entre as estátuas com o coração parado. O frio não incomodava mais. O que incomodava era a fome, porque ela falava.",
+      "É a Besta. Ela sussurra o nome das veias, conta os passos de quem cruza a ponte e promete silêncio depois do primeiro gole. Você ainda não sabe se ela é sua ou se é você que pertence a ela.",
+      "Naquela noite, pela primeira vez, alguém caçou você. E você descobriu que sabia correr."
+     ]
+    },
+    {
+     "t": "A corte de Ranthir",
+     "local": "Salão Vladislav",
+     "img": "img/cenas/trono.webp",
+     "quem": "ranthir",
+     "pos": "50% 50%",
+     "texto": [
+      "Foram buscar você antes da meia-noite. Dois homens calados, uma escada larga o bastante para cavalos, um salão onde reis foram coroados.",
+      "Lorde Ranthir serve um vinho que ninguém bebe. É o príncipe da corte de Praga, e os inimigos chamam o trono dele de museu. Ninguém diz isso perto das mãos dele.",
+      "Ele se inclina, sente o seu cheiro e sorri sem mostrar os dentes.",
+      "“Nasceu ao amanhecer e ainda anda. Que sangue canta em você, cria? Mostre-me, antes que eu abra as suas veias para ouvir.”"
+     ]
+    },
+    {
+     "t": "A lição de Malick",
+     "local": "Úvoz",
+     "img": "img/praga/uvoz.jpg",
+     "quem": "malick",
+     "pos": "50% 50%",
+     "texto": [
+      "Malick esperava do lado de fora do Castelo, encostado num muro, com uma jaqueta de couro, um rifle velho e nenhuma paciência para príncipes.",
+      "“Ranthir quer você de joelhos”, ele disse. “Eu quero você vivo.”",
+      "Levou você pela rua Úvoz até um pátio vazio e apontou para o alto. A Inquisição atira de cima das torres. A Besta não sabe mirar, só sabe correr para o sangue. Quem deixa ela escolher morre no meio da rua, com os dentes de fora e as mãos vazias.",
+      "Você passou a noite aprendendo a responder de longe. No fim, ele recolheu as cápsulas do chão, uma a uma. “Agora você já é problema dos outros.”"
+     ],
+     "credito": "Foto: Daniel Baránek, CC BY-SA 3.0, via Wikimedia Commons",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Praha,_Hrad%C4%8Dany,_%C3%9Avoz_01.jpg"
+    },
+    {
+     "t": "A praça do Castelo",
+     "local": "Praça Hradčany",
+     "img": "img/cenas/sonar_praca.webp",
+     "quem": "ranthir",
+     "pos": "50% 50%",
+     "texto": [
+      "Há uma praça em Praga onde a corte proíbe caçar. Os vivos passam sob os lampiões, param para tirar fotos, discutem onde jantar. Não veem os mortos, e os mortos fazem questão disso.",
+      "Ranthir mandou você atravessá-la de ponta a ponta. Só isso. Sem correr, sem se esconder, sem deixar a Besta erguer a cabeça.",
+      "“Se ela sair ali, o pacto cai”, avisou. “E se o pacto cair, eu mesmo entrego você ao sol.”",
+      "São duzentos passos. Um menino deixou cair um sorvete e olhou direto para você. A Besta contou o pulso dele até o fim da praça."
+     ]
+    }
+   ]
+  },
+  {
+   "ato": "O pacto rachado",
+   "caps": [
+    {
+     "t": "Sombras na biblioteca",
+     "local": "Biblioteca de Strahov",
+     "img": "img/cenas/sala_ops.webp",
+     "quem": "alix",
+     "pos": "50% 50%",
+     "texto": [
+      "Alguém está vendendo nomes à Inquisição. Três da corte sumiram em uma semana, e no lugar de cada um só ficou uma janela aberta para o nascente.",
+      "Na Biblioteca de Strahov, entre globos e livros de teologia, Madame Alix encurralou Elias. Cada sombra da sala obedece a ela. Foram as sombras que arrancaram do casaco dele as páginas que ele escondia: nomes de vampiros, riscados um a um.",
+      "Elias jurou que procurava o traidor, como todos. Alix nem olhou para você.",
+      "“Alguém vende a nossa gente. Prove que caça melhor do que desconfia.”"
+     ]
+    },
+    {
+     "t": "O pergaminho de Elias",
+     "local": "Rua Nerudova",
+     "img": "img/praga/nerudova.jpg",
+     "quem": "elias",
+     "pos": "50% 50%",
+     "texto": [
+      "Elias foi um dos alquimistas da corte até fugir com um segredo do bairro de Josefov: o nome que dá vida ao barro. Escreveu-o na testa do Golem, como um rabino fizera séculos antes. Agora só ele sabe apagá-lo.",
+      "Os Insurgentes o escondem. O Conclave o quer de volta. Ele tem tinta nos dedos e não dorme.",
+      "Pediu que você descesse a Nerudova e escutasse as pedras. O barro anda por ali à noite, e isso ele já esperava.",
+      "“O que eu não esperava”, disse baixo, “é que alguém o chamasse por outro nome.”"
+     ],
+     "credito": "Foto: Øyvind Holmstad, CC BY-SA 3.0, via Wikimedia Commons",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Prague_Praha_2014_Holmstad_Huset_med_de_to_soler_i_Nerudova_-_gata_House_by_two_suns_nr_47.JPG"
+    },
+    {
+     "t": "O barro acorda",
+     "local": "Praça de Loreta",
+     "img": "img/praga/loreta.jpg",
+     "quem": "elias",
+     "pos": "50% 50%",
+     "texto": [
+      "O Golem saiu para a praça de Loreta, e os sinos da igreja tocaram sozinhos.",
+      "A Inquisição respondeu com blindados. A Besta respondeu com vontade. No meio do fogo você sentia o sangue dos caídos correndo entre as pedras, quente, chamando.",
+      "Quem cai naquela guerra se levanta se ninguém terminar o serviço. Você aprendeu a fazer isso rápido, antes que a fome decidisse quem era o inimigo.",
+      "Quando acabou, o Golem estava ajoelhado no centro da praça, virado para a catedral, como se esperasse uma ordem que não veio."
+     ],
+     "credito": "Foto: Martin Mašek, CC BY-SA 4.0, via Wikimedia Commons",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Loreta,_Praha,_Loret%C3%A1nsk%C3%A9_n%C3%A1m%C4%9Bst%C3%AD.JPG"
+    },
+    {
+     "t": "Conselho no pavilhão",
+     "local": "Pavilhão da Rainha Ana",
+     "img": "img/praga/jardim_real.jpg",
+     "quem": "malick",
+     "pos": "50% 50%",
+     "texto": [
+      "No pavilhão do Jardim Real, Ranthir e Malick dividiram a mesma mesa pela primeira vez em um século. Um chegou com quarenta homens. O outro chegou sozinho, só para mostrar que podia.",
+      "Alix vigiava as sombras. Elias vigiava Alix. E um velho encapuzado, que ninguém lembrava de ter convidado, não vigiava ninguém.",
+      "As duas cortes só concordaram em uma coisa: o traidor só se mostra a quem sobrevive até o fim.",
+      "Naquela madrugada, Ottilie Morava pôs um papel sobre a mesa e pediu que todos assinassem com o nome que tinham naquela noite. Foi assim que começou a trégua."
+     ],
+     "credito": "Foto: Karen Blaha, CC BY-SA 2.0, via Wikimedia Commons",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Pra%C5%BEsk%C3%BD_hrad,_Letohr%C3%A1dek_kr%C3%A1lovny_Anny_02.jpg"
+    }
+   ]
+  },
+  {
+   "ato": "A casa da trégua",
+   "intervalo": true,
+   "caps": [
+    {
+     "t": "A oitava fechadura",
+     "local": "Catedral de São Vito",
+     "img": "img/cenas/brinde.webp",
+     "quem": "senescal",
+     "pos": "50% 50%",
+     "texto": [
+      "A Capela da Coroa tem uma porta com sete fechaduras desde antes de qualquer vampiro de Praga. A trégua pôs a oitava, e a chave é Ottilie.",
+      "Desde então as duas cortes dividem a catedral. Irena recebe quem chega sob a rosácea. Jarka guarda a porta vermelha do octógono, o único lugar onde se pode brigar. Sabina ouve confissões e guarda o troco. Mirko nunca está no mesmo degrau duas vezes. Embaixo de tudo, o Krysa conhece o caminho para fora.",
+      "As regras são poucas. Ninguém caça, ninguém bebe e ninguém saca arma sob os vitrais. Quem trouxer a Inquisição até o pátio perde o nome e é entregue ao sol.",
+      "E lá no alto, Radek Vlk cuida do sino. Se ele tocar fora da hora, corra."
+     ]
+    }
+   ]
+  },
+  {
+   "ato": "A caçada",
+   "caps": [
+    {
+     "t": "O olho da Inquisição",
+     "local": "Rua Mostecká",
+     "img": "img/cripta/cripta_cibernetica.webp",
+     "quem": null,
+     "pos": "50% 50%",
+     "texto": [
+      "Num porão da rua Mostecká, a vinte passos da Ponte Carlos, um homem vigia a cidade por vinte telas. Toma café frio e nunca viu um vampiro de perto. Não precisa. Tem a lista.",
+      "Nela estão os rostos de Malick, de Alix, de Ranthir. E o seu.",
+      "“Alvo sete”, ele diz ao rádio. “Não queima no sol. Tragam vivo.”",
+      "Lá fora, a lei marcial esvaziou as ruas. Há drones sobre a Praça Venceslau e soldados em cada ponte. Cada ferida que você abre esta noite é um ponto a menos no mapa dele."
+     ]
+    },
+    {
+     "t": "O fogo de Ignis",
+     "local": "Rua Dourada",
+     "img": "img/cenas/alquimia.webp",
+     "quem": "ignis",
+     "pos": "50% 50%",
+     "texto": [
+      "Na Rua Dourada, os alquimistas do imperador fingiam fazer ouro. Embaixo dela, Ignis faz coisa mais difícil.",
+      "Em público, ele serve à corte. Em segredo, deixou para você um frasco escondido numa das casinhas da rua: sangue destilado, que acalma a Besta por uma noite. Uma só.",
+      "Havia um bilhete preso ao vidro. “Beba antes que a Inquisição chegue. E não conte a Elias que eu ajudei.”",
+      "Você bebeu. Pela primeira vez desde a ponte, ficou em silêncio por dentro. Foi a coisa mais assustadora daquela semana."
+     ]
+    },
+    {
+     "t": "O Fosso dos Cervos",
+     "local": "Jelení příkop",
+     "img": "img/praga/fosso.jpg",
+     "quem": "ranthir",
+     "pos": "50% 50%",
+     "texto": [
+      "Ranthir não usa armas. No Fosso dos Cervos, sob as árvores, o príncipe esmagou elmos da Inquisição com as mãos nuas e esperou que a corte fizesse o mesmo.",
+      "Foi ali que você viu a Besta dele. Calma, atrelada, como um cavalo de guerra. Ela olhou para a sua.",
+      "A sua puxou as rédeas e rugiu.",
+      "“Desça ao fosso”, ele disse, limpando os dedos num lenço. “Aprenda a mandar nela antes que ela mande em você.”"
+     ],
+     "credito": "Foto: Harke, CC BY-SA 4.0, via Wikimedia Commons",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Deer_Moat_Tunnel,_Prague_Castle.JPG"
+    },
+    {
+     "t": "A base de Strahov",
+     "local": "Estádio de Strahov",
+     "img": "img/cenas/inquisicao_combate.webp",
+     "quem": "malick",
+     "pos": "50% 50%",
+     "texto": [
+      "A Inquisição ergueu a sua base no estádio: holofotes, jaulas e o cheiro de cinza de quem já foi posto ao sol.",
+      "Malick reuniu os Insurgentes nas arquibancadas escuras. Esperava lutar sozinho. Então as portas do lado leste se abriram e a corte entrou, de terno e sem dizer uma palavra. Ranthir não tinha avisado ninguém.",
+      "“Hoje a gente não se esconde”, disse Malick. “Hoje a gente morde.”",
+      "Ao amanhecer, Jarka tinha lutado ao lado da corte. Não gostou. Faria de novo."
+     ]
+    }
+   ]
+  },
+  {
+   "ato": "A Cria da Aurora",
+   "caps": [
+    {
+     "t": "A gárgula",
+     "local": "Telhados de Malá Strana",
+     "img": "img/cenas/cacador.webp",
+     "quem": null,
+     "pos": "50% 50%",
+     "texto": [
+      "Dos telhados de Malá Strana, Praga é um mapa de luzes e de caçadores. A Besta gosta daqui: vê tudo, e nada a vê.",
+      "Em algum momento da última semana você parou de pensar nela como outra coisa. Ela respira com você, calcula saltos, mede quedas. Quando você hesita, ela espera.",
+      "Quem anda pelos telhados não deixa rastro na calçada. O que vem a seguir não pode deixar rastro nenhum."
+     ]
+    },
+    {
+     "t": "O trono de ossos",
+     "local": "Basílica de São Jorge",
+     "img": "img/cripta/cripta_cibernetica.webp",
+     "quem": null,
+     "pos": "50% 50%",
+     "fechado": true,
+     "texto": [
+      "Sob a basílica, alguém esperava por você. Ele sabia o seu nome, sabia a hora em que você morreu e sabia quem vendeu a lista.",
+      "O que ele contou, só o jogo conta."
+     ]
+    },
+    {
+     "t": "O pináculo",
+     "local": "Catedral de São Vito",
+     "img": "img/cenas/catedral_holo.webp",
+     "quem": "vlk",
+     "pos": "50% 50%",
+     "texto": [
+      "O sino tocou fora da hora.",
+      "Uma luz azul subiu em espiral pela torre de São Vito e acendeu as pedras por dentro. No pátio, Ranthir, Ignis, Alix, Malick e Elias olhavam para cima, lado a lado, sem saber se você era a arma ou o fim da guerra.",
+      "A Besta riu baixinho. Ela conhecia o caminho.",
+      "São duzentos e dezesseis degraus. No último patamar, Radek Vlk segurou a porta para você e, pela primeira vez, não disse nada sobre correr."
+     ]
+    },
+    {
+     "t": "A Cria da Aurora",
+     "local": "Grande Torre Sul",
+     "img": "img/cine_pinaculo.jpg",
+     "quem": null,
+     "pos": "50% 50%",
+     "texto": [
+      "Na ponta da torre, sob a lua, o seu corpo começou a virar morcegos e cinza.",
+      "Alguém chamava, lá de baixo, pelo sangue que corre em você. E alguém respondeu. Podia ser a Besta com a sua voz. Podia ser você com a dela.",
+      "A cidade inteira viu. O pacto termina aqui, ou recomeça com o seu nome.",
+      "Falta uma hora para o sol."
+     ]
+    }
+   ]
   }
  ]
 }
