@@ -6642,3 +6642,6 @@ html:not(.dz-on) .lgc .rot{text-align:center}
 /* corpo inteiro aparece inteiro, da cabeca aos pes; as laterais somem no escuro */
 .pe-f img[src*="_corpo"]{object-fit:contain!important;background:#050506;-webkit-mask:linear-gradient(90deg,transparent 12.4%,#000 24%,#000 76%,transparent 87.6%);mask:linear-gradient(90deg,transparent 12.4%,#000 24%,#000 76%,transparent 87.6%)}
 
+
+/* roupas do atelie 24/12 */
+.lj-jogo .lj-tira button{background:#ece8e2}.lj-jogo .lj-tira button:is(:hover,:focus-visible,.on){background:#fff}.lf-im.du{grid-template-columns:1fr 1fr;gap:8px;padding:14px;background:radial-gradient(70% 62% at 50% 44%,#fff,#e9e5df)}.lf-im.du img{min-width:0;min-height:0}

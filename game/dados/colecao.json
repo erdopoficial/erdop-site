@@ -1,0 +1,229 @@
+{
+ "_leia": "Preco so' sugerido (dono, 24/12), para comparar uma peca com a outra; nada e' cobrado aqui. Fotos das pecas modeladas, cor provisoria antes do Substance.",
+ "categorias": [
+  {
+   "nome": "Sobretudos",
+   "pecas": [
+    {
+     "id": "lapela_negra",
+     "nome": "Lapela Negra",
+     "texto": "Lã, lapela e gola de couro, seis botões.",
+     "preco": 676.62,
+     "frente": "img/colecao/lapela_negra_f.webp",
+     "costas": "img/colecao/lapela_negra_c.webp"
+    },
+    {
+     "id": "sobretudo",
+     "nome": "Gola de Pele",
+     "texto": "Couro longo, pelo na gola e nos punhos.",
+     "preco": 1416.93,
+     "frente": "img/colecao/sobretudo_f.webp",
+     "costas": "img/colecao/sobretudo_c.webp"
+    },
+    {
+     "id": "vigilia",
+     "nome": "Vigília",
+     "texto": "Lã cinza e echarpe ameixa.",
+     "preco": 647.14,
+     "frente": "img/colecao/vigilia_f.webp",
+     "costas": "img/colecao/vigilia_c.webp"
+    }
+   ]
+  },
+  {
+   "nome": "Blusas e camisas",
+   "pecas": [
+    {
+     "id": "camisa_gravata",
+     "nome": "Gravata Desfeita",
+     "texto": "Camisa creme, gravata e cinta de couro.",
+     "preco": 227.8,
+     "frente": "img/colecao/camisa_gravata_f.webp",
+     "costas": "img/colecao/camisa_gravata_c.webp"
+    },
+    {
+     "id": "batina",
+     "nome": "Batina",
+     "texto": "Camisa longa com tira central de couro.",
+     "preco": 509.73,
+     "frente": "img/colecao/batina_f.webp",
+     "costas": "img/colecao/batina_c.webp"
+    },
+    {
+     "id": "capuz_nevoa",
+     "nome": "Capuz de Névoa",
+     "texto": "Veludo, ombro vazado, forro vinho.",
+     "preco": 339.63,
+     "frente": "img/colecao/capuz_nevoa_f.webp",
+     "costas": "img/colecao/capuz_nevoa_c.webp"
+    },
+    {
+     "id": "tunica_viuvo",
+     "nome": "Túnica de Viúvo",
+     "texto": "Veludo sem manga, laço no pescoço.",
+     "preco": 118.91,
+     "frente": "img/colecao/tunica_viuvo_f.webp",
+     "costas": "img/colecao/tunica_viuvo_c.webp"
+    },
+    {
+     "id": "camisa",
+     "nome": "Camisa de Arreio",
+     "texto": "Camisa preta com arnês de couro.",
+     "preco": 238.2,
+     "frente": "img/colecao/camisa_f.webp",
+     "costas": "img/colecao/camisa_c.webp"
+    },
+    {
+     "id": "espinho",
+     "nome": "Camisa Espinho",
+     "texto": "Camisa preta com bordado de morcegos.",
+     "preco": 249.31,
+     "frente": "img/colecao/espinho_f.webp",
+     "costas": "img/colecao/espinho_c.webp"
+    },
+    {
+     "id": "corselete",
+     "nome": "Corselete de Poeta",
+     "texto": "Camisa marfim sob couro com barbatana.",
+     "preco": 427.63,
+     "frente": "img/colecao/corselete_f.webp",
+     "costas": "img/colecao/corselete_c.webp"
+    }
+   ]
+  },
+  {
+   "nome": "Coletes e jaqueta",
+   "pecas": [
+    {
+     "id": "colete_relogio",
+     "nome": "Colete de Relógio",
+     "texto": "Veludo, corrente de bolso em latão.",
+     "preco": 532.41,
+     "frente": "img/colecao/colete_relogio_f.webp",
+     "costas": "img/colecao/colete_relogio_c.webp"
+    },
+    {
+     "id": "colete_ambar",
+     "nome": "Colete Âmbar",
+     "texto": "Couro caramelo com lenço.",
+     "preco": 399.0,
+     "frente": "img/colecao/colete_ambar_f.webp",
+     "costas": "img/colecao/colete_ambar_c.webp"
+    },
+    {
+     "id": "jaqueta",
+     "nome": "Jaqueta Curta",
+     "texto": "Couro, corte na cintura.",
+     "preco": 799.0,
+     "frente": "img/colecao/jaqueta_f.webp",
+     "costas": "img/colecao/jaqueta_c.webp"
+    }
+   ]
+  },
+  {
+   "nome": "Calças e saia",
+   "pecas": [
+    {
+     "id": "boca_de_sino",
+     "nome": "Boca de Sino",
+     "texto": "Couro justo na coxa, largo na barra.",
+     "preco": 447.36,
+     "frente": "img/colecao/boca_de_sino_f.webp",
+     "costas": "img/colecao/boca_de_sino_c.webp"
+    },
+    {
+     "id": "calca_correia",
+     "nome": "Calça de Correia",
+     "texto": "Couro com tiras e fivelas.",
+     "preco": 645.81,
+     "frente": "img/colecao/calca_correia_f.webp",
+     "costas": "img/colecao/calca_correia_c.webp"
+    },
+    {
+     "id": "calca",
+     "nome": "Cós Alto",
+     "texto": "Cintura alta, perna larga.",
+     "preco": 730.86,
+     "frente": "img/colecao/calca_f.webp",
+     "costas": "img/colecao/calca_c.webp"
+    },
+    {
+     "id": "saia",
+     "nome": "Saia de Ronda",
+     "texto": "Pregas pesadas e bolsos.",
+     "preco": 196.31,
+     "frente": "img/colecao/saia_f.webp",
+     "costas": "img/colecao/saia_c.webp"
+    }
+   ]
+  },
+  {
+   "nome": "Calçados",
+   "pecas": [
+    {
+     "id": "salto_osso",
+     "nome": "Salto de Osso",
+     "texto": "Bota de couro, salto em forma de osso.",
+     "preco": 532.41,
+     "frente": "img/colecao/salto_osso_f.webp",
+     "costas": "img/colecao/salto_osso_c.webp"
+    }
+   ]
+  },
+  {
+   "nome": "Luvas",
+   "pecas": [
+    {
+     "id": "luvas_meia_noite",
+     "nome": "Luvas de Meia-Noite",
+     "texto": "Couro até o antebraço, fivela no punho.",
+     "preco": 399.0,
+     "frente": "img/colecao/luvas_meia_noite_f.webp",
+     "costas": "img/colecao/luvas_meia_noite_c.webp"
+    }
+   ]
+  },
+  {
+   "nome": "Máscaras",
+   "pecas": [
+    {
+     "id": "venda",
+     "nome": "Venda",
+     "texto": "Renda e couro sobre os olhos.",
+     "preco": 117.5,
+     "frente": "img/colecao/venda_f.webp",
+     "costas": "img/colecao/venda_c.webp"
+    }
+   ]
+  },
+  {
+   "nome": "Acessórios",
+   "pecas": [
+    {
+     "id": "navalha",
+     "nome": "Correntes de Navalha",
+     "texto": "Prata, três voltas.",
+     "preco": 52.89,
+     "frente": "img/colecao/navalha_f.webp",
+     "costas": "img/colecao/navalha_c.webp"
+    },
+    {
+     "id": "lente_rubra",
+     "nome": "Lente Rubra",
+     "texto": "Óculos de lente vermelha.",
+     "preco": null,
+     "frente": "img/colecao/lente_rubra_f.webp",
+     "costas": "img/colecao/lente_rubra_c.webp"
+    },
+    {
+     "id": "aba_larga",
+     "nome": "Aba Larga",
+     "texto": "Chapéu de feltro com fita.",
+     "preco": 419.9,
+     "frente": "img/colecao/aba_larga_f.webp",
+     "costas": "img/colecao/aba_larga_c.webp"
+    }
+   ]
+  }
+ ]
+}
