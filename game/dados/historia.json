@@ -23,7 +23,7 @@
    "segredo": "Radek Vlk, o sentinela do sino, é irmão dela. Quase ninguém na catedral sabe.",
    "img": "img/historia/senescal.webp",
    "vistas": "img/historia/senescal_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/senescal_desenho.webp",
    "modelo3d": null
   },
   {
@@ -48,7 +48,7 @@
    "segredo": null,
    "img": "img/historia/anfitria.webp",
    "vistas": "img/historia/anfitria_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/anfitria_desenho.webp",
    "modelo3d": null
   },
   {
@@ -73,7 +73,7 @@
    "segredo": null,
    "img": "img/historia/calice.webp",
    "vistas": "img/historia/calice_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/calice_desenho.webp",
    "modelo3d": null
   },
   {
@@ -98,7 +98,7 @@
    "segredo": "A máscara de lobo foi presente de Radek Vlk, seu melhor amigo. Foi o Krysa quem achou o que dorme nela: quando ele a ativa, os olhos acendem e ele fareja e ouve como lobo.",
    "img": "img/historia/krysa.webp",
    "vistas": null,
-   "desenho": null,
+   "desenho": "img/historia/krysa_desenho.webp",
    "modelo3d": null
   },
   {
@@ -123,7 +123,7 @@
    "segredo": null,
    "img": "img/historia/faisca.webp",
    "vistas": "img/historia/faisca_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/faisca_desenho.webp",
    "modelo3d": null
   },
   {
@@ -148,7 +148,7 @@
    "segredo": "Ottilie Morava, a Senescal, é irmã dele. O sino é o jeito que ele tem de falar com ela. A máscara de lobo que ele guardava como lembrança hoje está com o Krysa, seu melhor amigo.",
    "img": "img/historia/vlk.webp",
    "vistas": "img/historia/vlk_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/vlk_desenho.webp",
    "modelo3d": null
   },
   {
@@ -173,7 +173,7 @@
    "segredo": null,
    "img": "img/historia/confessora.webp",
    "vistas": "img/historia/confessora_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/confessora_desenho.webp",
    "modelo3d": null
   },
   {
@@ -198,7 +198,7 @@
    "segredo": null,
    "img": "img/historia/andarilho.webp",
    "vistas": "img/historia/andarilho_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/andarilho_desenho.webp",
    "modelo3d": null
   },
   {
@@ -221,7 +221,7 @@
    "segredo": null,
    "img": "img/historia/ranthir.webp",
    "vistas": "img/historia/ranthir_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/ranthir_desenho.webp",
    "modelo3d": null
   },
   {
@@ -243,7 +243,7 @@
    "segredo": null,
    "img": "img/historia/ignis.webp",
    "vistas": "img/historia/ignis_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/ignis_desenho.webp",
    "modelo3d": null
   },
   {
@@ -265,7 +265,7 @@
    "segredo": null,
    "img": "img/historia/alix.webp",
    "vistas": "img/historia/alix_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/alix_desenho.webp",
    "modelo3d": null
   },
   {
@@ -288,7 +288,7 @@
    "segredo": null,
    "img": "img/historia/malick.webp",
    "vistas": "img/historia/malick_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/malick_desenho.webp",
    "modelo3d": null
   },
   {
@@ -311,7 +311,7 @@
    "segredo": null,
    "img": "img/historia/elias.webp",
    "vistas": "img/historia/elias_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/elias_desenho.webp",
    "modelo3d": null
   },
   {
@@ -333,7 +333,7 @@
    "segredo": null,
    "img": "img/historia/antigo.webp",
    "vistas": "img/historia/antigo_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/antigo_desenho.webp",
    "modelo3d": null
   },
   {
@@ -354,7 +354,7 @@
    "segredo": null,
    "img": "img/historia/vigia.webp",
    "vistas": "img/historia/vigia_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/vigia_desenho.webp",
    "modelo3d": null
   },
   {
@@ -375,7 +375,7 @@
    "segredo": null,
    "img": "img/historia/oescrivao.webp",
    "vistas": "img/historia/oescrivao_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/oescrivao_desenho.webp",
    "modelo3d": null
   },
   {
@@ -396,7 +396,7 @@
    "segredo": null,
    "img": "img/historia/ferreira.webp",
    "vistas": "img/historia/ferreira_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/ferreira_desenho.webp",
    "modelo3d": null
   },
   {
@@ -417,7 +417,7 @@
    "segredo": null,
    "img": "img/historia/oarbitro.webp",
    "vistas": "img/historia/oarbitro_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/oarbitro_desenho.webp",
    "modelo3d": null
   },
   {
@@ -438,7 +438,7 @@
    "segredo": null,
    "img": "img/historia/ojuiz.webp",
    "vistas": "img/historia/ojuiz_vistas.webp",
-   "desenho": null,
+   "desenho": "img/historia/ojuiz_desenho.webp",
    "modelo3d": null
   }
  ],
