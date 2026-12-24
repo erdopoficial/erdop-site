@@ -211,7 +211,7 @@
      "id": "lente_rubra",
      "nome": "Lente Rubra",
      "texto": "Óculos de lente vermelha.",
-     "preco": null,
+     "preco": 99.0,
      "frente": "img/colecao/lente_rubra_f.webp",
      "costas": "img/colecao/lente_rubra_c.webp"
     },
