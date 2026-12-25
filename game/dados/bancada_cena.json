@@ -111,12 +111,12 @@
   },
   "granadas": {
    "i": 11,
-   "comp_m": 0.086,
+   "comp_m": 0.145,
    "fio": "img/bancada/fio_granadas.webp",
    "caixa": [
-    53.646,
-    50.926,
-    2.448,
+    52.188,
+    50.741,
+    5.312,
     6.204
    ]
   },

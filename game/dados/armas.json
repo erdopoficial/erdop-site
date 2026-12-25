@@ -1690,14 +1690,14 @@
   },
   {
    "id": "granadas",
-   "nome": "GRANADA E FUMAÇA",
+   "nome": "GRANADAS",
    "familia": "Uso rápido (G)",
    "calibre": null,
    "no_jogo": true,
    "asset": "BP_WAR_Grenade",
    "dano_base": 90.0,
    "dano_por_disparo": 90.0,
-   "nota": "Dano 90 no centro, queda linear até 0 na borda; sem zona do corpo (Docs/GUIA_DE_PROJETEIS.md seção 5). Fora do comparativo: não é arma de tiro.",
+   "nota": "Três modelos: gás, explosão e clarão. A de explosão tira 90 no centro e perde força até a borda; a de gás solta a fumaça. A de clarão já tem modelo, mas ainda não funciona na partida.",
    "fonte": [
     "Docs/GUIA_DE_PROJETEIS.md:79-83"
    ],
@@ -1711,7 +1711,7 @@
     "largura": 640,
     "altura": 400,
     "graus_por_quadro": 15,
-    "kb": 109
+    "kb": 469
    },
    "mini": "img/armas/granadas_mini.png",
    "raridade": "COMUM",
@@ -1722,8 +1722,8 @@
     "ÉPICA",
     "LENDÁRIA"
    ],
-   "modelo_de_estudo_antes_r3": "SM_WAR_GranadaFumaca (malha própria do jogo, do catálogo de props)",
-   "origem_do_modelo": "SM_WAR_GranadaFumaca (malha própria do jogo, do catálogo de props).",
+   "modelo_de_estudo_antes_r3": "SM_WAR_GranadaFumaca (saiu em 25/12)",
+   "origem_do_modelo": "SM_WAR_Granada_Gas, _Explosao e _Clarao (malhas próprias do jogo, pintadas no Painter em 25/12).",
    "resumo": {
     "medidores": [
      {
@@ -1774,15 +1774,15 @@
    "customizar": {
     "luz": {
      "arquivo": "img/armas/granadas_luz.webp",
-     "kb": 86
+     "kb": 318
     },
     "mascara": {
      "arquivo": "img/armas/granadas_mascara.webp",
-     "kb": 48,
-     "canais": "R corpo · G empunhadura/coronha · B detalhes"
+     "kb": 100,
+     "canais": "R pintura · G aço · B faixa"
     },
     "acessorios": [],
-    "inicio_do_giro": "quadro 0 (perfil)"
+    "inicio_do_giro": "quadro 0 (frente, com as marcas à mostra)"
    }
   },
   {
@@ -1793,7 +1793,7 @@
    "no_jogo": true,
    "asset": null,
    "dano_base": 35.0,
-   "nota": "Soco 35, sem multiplicador de zona (Docs/GUIA_DE_PROJETEIS.md seção 4). Fora do comparativo. No jogo as garras são as mãos; no site, o acessório.",
+   "nota": "Golpe de 35, igual em qualquer parte do corpo. No jogo as garras são as mãos; no site, o acessório.",
    "fonte": [
     "Docs/GUIA_DE_PROJETEIS.md:69-77"
    ],
@@ -1890,7 +1890,7 @@
    "no_jogo": true,
    "asset": null,
    "dano_base": 55.0,
-   "nota": "Arma branca do jogo: dano 55, alcance 2,1 m, golpe na taxa 1,0, sem custo de vigor. O modelo do site foi feito para o site; a malha do jogo vem de um pacote que não está no PC.",
+   "nota": "Arma branca do jogo: dano 55, alcance 2,1 m, golpe na taxa 1,0, sem custo de vigor.",
    "fonte": [
     "Source/GameAnimationSample/Weapons/GasArmaBrancaInstance.h:52,56,60,64",
     "Source/GameAnimationSample/World/GasCatalogoDeItens.cpp:167 (EGasItemRarity::Raro)"
@@ -2763,7 +2763,7 @@
     "x_pct": 50,
     "y_pct": 50,
     "quadro": 0,
-    "superficie": "corpo do cilindro"
+    "superficie": "corpo da granada de explosão"
    },
    "garras": {
     "x_pct": 39,
