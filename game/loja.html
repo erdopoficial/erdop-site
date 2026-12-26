@@ -69,6 +69,17 @@ label.ca{display:block;margin-bottom:16px;font-weight:600}label.ca input{display
 .f.br,.dt .f.br{background:radial-gradient(70% 62% at 50% 44%,#fff,#e9e5df)}.c .f.br img{position:absolute;inset:0;transition:opacity .3s,scale .35s}.c .f.br img+img{opacity:0}@media (hover:hover){.c .f.br:hover img{opacity:0}.c .f.br:hover img+img{opacity:1}}
 .f.br img{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))}@media (max-width:700px){.co{grid-auto-rows:auto!important}.fi{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--m)*-1);padding-inline:var(--m);scrollbar-width:none}.fi>*{flex:0 0 auto!important}}
 .dt .du{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dt .du .f{aspect-ratio:.82}.dt .du figure{margin:0}.dt .du figcaption{margin-top:6px;color:var(--s);font-size:15px;text-align:center}
+
+/* pecas da logo (26/12): lamina de osso; mesma arte do bestial.css */
+.bt{--h:46px;border:1px solid transparent!important;box-shadow:none!important;background:none!important;border-image:url(img/pecas/botao_sangue.webp) 0 190 0 90 fill/0 calc(var(--h)*2.1) 0 calc(var(--h)*1.05)/calc(var(--h)*.5) calc(var(--h)*.3) calc(var(--h)*.98) calc(var(--h)*.26) stretch!important;text-shadow:0 1px 3px rgba(20,0,2,.9);transition:filter .2s}
+.bt:is(.c,.pd){border-image:url(img/pecas/botao.webp) 0 150 0 90 fill/0 calc(var(--h)*1.75) 0 calc(var(--h)*1.05)/calc(var(--h)*.5) calc(var(--h)*.3) calc(var(--h)*.52) calc(var(--h)*.26) stretch!important}
+.bt:is(:hover,:focus-visible){filter:brightness(1.22) drop-shadow(0 0 12px rgba(150,205,235,.5))}
+.bn .bt.pd{padding-inline:36px}.c .d{padding-inline:26px;padding-bottom:34px;overflow:visible}.bn .bt{margin-right:26px}.bn .pd{margin-left:8px}
+.ic{border:0!important;background:none!important}.ic::after{content:"";position:absolute;left:-6px;right:-10px;bottom:-4px;height:12px;background:url(img/pecas/lamina.webp) 50%/100% 100% no-repeat;opacity:.55;transition:opacity .2s,filter .2s}.ic:is(:hover,:focus-visible)::after{opacity:1;filter:drop-shadow(0 0 6px rgba(140,200,235,.9))}
+header.t nav a{border:0;background:url(img/pecas/lamina.webp) 50% 100%/0 10px no-repeat;transition:background-size .3s}header.t nav a:is(:hover,:focus-visible){background-size:112% 10px}
+.fi button{border:0!important;background:url(img/pecas/lamina.webp) 50% 100%/0 12px no-repeat!important;transition:background-size .3s}.fi button:is(:hover,:focus-visible,.on){background-size:108% 12px!important;text-shadow:0 0 14px rgba(150,205,235,.9)}
+.x{border:0;color:transparent;background:url(img/pecas/fechar.webp) 50%/34px no-repeat}.x:is(:hover,:focus-visible){filter:brightness(1.35) drop-shadow(0 0 8px rgba(140,200,235,.9))}
+@media (max-width:700px){.bt{--h:36px}.c .d{padding-inline:16px;padding-bottom:28px}}
 </style>
 </head>
 <body>

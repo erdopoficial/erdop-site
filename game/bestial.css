@@ -6641,3 +6641,72 @@ html:not(.dz-on) .lgc .rot{text-align:center}
 
 /* roupas do atelie 24/12 */
 .lj-jogo .lj-tira button{background:#ece8e2}.lj-jogo .lj-tira button:is(:hover,:focus-visible,.on){background:#fff}.lf-im.du{grid-template-columns:1fr 1fr;gap:8px;padding:14px;background:radial-gradient(70% 62% at 50% 44%,#fff,#e9e5df)}.lf-im.du img{min-width:0;min-height:0}
+
+/* ===== PECAS DA LOGO (26/12): botao, seletor, seta e fechar feitos de lamina de osso, como as letras. Arte do Flow, recorte em D:/WaruraseBlender/interface_26-12.
+   border-image com outset: a lamina passa da caixa sem mexer no tamanho nem na area do clique. --h = altura do botao. */
+:is(.botao,.nf-assistir,.nf-info,.rc-bt,.tp-loja,.b-sangue,.bt){--h:50px}
+.botao.p,.rc-bt,.tp-loja{--h:38px}
+.nf-assistir,.nf-info{--h:44px}
+:is(.botao,.nf-assistir,.nf-info,.rc-bt,.tp-loja):not(.bs):not(.pt-vip){border:1px solid transparent!important;border-radius:0!important;clip-path:none!important;background:none!important;box-shadow:none!important;color:var(--osso)!important;
+  border-image:url(img/pecas/botao.webp) 0 150 0 90 fill/0 calc(var(--h)*1.85) 0 calc(var(--h)*1.11)/calc(var(--h)*.55) calc(var(--h)*.6) calc(var(--h)*.58) calc(var(--h)*.42) stretch!important;transition:filter .25s,color .2s}
+:is(.botao,.nf-assistir,.nf-info,.rc-bt,.tp-loja):not(.bs):not(.pt-vip):is(:hover,:focus-visible,[aria-pressed="true"],[aria-expanded="true"]){color:#fff!important;border-image-source:url(img/pecas/botao_aceso.webp)!important;
+  border-image-slice:0 140 0 84 fill!important;border-image-outset:calc(var(--h)*.62) calc(var(--h)*.68) calc(var(--h)*.67) calc(var(--h)*.5)!important;text-shadow:0 0 14px rgba(150,205,235,.8)}
+.nf-assistir svg{fill:currentColor!important}
+.bs:not(.pt-vip){border:1px solid transparent!important;border-image:url(img/pecas/botao_sangue.webp) 0 190 0 90 fill/0 calc(var(--h)*2.3) 0 calc(var(--h)*1.1)/calc(var(--h)*.55) calc(var(--h)*.6) calc(var(--h)*1.09) calc(var(--h)*.42) stretch!important;transition:filter .25s}
+.bs:not(.pt-vip):is(:hover,:focus-visible){filter:drop-shadow(0 0 14px rgba(150,205,235,.45)) brightness(1.22)!important}
+/* a gota que se solta da ponta do fio de sangue */
+.bs:not(.pt-vip) .bs-g{left:auto;right:calc(var(--h)*1.16);top:calc(100% + var(--h)*.72);width:calc(var(--h)*.09);height:calc(var(--h)*.15);aspect-ratio:auto;border-radius:60% 60% 50% 50%/80% 80% 36% 36%;background:radial-gradient(circle at 36% 60%,#ff8d8d 0 9%,#b10d17 26%,#5a0308)!important;opacity:0;animation:gota-cai 5s cubic-bezier(.5,0,.9,.6) infinite!important}
+.bs:not(.pt-vip) .bs-g::after{display:none!important}
+@keyframes gota-cai{0%,58%{opacity:0;translate:0 -4px;scale:.4}66%{opacity:1;translate:0 0;scale:1}72%{opacity:1;translate:0 1px;scale:1 1.1}90%{opacity:.9;translate:0 46px;scale:.8 1.35}96%,100%{opacity:0;translate:0 58px;scale:.8}}
+/* seletores: sem caixa; o ativo ganha a lamina, a nevoa e a gota */
+:is(.abas,.lj-abas,.pe-abas,.lj-modos){border:0!important;background:none!important;box-shadow:none!important;gap:2px 10px}
+:is(.abas,.lj-abas,.pe-abas,.lj-modos)>button{position:relative;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--cinza);transition:color .2s}
+:is(.abas,.lj-abas,.pe-abas,.lj-modos)>button:is(:hover,:focus-visible){color:var(--osso)}
+:is(.abas,.lj-abas,.pe-abas,.lj-modos)>button:is([aria-selected="true"],[aria-pressed="true"],.on){color:#fff!important;text-shadow:0 0 16px rgba(150,205,235,.9);background:radial-gradient(60% 70% at 50% 82%,rgba(96,150,182,.34),transparent)!important}
+:is(.abas,.lj-abas,.pe-abas,.lj-modos)>button::before{content:"";position:absolute;left:-8px;right:-18px;bottom:-9px;height:20px;border:solid transparent;border-width:0;border-image:url(img/pecas/lamina.webp) 0 170 0 80 fill/0 78px 0 36px stretch;clip-path:inset(0 100% 0 0);transition:clip-path .38s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+:is(.abas,.lj-abas,.pe-abas,.lj-modos)>button:is([aria-selected="true"],[aria-pressed="true"],.on)::before{clip-path:inset(0 -2px 0 0)}
+:is(.abas,.lj-abas,.pe-abas,.lj-modos)>button:is([aria-selected="true"],[aria-pressed="true"],.on)::after{content:"";position:absolute;left:46%;bottom:-17px;width:3px;height:14px;border-radius:0 0 3px 3px;background:linear-gradient(#8f0a12,#c4121d 70%,#ff6a6a);transform-origin:50% 0;animation:fio-sangue .8s .2s both cubic-bezier(.3,.8,.3,1);pointer-events:none}
+@keyframes fio-sangue{from{scale:1 0}to{scale:1 1}}
+/* setas e fechar */
+:is(.seta,.dz-seta,.lj-seta):not(.x){border:0!important;border-radius:0!important;background:url(img/pecas/seta_d.webp) 50%/88% auto no-repeat!important;box-shadow:none!important;color:transparent!important;animation:none!important;transition:filter .2s,translate .2s}
+:is(.seta,.dz-seta).e,.lj-seta:first-child,.seta[data-d="-1"],.seta:first-child:not(.d){background-image:url(img/pecas/seta_e.webp)!important}
+:is(.seta,.dz-seta,.lj-seta) svg{opacity:0}
+:is(.seta,.dz-seta,.lj-seta):is(:hover,:focus-visible){filter:brightness(1.35) drop-shadow(0 0 9px rgba(140,200,235,.9))}
+.dz-on .dz-seta.dz-lado{width:76px;background-size:100% auto!important}
+.m-x{border:0!important;background:url(img/pecas/fechar.webp) 50%/34px no-repeat!important;color:transparent!important}
+.m-x:is(:hover,:focus-visible){filter:brightness(1.35) drop-shadow(0 0 8px rgba(140,200,235,.9));rotate:90deg;transition:rotate .3s}
+/* seletor do carrossel e caixas de marcar */
+.dz-pontos i{height:9px!important;background:url(img/pecas/lamina.webp) 0 50%/100% 100% no-repeat!important;opacity:.45;box-shadow:none!important}
+.dz-pontos button[aria-selected="true"] i{opacity:1;width:52px!important;filter:drop-shadow(0 0 6px rgba(140,200,235,.9))}
+input[type=checkbox]:not(.sr){appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:none;border:0;border-radius:0;background:url(img/pecas/caixa.webp) 50%/22px no-repeat}
+input[type=checkbox]:checked:not(.sr){background:url(img/pecas/caixa_ok.webp) 50%/26px no-repeat;filter:drop-shadow(0 0 5px rgba(140,200,235,.8))}
+@media (prefers-reduced-motion:reduce){.bs:not(.pt-vip) .bs-g{animation:none!important}:is(.abas,.lj-abas,.pe-abas,.lj-modos)>button::after{animation:none!important}:is(.abas,.lj-abas,.pe-abas,.lj-modos)>button::before,.m-x{transition:none!important}}
+.bs{--h:46px}.tp-cta.bs{--h:34px}.b-sangue.bs{--h:54px}
+.nf-bts{gap:14px 46px!important}
+.dz-on .dz-base{border:0!important;border-radius:0!important;background:linear-gradient(90deg,transparent,rgba(5,6,9,.86) 14% 86%,transparent)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible!important;padding:7px 46px 12px}
+.dz-on .dz-base::after{animation:none!important;translate:none!important;top:auto!important;bottom:-8px!important;left:0!important;right:0!important;height:20px;background:none!important;border:0 solid transparent;border-image:url(img/pecas/lamina.webp) 0 170 0 80 fill/0 78px 0 36px stretch}
+/* segunda leva: setinhas, degraus, reguas, filtros */
+.pv-n button,.tp>header>div:last-child button{border:0!important;background:url(img/pecas/seta_d.webp) 50%/100% auto no-repeat!important;color:transparent!important;box-shadow:none!important;width:72px!important;transition:filter .2s}
+.pv-n button:first-child,.tp>header>div:last-child button:first-child{background-image:url(img/pecas/seta_e.webp)!important}
+:is(.pv-n button,.tp>header>div:last-child button,.rd-car-s,.qt-seta):is(:hover,:focus-visible){filter:brightness(1.35) drop-shadow(0 0 9px rgba(140,200,235,.9))}
+:is(.tp-saltos,.term-filtros,.ce-abas,.gs-fila,.lg-filtro)>button{border:0!important;border-radius:0!important;background:url(img/pecas/lamina.webp) 50% 100%/0 10px no-repeat!important;box-shadow:none!important;transition:background-size .3s,color .2s}
+:is(.tp-saltos,.term-filtros,.ce-abas,.gs-fila,.lg-filtro)>button:is(:hover,:focus-visible,[aria-pressed="true"],[aria-selected="true"],.on){color:#fff!important;background-size:112% 10px!important;text-shadow:0 0 14px rgba(150,205,235,.9)}
+input[type=range]:not(.mt-vol input){-webkit-appearance:none;appearance:none;background:none}
+.tp-barra::-webkit-slider-runnable-track{height:14px;background:url(img/pecas/lamina.webp) 50%/100% 100% no-repeat}
+.tp-barra::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:34px;margin-top:-10px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(100deg,#f2efe9,#8d8f94 48%,#4d5057 52%,#c9c7c2);cursor:var(--cur-at,pointer)}
+.tp-barra::-moz-range-track{height:14px;background:url(img/pecas/lamina.webp) 50%/100% 100% no-repeat}
+.tp-barra::-moz-range-thumb{width:14px;height:34px;border:0;border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(100deg,#f2efe9,#8d8f94 48%,#4d5057 52%,#c9c7c2)}
+@media (max-width:760px){.tp-loja.botao{--h:24px;margin-right:6px}.topo .tp-cta.bs{--h:26px;min-height:32px!important;padding:0 8px!important;font-size:11px!important;margin-left:10px!important}
+.botao:not(.tp-loja),.rc-bt,.b-sangue.bs{--h:36px}}
+.gs-fila>button{padding:0 14px 0 0!important;min-width:120px}
+.tp>header>div:last-child{display:flex;gap:10px;flex:none}.tp>header>div:last-child button{width:52px!important}
+.dz-moldura{background:none!important;border:0!important;padding:10px 12px 20px!important;filter:none}
+.dz-moldura::before{display:none!important}
+.dz-moldura::after{content:"";top:auto!important;left:-12px!important;right:-24px!important;bottom:-4px;width:auto!important;height:22px!important;aspect-ratio:auto!important;translate:none!important;rotate:none!important;background:none!important;border:0 solid transparent!important;border-image:url(img/pecas/lamina.webp) 0 170 0 80 fill/0 86px 0 40px stretch!important}
+@media (max-width:760px){.tp-loja.botao:not(.bs):not(.pt-vip){border-image:none!important}.dz-moldura::after{right:0!important;left:0!important}}
+.dz-moldura::after{display:block!important}
+.rd-car-s{border:0!important;border-radius:0!important;background:url(img/pecas/seta_d.webp) 50%/100% auto no-repeat!important;color:transparent!important;width:44px}.rd-car-s.e{background-image:url(img/pecas/seta_e.webp)!important}.rd-car-s svg{opacity:0}
+.m4-a>button{border:0!important;background:url(img/pecas/lamina.webp) 50% 100%/0 14px no-repeat!important;transition:background-size .3s}
+.m4-a>button:is(:hover,:focus-visible,.on,[aria-selected="true"],[aria-pressed="true"]){background-size:104% 14px!important;text-shadow:0 0 14px rgba(150,205,235,.9)}
+.ma-limpa{--h:40px;border:1px solid transparent!important;background:none!important;width:calc(100% - 44px)!important;margin:14px 24px 14px 18px!important;border-image:url(img/pecas/botao.webp) 0 150 0 90 fill/0 74px 0 44px/22px 20px 23px 17px stretch!important}
+.rd-chama{border:0!important;box-shadow:none!important;outline:0}.rd-chama>span{border:1px solid transparent!important;background:none!important;margin:12px 0 10px 16px!important;border-image:url(img/pecas/botao_sangue.webp) 0 190 0 90 fill/0 78px 0 38px/18px 24px 34px 20px stretch!important}
