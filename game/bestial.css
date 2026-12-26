@@ -4255,7 +4255,12 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 /* A6: a abertura espera a cidade; depois os textos entram por relevancia (logo, titulo, chamada, apoio, cinematica, controles) */
 #dz-s-praga #abertura .copy .env>*,#dz-s-praga #cinematica,#dz-s-praga #pg-ctrl>*{transition:opacity 1s ease,translate 1s cubic-bezier(.2,.7,.2,1),filter 1s ease;transition-delay:var(--rv,0s)}
 #dz-s-praga.pg-espera #abertura .copy .env>*,#dz-s-praga.pg-espera #cinematica,#dz-s-praga.pg-espera #pg-ctrl>*{opacity:0!important;translate:0 22px;filter:blur(8px);pointer-events:none;transition:none}
-#dz-s-praga #abertura .copy .env>.logo{--rv:0s;transition-duration:1.8s}
+#dz-s-praga #abertura .copy .env>.logo-nevoa{--rv:0s;transition-duration:1.8s}
+/* 26/12: logo "osso e sangue" (pedido do dono) com a mesma nevoa em laco da tela de carregamento, na posicao em que ela foi
+   desenhada: janela 960x600 sobre a logo de 640, aqui em porcentagem do recorte de 757x375. A gota passa da base antiga (315). */
+.logo-nevoa{position:relative;display:block;width:fit-content;max-width:100%}
+.abertura .logo-nevoa .logo{display:block;margin-bottom:0}
+.logo-nevoa .cg-f{left:calc(48% - 6px);top:28%;width:190%}
 #dz-s-praga #abertura .copy .env>h1{--rv:.7s;transition-duration:1.4s}
 #dz-s-praga #abertura .copy .env>.acoes{--rv:1.5s}
 #dz-s-praga #abertura .copy .env>.rot{--rv:2s}
