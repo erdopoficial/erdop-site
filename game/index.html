@@ -38,12 +38,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Barlow:wght@300;400;600&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=UnifrakturCook:wght@700&family=Metal+Mania&family=New+Rocker&family=Cinzel:wght@700&display=swap">
 <link rel="preload" href="bestial.js" as="script">
 <link rel="preload" href="bestial.css" as="style">
-<style>/* 20/12: so a tela de carregamento, para ela aparecer antes do CSS grande chegar */html,body{background:#000;margin:0}#cg-tela{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:2147483000;background:#000;display:grid;place-items:center;transition:opacity .7s ease}#cg-tela.fim{opacity:0;pointer-events:none}.cg-palco{position:relative;width:min(62vw,640px);aspect-ratio:4/3}.cg-logo{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;object-fit:contain;animation:cg-respira 3.2s ease-in-out infinite}.cg-f{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:960/600;transform:translate(-50%,-50%);background-repeat:no-repeat;background-size:1200% 800%;pointer-events:none;
-  animation:cg-x 1s steps(12) infinite,cg-y 8s steps(8) infinite}.cg-tras{background-image:url(img/carga/fumaca_tras.webp);opacity:.7;animation:cg-x 1s steps(12) infinite,cg-y 8s steps(8) infinite,cg-entra-t 1.5s ease both}.cg-frente{background-image:url(img/carga/fumaca_frente.webp);opacity:.5;animation:cg-x 1s steps(12) infinite,cg-y 8s steps(8) infinite,cg-entra-f 1.5s ease both}@keyframes cg-x{from{background-position-x:0}to{background-position-x:109.0909%}}@keyframes cg-y{from{background-position-y:0}to{background-position-y:114.2857%}}@keyframes cg-entra-t{from{opacity:0}to{opacity:.7}}@keyframes cg-entra-f{from{opacity:0}to{opacity:.5}}@keyframes cg-respira{0%,100%{opacity:.9}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.cg-f,.cg-logo{animation:none}}</style>
+<style>/* 20/12: so a tela de carregamento, para ela aparecer antes do CSS grande chegar */html,body{background:#000;margin:0}#cg-tela{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:2147483000;background:#000;display:grid;place-items:center;transition:opacity .7s ease}#cg-tela.fim{opacity:0;pointer-events:none}.cg-palco{position:relative;width:min(62vw,640px);aspect-ratio:4/3}.cg-logo{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;object-fit:contain;animation:cg-respira 3.2s ease-in-out infinite}.cg-nevoa{max-width:none;position:absolute;left:50%;top:50%;width:150%;aspect-ratio:960/600;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity 1.5s ease}@keyframes cg-respira{0%,100%{opacity:.9}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.cg-logo{animation:none}}</style>
 </head>
 <body>
 <div id="cg-tela" role="status" aria-label="Carregando BESTIAL"><div class="cg-palco">
-<div class="cg-f cg-tras"></div><img class="cg-logo" src="img/carga/logo.webp" alt="BESTIAL" decoding="sync"><div class="cg-f cg-frente"></div></div></div>
+<canvas class="cg-nevoa" data-nevoa="1.75" width="720" height="450" aria-hidden="true"></canvas><img class="cg-logo" src="img/carga/logo.webp" alt="BESTIAL" decoding="sync"></div></div>
 <noscript><style>#cg-tela{display:none}</style></noscript>
 <script>(function(){/* 19/12: que tela e' esta? roda antes de tudo, para o CSS e as cenas 3D ja' nascerem certos */
 var R=document.documentElement,u=navigator.userAgent,q=(/[?&]tela=(\w+)/.exec(location.search)||[])[1];try{if(q)sessionStorage.setItem('tela',q);else q=sessionStorage.getItem('tela')}catch(e){}
@@ -103,7 +102,7 @@ if(document.readyState!=='loading')fim();else addEventListener('DOMContentLoaded
     <div class="veu"></div>
     <div class="copy"><div class="env">
       <p class="rot">O mapa do jogo</p>
-      <div class="logo-nevoa"><i class="cg-f cg-tras" aria-hidden="true"></i><img class="logo" src="img/logo_gota.webp" alt="BESTIAL" width="757" height="375"><i class="cg-f cg-frente" aria-hidden="true"></i></div>
+      <div class="logo-nevoa"><canvas class="cg-nevoa" data-nevoa="2.4" width="640" height="400" aria-hidden="true"></canvas><img class="logo" src="img/logo_gota.webp" alt="BESTIAL" width="757" height="375"></div>
       <h1 aria-level="2">Praga, pedra por pedra.<small>O mapa não foi inventado. Foi medido.</small></h1>
       <ul class="pg-num"><li><b>628</b>prédios do traçado real</li><li><b>96,6 m</b>a torre sul de São Vito</li><li><b>263</b>lugares com história</li></ul>
       <div class="acoes">
@@ -1312,7 +1311,7 @@ if(document.readyState!=='loading')fim();else addEventListener('DOMContentLoaded
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="bestial.js" defer></script>
+<script src="nevoa.js" defer></script><script src="bestial.js" defer></script>
 
 </body>
 </html>

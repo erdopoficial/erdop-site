@@ -4131,23 +4131,14 @@ html.x-pulso .cap-halo{opacity:1}html.x-pulso .cap-fio path{stroke:#ff5a66}
 }
 
 /* v13 · TELA DE CARREGAMENTO (06/12, pedido do dono): a mesma do jogo — a logo oficial BESTIAL sobre preto absoluto,
-   com o laco de fumaca do contorno (os dois atlas de GasTelaDeCarregamento: 96 quadros 12x8, 12 qps, laco de 8 s,
-   janela 960x600 sobre a logo de 640, opacidade 0,70 atras e 0,50 na frente, entrada em 1,5 s, respiro de 3,2 s).
-   Grade por CSS: 12 colunas em 1 s e 8 linhas em 8 s; o fim em 109,09% e 114,29% e' o que faz cada passo valer um quadro. */
+   com a nevoa azulada da arte aprovada em 26/12, movida por nevoa.js. */
 #cg-tela{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:2147483000;background:#000;display:grid;place-items:center;transition:opacity .7s ease}
 #cg-tela.fim{opacity:0;pointer-events:none}
 .cg-palco{position:relative;width:min(62vw,640px);aspect-ratio:4/3}
 .cg-logo{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;object-fit:contain;animation:cg-respira 3.2s ease-in-out infinite}
-.cg-f{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:960/600;transform:translate(-50%,-50%);background-repeat:no-repeat;background-size:1200% 800%;pointer-events:none;
-  animation:cg-x 1s steps(12) infinite,cg-y 8s steps(8) infinite}
-.cg-tras{background-image:url(img/carga/fumaca_tras.webp);opacity:.7;animation:cg-x 1s steps(12) infinite,cg-y 8s steps(8) infinite,cg-entra-t 1.5s ease both}
-.cg-frente{background-image:url(img/carga/fumaca_frente.webp);opacity:.5;animation:cg-x 1s steps(12) infinite,cg-y 8s steps(8) infinite,cg-entra-f 1.5s ease both}
-@keyframes cg-x{from{background-position-x:0}to{background-position-x:109.0909%}}
-@keyframes cg-y{from{background-position-y:0}to{background-position-y:114.2857%}}
-@keyframes cg-entra-t{from{opacity:0}to{opacity:.7}}
-@keyframes cg-entra-f{from{opacity:0}to{opacity:.5}}
+.cg-nevoa{max-width:none;position:absolute;left:50%;top:50%;width:150%;aspect-ratio:960/600;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity 1.5s ease}
 @keyframes cg-respira{0%,100%{opacity:.9}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.cg-f,.cg-logo{animation:none}}
+@media (prefers-reduced-motion:reduce){.cg-logo{animation:none}}
 
 /* v14 · LOGO DO TOPO MONOCROMATICA BRANCA (06/12, pedido do dono): a marca colorida fica na abertura e na tela de
    carregamento; no topo fixo ela e' so' a silhueta, em branco. brightness(0) zera a cor e invert(1) a leva ao branco,
@@ -4256,11 +4247,11 @@ h2.tit.m::after{margin-inline:auto;background-position:center}
 #dz-s-praga #abertura .copy .env>*,#dz-s-praga #cinematica,#dz-s-praga #pg-ctrl>*{transition:opacity 1s ease,translate 1s cubic-bezier(.2,.7,.2,1),filter 1s ease;transition-delay:var(--rv,0s)}
 #dz-s-praga.pg-espera #abertura .copy .env>*,#dz-s-praga.pg-espera #cinematica,#dz-s-praga.pg-espera #pg-ctrl>*{opacity:0!important;translate:0 22px;filter:blur(8px);pointer-events:none;transition:none}
 #dz-s-praga #abertura .copy .env>.logo-nevoa{--rv:0s;transition-duration:1.8s}
-/* 26/12: logo "osso e sangue" (pedido do dono) com a mesma nevoa em laco da tela de carregamento, na posicao em que ela foi
+/* 26/12: logo "osso e sangue" (pedido do dono) com a mesma nevoa da tela de carregamento, na posicao em que ela foi
    desenhada: janela 960x600 sobre a logo de 640, aqui em porcentagem do recorte de 757x375. A gota passa da base antiga (315). */
 .logo-nevoa{position:relative;display:block;width:fit-content;max-width:100%}
-.abertura .logo-nevoa .logo{display:block;margin-bottom:0}
-.logo-nevoa .cg-f{left:calc(48% - 6px);top:28%;width:190%}
+.abertura .logo-nevoa .logo{display:block;position:relative;margin-bottom:0}
+.logo-nevoa .cg-nevoa{inset:auto;left:calc(48% - 6px);top:28%;width:190%;height:auto}
 #dz-s-praga #abertura .copy .env>h1{--rv:.7s;transition-duration:1.4s}
 #dz-s-praga #abertura .copy .env>.acoes{--rv:1.5s}
 #dz-s-praga #abertura .copy .env>.rot{--rv:2s}
