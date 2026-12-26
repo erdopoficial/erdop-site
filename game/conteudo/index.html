@@ -15,6 +15,13 @@ input:not([type=checkbox]):not([type=file]),select{min-height:48px;padding:10px 
 .regras ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}progress{width:100%;height:8px;accent-color:#a90d19}
 .item{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--linha)}.item img,.item .som{width:84px;height:112px;object-fit:contain;background:#1b191e}.item .som{display:grid;place-content:center;font:600 15px var(--titulo)}.item h3{margin:0;font:600 21px/1.15 var(--titulo);color:var(--osso);overflow-wrap:anywhere}.item b{display:inline-block;margin-top:8px;padding:3px 10px;font:600 14px/1.4 var(--titulo);background:#2b2830;color:var(--osso)}.item b.aprovado{background:#1f5b35;color:#fff}.item b.recusado{background:#6b1118;color:#fff}
 @media(max-width:760px){.novo{grid-template-columns:1fr}.item{grid-template-columns:64px minmax(0,1fr)}.item img,.item .som{width:64px;height:86px}.item .bt{grid-column:2;justify-self:start}}
+/* pecas da logo (26/12): mesma arte do bestial.css */
+.bt{--h:48px;border:1px solid transparent!important;box-shadow:none!important;background:none!important;text-shadow:0 1px 3px rgba(20,0,2,.9);transition:filter .2s}
+.bt.cheio{border-image:url(../img/pecas/botao_sangue.webp) 0 190 0 90 fill/0 calc(var(--h)*2.1) 0 calc(var(--h)*1.05)/calc(var(--h)*.42) calc(var(--h)*.6) calc(var(--h)*.86) calc(var(--h)*.46) stretch!important}
+.bt:not(.cheio){border-image:url(../img/pecas/botao.webp) 0 150 0 90 fill/0 calc(var(--h)*1.75) 0 calc(var(--h)*1.05)/calc(var(--h)*.42) calc(var(--h)*.6) calc(var(--h)*.46) calc(var(--h)*.46) stretch!important}
+:is(.bt):is(:hover,:focus-visible){filter:brightness(1.22) drop-shadow(0 0 12px rgba(150,205,235,.5))}
+.bt{margin:8px 24px 14px 20px}.bt:disabled{filter:grayscale(.7)}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;background:url(../img/pecas/caixa.webp) 50%/22px no-repeat}input[type=checkbox]:checked{background:url(../img/pecas/caixa_ok.webp) 50%/26px no-repeat;filter:drop-shadow(0 0 5px rgba(140,200,235,.8))}
 </style></head><body>
 <header class="topo"><a href="../" aria-label="Voltar ao site do jogo"><img src="../img/logo.png" alt="BESTIAL"></a><button class="bt" id="sair" hidden>Sair</button></header>
 <main>

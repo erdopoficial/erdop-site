@@ -42,10 +42,18 @@ footer{margin-top:80px;padding:30px var(--m) 46px;border-top:1px solid #7d1a22;c
 @media (max-width:1050px){.fx{grid-template-columns:repeat(4,1fr)}.su{grid-template-columns:1fr 1fr}.tx{grid-template-columns:minmax(0,1fr)}.tx .co,.cd{grid-column:1}.qm{grid-column:1;grid-row:1;display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto auto;gap:0 14px;align-items:end;width:100%;margin-bottom:24px}.qm img{grid-row:1/3;aspect-ratio:1}.qm b{margin:0}.qm span{align-self:start}.fc{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:620px){.su{grid-template-columns:1fr}.cp header{height:68vh;min-height:360px}.fx{grid-template-columns:repeat(3,1fr);gap:8px}.fx span{font-size:16px;padding:8px}.pr{gap:6px}.pr .q.vz{padding:6px;font-size:16px;line-height:1.3}.pr p{font-size:16px}header.t nav a{font-size:16px}.nv button{padding:0 12px;font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* pecas da logo (26/12): mesma arte do bestial.css */
+.bt,.nv button{--h:48px;border:1px solid transparent!important;box-shadow:none!important;background:none!important;text-shadow:0 1px 3px rgba(20,0,2,.9);transition:filter .2s}
+.bt:not(.c){border-image:url(img/pecas/botao_sangue.webp) 0 190 0 90 fill/0 calc(var(--h)*2.1) 0 calc(var(--h)*1.05)/calc(var(--h)*.42) calc(var(--h)*.6) calc(var(--h)*.86) calc(var(--h)*.46) stretch!important}
+.bt.c,.nv button{border-image:url(img/pecas/botao.webp) 0 150 0 90 fill/0 calc(var(--h)*1.75) 0 calc(var(--h)*1.05)/calc(var(--h)*.42) calc(var(--h)*.6) calc(var(--h)*.46) calc(var(--h)*.46) stretch!important}
+:is(.bt,.nv button):is(:hover,:focus-visible){filter:brightness(1.22) drop-shadow(0 0 12px rgba(150,205,235,.5))}
+header.t nav a{border:0!important;background:url(img/pecas/lamina.webp) 0 100%/0 10px no-repeat!important;transition:background-size .3s}header.t nav a:is(:hover,:focus-visible){background-size:108% 10px!important;text-shadow:0 0 14px rgba(150,205,235,.9)}
+header.t img{filter:none}header.t{border-bottom:0;background:rgba(5,5,7,.96)}.bs{gap:34px 62px;margin-left:22px}.nv{padding:0 28px}
+.fx button{outline:0!important}.fx button::after{content:"";height:12px;margin:-4px -4px 4px;background:url(img/pecas/lamina.webp) 0 50%/0 100% no-repeat;transition:background-size .35s}.fx button:is(:hover,:focus-visible,.on)::after{background-size:100% 100%}.fx .on span{color:#fff;text-shadow:0 0 14px rgba(150,205,235,.9)}
 </style>
 </head>
 <body>
-<header class="t"><a href="./" aria-label="Voltar ao site do BESTIAL"><img src="img/bestial.png" alt="BESTIAL"></a><nav aria-label="Seções da página"><a href="#livro">Ler o livro</a><a href="#personagens">Personagens</a><a href="loja.html">Loja</a><a href="./">O jogo</a></nav></header>
+<header class="t"><a href="./" aria-label="Voltar ao site do BESTIAL"><img src="img/logo_gota.webp" alt="BESTIAL"></a><nav aria-label="Seções da página"><a href="#livro">Ler o livro</a><a href="#personagens">Personagens</a><a href="loja.html">Loja</a><a href="./">O jogo</a></nav></header>
 <main>
 <div class="ab"><div><h1>Você morreu ao amanhecer</h1><p>Em Praga, duas cortes de vampiros são inimigas há séculos. Agora dividem a catedral de São Vito, porque a Inquisição tem uma lista com o nome de todos. Você acordou na Ponte Carlos depois do sol, e ninguém sobrevive ao sol. As duas querem saber por quê.</p><div class="bs"><a class="bt" href="#c1">Começar a ler</a><a class="bt c" href="#personagens">Ver os personagens</a></div></div></div>
 <section id="livro"><h2>Sumário</h2><nav class="su" id="su" aria-label="Capítulos"></nav></section>
